@@ -57,17 +57,11 @@ flowchart TD
 
 **Twarda reguła:** kategorie `infrastructure`, `security`, `data`, `payments` nigdy nie mogą mieć `mode: auto` — wymuszone w `commands/stage-approve.md`, nie tylko zapisane jako zasada.
 
-## Praca równoległa — jedna komenda
+## Odpalenie pracy nad taskiem
 
-Nie odpalasz ręcznie `git worktree add` / `cd` / `claude`. Jedna komenda na task:
+W repo, w którym chcesz pracować: `claude`, potem w sesji `/work 12` (numer GitHub Issue). Komenda sama pobiera treść issue (`gh issue view`) i startuje `/speckit.specify` na jej podstawie — nie przepisujesz opisu ręcznie. Zero skryptów, zero tmuxa, zero make'a — to zwykła komenda pluginu, dostarczona przez marketplace, identyczna w każdym repo-konsumencie.
 
-```bash
-make work ISSUE=12
-```
-
-Robi za Ciebie: tworzy worktree + brankę (jeśli nie istnieje), ciągnie tytuł z `gh issue view 12`, otwiera **nowe okno tmux** z sesją `claude` już nastawioną na ten task. Chcesz 5 rzeczy naraz — wpisujesz `make work ISSUE=12`, `make work ISSUE=13`... — każda w swoim oknie tmux, przełączasz się `Ctrl+b` + numer okna (albo claude.ai/code przez `/remote-control`, patrz wyżej). Bez tmux w tle: `make work ISSUE=12 HERE=1` zamienia bieżący terminal w tę sesję.
-
-Pełny opis mechanizmu worktree: `AGENTS.md` sekcja "Praca równoległa".
+**Kilka rzeczy naraz:** otwierasz kolejny terminal, `cd` do repo (ewentualnie `git worktree add` jeśli chcesz osobny katalog — ręcznie, kiedy faktycznie potrzebujesz), `claude`, `/work <inny-numer>`. To jest zwykłe, ręczne otwarcie kolejnej sesji — nic więcej nie automatyzujemy.
 
 ## Decyzje i ryzyka
 
