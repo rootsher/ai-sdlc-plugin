@@ -1,0 +1,13 @@
+{
+  "name": "template-ai",
+  "owner": {
+    "name": "rootsher"
+  },
+  "plugins": [
+    {
+      "name": "ai-sdlc",
+      "source": "./plugins/ai-sdlc",
+      "description": "Subagenty wykonawcze (VoltAgent) + bramka akceptacji + /handoff + /status dla flow spec-kit."
+    }
+  ]
+}

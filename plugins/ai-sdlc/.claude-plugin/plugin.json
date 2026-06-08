@@ -1,0 +1,5 @@
+{
+  "name": "ai-sdlc",
+  "description": "Subagenty-wykonawcy z VoltAgent (devops-engineer, architect-reviewer, security-auditor, qa-expert, postgres-pro, code-reviewer) + bramka akceptacji /stage approve + /status + /handoff.",
+  "version": "0.1.0"
+}
