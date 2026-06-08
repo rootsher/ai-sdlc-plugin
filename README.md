@@ -57,9 +57,17 @@ flowchart TD
 
 **Twarda reguła:** kategorie `infrastructure`, `security`, `data`, `payments` nigdy nie mogą mieć `mode: auto` — wymuszone w `commands/stage-approve.md`, nie tylko zapisane jako zasada.
 
-## Praca równoległa
+## Praca równoległa — jedna komenda
 
-Jedno zadanie = jeden `git worktree` + jedna sesja `claude` w swoim terminalu. Zobacz `AGENTS.md` sekcję "Praca równoległa".
+Nie odpalasz ręcznie `git worktree add` / `cd` / `claude`. Jedna komenda na task:
+
+```bash
+make work ISSUE=12
+```
+
+Robi za Ciebie: tworzy worktree + brankę (jeśli nie istnieje), ciągnie tytuł z `gh issue view 12`, otwiera **nowe okno tmux** z sesją `claude` już nastawioną na ten task. Chcesz 5 rzeczy naraz — wpisujesz `make work ISSUE=12`, `make work ISSUE=13`... — każda w swoim oknie tmux, przełączasz się `Ctrl+b` + numer okna (albo claude.ai/code przez `/remote-control`, patrz wyżej). Bez tmux w tle: `make work ISSUE=12 HERE=1` zamienia bieżący terminal w tę sesję.
+
+Pełny opis mechanizmu worktree: `AGENTS.md` sekcja "Praca równoległa".
 
 ## Decyzje i ryzyka
 
