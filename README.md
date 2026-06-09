@@ -18,6 +18,8 @@ claude plugin install ai-sdlc@template-ai --scope project
 specify init    # jednorazowy bootstrap spec-kit; wymaga Python 3.11+ i uv
 ```
 
+Potem w sesji `claude`, jednorazowo, **zanim zaczniesz pierwszy feature**: `/speckit.constitution` — to tutaj deklarujesz nazwę i zasady konkretnego projektu, dla którego ten klon powstał (zapis do `.specify/memory/constitution.md`, ładowane jako kontekst do każdej kolejnej komendy). Bez tego kroku repo jest "gołym" templatem, nie projektem — to jest odpowiedź na "gdzie określam, jakiego projektu dotyczy to repo".
+
 ## Subagenty i ich prawdziwe nazwy wywołania
 
 Nazwa w `agents/<plik>.md` ≠ nazwa, którą wywołujesz (`subagent_type`) — to z frontmatter `name:` wewnątrz pliku:
