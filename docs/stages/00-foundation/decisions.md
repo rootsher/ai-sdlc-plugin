@@ -11,4 +11,6 @@
 | 2026-12-06 | `status.yaml` per feature w `specs/NNN-nazwa/`, nie globalnie — korekta po pytaniu o pracę równoległą | rootsher |
 | 2026-12-06 | Kategorie zmian poza twardą listą 4 — szkic, do ustalenia przy pierwszym realnym produkcie | rootsher |
 
+| 2026-12-06 | `/work <issue>` jako komenda pluginu (nie vendorowany skrypt+tmux+make) — poprawka po feedbacku: zero kopiowanych plików, zero nowych zależności | rootsher |
+
 Pełne uzasadnienia: `spec.md` sekcja 6, `docs/adr/`.
