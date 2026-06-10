@@ -1,4 +1,4 @@
-# template-ai
+# ai-sdlc-plugin
 
 Silnik AI-SDLC dla `template-app`, `template-admin` i każdego produktu sklonowanego z nich. Instalujesz to **w tamtych repo**, nie pracujesz tutaj nad featurem.
 
@@ -13,12 +13,21 @@ Silnik AI-SDLC dla `template-app`, `template-admin` i każdego produktu sklonowa
 ## Instalacja w repo-konsumencie
 
 ```bash
-claude plugin marketplace add rootsher/template-ai --scope project
-claude plugin install ai-sdlc@template-ai --scope project
+claude plugin marketplace add rootsher/ai-sdlc-plugin --scope project
+claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 specify init
 ```
 
-Pełna instrukcja "jak pracować nad zmianą" (z diagramem) jest w README `template-app`/`template-admin` — tam faktycznie się pracuje.
+Pełna instrukcja "jak pracować nad zmianą" (z diagramem, konkretnymi komendami) jest w README `template-app`/`template-admin` — tam faktycznie się pracuje.
+
+### Gdy ten plugin się zmieni
+
+Zmiany tutaj **nie docierają automatycznie** do repo-konsumentów. W każdym z nich, kiedy chcesz zaktualizować:
+```bash
+claude plugin marketplace update ai-sdlc-plugin
+claude plugin update ai-sdlc@ai-sdlc-plugin
+```
+Potem restart sesji (`exit`, `claude` ponownie) — plugin ładuje się na starcie sesji, nie w jej trakcie.
 
 ## Subagenty i ich prawdziwe nazwy wywołania
 

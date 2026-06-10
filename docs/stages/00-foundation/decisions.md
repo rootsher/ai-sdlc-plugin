@@ -12,5 +12,6 @@
 | 2026-12-06 | Kategorie zmian poza twardą listą 4 — szkic, do ustalenia przy pierwszym realnym produkcie | rootsher |
 
 | 2026-12-06 | `/work <issue>` jako komenda pluginu (nie vendorowany skrypt+tmux+make) — poprawka po feedbacku: zero kopiowanych plików, zero nowych zależności | rootsher |
+| 2026-12-07 | Rename repo `template-ai` → `ai-sdlc-plugin` — to nie jest template do klonowania, to plugin instalowany przez marketplace w `template-app`/`template-admin` | rootsher |
 
 Pełne uzasadnienia: `spec.md` sekcja 6, `docs/adr/`.
