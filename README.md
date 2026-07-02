@@ -1,6 +1,6 @@
 # ai-sdlc-plugin
 
-Silnik AI-SDLC dla `template-app`, `template-admin` i każdego produktu sklonowanego z nich. Instalujesz to **w tamtych repo**, nie pracujesz tutaj nad featurem.
+Silnik AI-SDLC — instalowalny jako Claude Code plugin w **dowolnym repo** (nie tylko `template-app`/`template-admin`). Instalujesz to **w repo, nad którym pracujesz**, nie pracujesz tutaj nad featurem.
 
 ## Co dostarcza i skąd pochodzi
 
@@ -10,19 +10,71 @@ Silnik AI-SDLC dla `template-app`, `template-admin` i każdego produktu sklonowa
 | Subagenty-wykonawcy | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 6 ról | `plugins/ai-sdlc/agents/` |
 | Bramka akceptacji, `/work`, `/status`, `/handoff` | własne — nic gotowego tego nie robi jawnie | `plugins/ai-sdlc/commands/` |
 
-## Instalacja w repo-konsumencie
+## Instalacja w repo, nad którym pracujesz (raz)
 
 ```bash
 claude plugin marketplace add rootsher/ai-sdlc-plugin --scope project
 claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
-specify init
+specify init    # spec-kit: wymaga Python 3.11+ i uv
+```
+Potem w sesji `claude`, jednorazowo:
+```
+/speckit.constitution
+```
+Deklarujesz tu nazwę i zasady **tego konkretnego projektu** (zapis do `.specify/memory/constitution.md`).
+
+## Praca nad jednym feature/bugiem — komendy po kolei
+
+Dotyczy każdego repo, w którym ten plugin jest zainstalowany (po `specify init` i `/speckit.constitution` — patrz wyżej).
+
+```
+claude
+/work <numer-issue>
+```
+`/work` ściąga treść GitHub Issue i sam startuje spec. Dalej:
+```
+/speckit.clarify      # tylko jeśli są niejasności — agent pyta sam
+/speckit.plan
 ```
 
-Pełna instrukcja "jak pracować nad zmianą" (z diagramem, konkretnymi komendami) jest w README `template-app`/`template-admin` — tam faktycznie się pracuje.
+**Jeśli zmiana dotyka infrastruktury/bezpieczeństwa/danych/płatności** — zanim ruszy implementacja:
+```
+/stage approve plan
+```
+(dla pozostałych kategorii ten krok nic nie blokuje, można go pominąć)
+
+```
+/speckit.tasks
+/speckit.implement
+```
+Główna sesja deleguje specjalistyczne kawałki do agentów (tabela niżej) i robi review (`code-reviewer` zawsze, `security-auditor` dla kategorii security).
+
+**Druga bramka** (tylko kategorie krytyczne):
+```
+/stage approve implementation
+```
+
+PR z `Closes #<numer-issue>` w opisie — po mergu karta na GitHub Projects sama ląduje w Done. Na koniec sesji:
+```
+/handoff
+```
+
+```mermaid
+flowchart LR
+    A("1. Opisujesz task\nw GitHub Issue") --> B("2. Claude pisze\nspec + plan")
+    B --> C{"Dotyka infra /\nsecurity / danych /\npłatności?"}
+    C -->|"tak"| D("Ty zatwierdzasz")
+    C -->|"nie"| E("3. Implementacja\n+ review")
+    D --> E
+    E --> F{"Dotyka infra /\nsecurity / danych /\npłatności?"}
+    F -->|"tak"| G("Ty zatwierdzasz")
+    F -->|"nie"| H("4. Gotowe")
+    G --> H
+```
 
 ### Gdy ten plugin się zmieni
 
-Zmiany tutaj **nie docierają automatycznie** do repo-konsumentów. W każdym z nich, kiedy chcesz zaktualizować:
+Zmiany tutaj **nie docierają automatycznie** do repo, które go zainstalowały. W każdym z nich, kiedy chcesz zaktualizować:
 ```bash
 claude plugin marketplace update ai-sdlc-plugin
 claude plugin update ai-sdlc@ai-sdlc-plugin

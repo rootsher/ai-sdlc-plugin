@@ -1,6 +1,6 @@
-# AGENTS.md — template-ai
+# AGENTS.md — ai-sdlc-plugin
 
-Zasady kanoniczne dla pracy AI w tym repo i w repo, które je konsumują (`template-app`, `template-admin`, każdy produkt sklonowany z nich). `CLAUDE.md` odsyła tutaj.
+Zasady kanoniczne dla pracy AI w tym repo i w każdym repo, które instaluje ten plugin. `CLAUDE.md` odsyła tutaj.
 
 ## Filozofia
 
