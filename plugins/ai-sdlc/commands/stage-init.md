@@ -15,6 +15,6 @@ allowed-tools: Read, Write, Glob
    mode: <manual|auto>
    approvals:
      plan: pending
-     implementation: pending
    ```
+   Jedna bramka (plan) — nie ma pola `implementation`, bo nie ma drugiej bramki w czacie; realny wynik ocenia się w PR.
 6. Nie commituj automatycznie — poinformuj, że plik jest gotowy do przeglądu.

@@ -16,8 +16,8 @@ Zawartość, każda sekcja krótka i konkretna, bez wypełniania na siłę:
 ## Decyzje podjęte w tej sesji
 (i dlaczego, jeśli nieoczywiste)
 
-## Stan bramek
-(odwołanie do status.yaml — approved/pending dla plan/implementation)
+## Stan bramki
+(odwołanie do status.yaml — approved/pending dla plan; jedna bramka, implementacja ocenia się w PR)
 
 ## Co nie zadziałało / zablokowane
 (realne blokery, nie "może coś trzeba sprawdzić")

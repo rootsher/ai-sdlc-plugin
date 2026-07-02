@@ -25,7 +25,7 @@ Deklarujesz tu nazwę i zasady **tego konkretnego projektu** (zapis do `.specify
 
 ## Praca nad jednym feature/bugiem — kto, co, i kiedy
 
-Dotyczy każdego repo, w którym ten plugin jest zainstalowany (po `specify init` i `/speckit.constitution` — patrz wyżej). Zasada: **tylko dwa momenty wymagają od Ciebie czegokolwiek** — opisanie taska na starcie i odpowiedź na bramkę, jeśli się pojawi. Cała reszta dzieje się sama, w jednej komendzie.
+Dotyczy każdego repo, w którym ten plugin jest zainstalowany (po `specify init` i `/speckit.constitution` — patrz wyżej). Zasada: **tylko trzy momenty wymagają od Ciebie czegokolwiek** — opisanie taska, odpowiedź na bramkę (jeśli się pojawi) i `/handoff` na koniec. Cała reszta dzieje się sama.
 
 **1 — Ty, na GitHubie (poza sesją Claude).** Tworzysz Issue: tytuł + opis po polsku. To Twój backlog.
 
@@ -38,19 +38,15 @@ claude
 
 **3 — Claude, automatycznie, bez pytania o zgodę na każdy krok:** ściąga treść issue, pisze spec (`specs/42-nazwa/spec.md`), pisze plan (`plan.md`). **Jedyny moment, w którym może się do Ciebie odezwać:** jeśli coś w Twoim opisie jest niejasne — zada pytanie w czacie. Odpowiadasz normalnym tekstem, nie komendą. Jeśli wszystko jasne — nie zobaczysz tu nic, Claude jedzie dalej sam.
 
-**4 — BRAMKA, ale tylko czasami.** Jeśli task dotyczy infrastruktury, bezpieczeństwa, danych albo płatności, Claude **zatrzyma się i napisze wprost**, np.: *"Ta zmiana dotyka kategorii `security` — zanim pójdę dalej, uruchom `/stage approve plan`."* **To jest sygnał, że masz coś zrobić** — wpisujesz dosłownie tę komendę. Ona sama zapyta "tak/nie", zapisze zgodę do pliku z datą i Twoim loginem, zrobi commit. Jeśli task nie dotyczy żadnej z tych czterech kategorii — **ten krok się w ogóle nie pojawi**, Claude jedzie dalej bez pytania.
+**4 — BRAMKA, ale tylko czasami, i tylko jedna w całym flow.** Jeśli task dotyczy infrastruktury, bezpieczeństwa, danych albo płatności, Claude **zatrzyma się tutaj, przed napisaniem kodu**, i napisze wprost, np.: *"Ta zmiana dotyka kategorii `security` — zanim pójdę dalej, uruchom `/stage approve plan`."* **To jest sygnał, że masz coś zrobić** — wpisujesz dosłownie tę komendę. Ona sama zapyta "tak/nie", zapisze zgodę do pliku z datą i Twoim loginem, zrobi commit. Jeśli task nie dotyczy żadnej z tych czterech kategorii — **ten krok się w ogóle nie pojawi**, Claude jedzie dalej bez pytania. Po tym punkcie **nie ma już żadnej bramki w czacie** — dalej wszystko dzieje się automatycznie, aż do PR.
 
-**5 — Claude, automatycznie: implementacja i review.** Po zgodzie (albo od razu, jeśli bramka się nie pojawiła) Claude sam pisze kod, delegując specjalistyczne kawałki do agentów (tabela w `plugins/ai-sdlc/commands/work.md`), i robi review. Znowu: nic nie musisz odpalać, obserwujesz w czacie co się dzieje.
+**5 — Claude, automatycznie: implementacja, review, PR.** Po zgodzie (albo od razu, jeśli bramka się nie pojawiła) Claude sam pisze kod, delegując specjalistyczne kawałki do agentów (tabela w `plugins/ai-sdlc/commands/work.md`), robi review (`code-reviewer` zawsze + `security-auditor` dla kategorii `security`), i **sam otwiera PR** z `Closes #42` i podsumowaniem co zrobił — bez pytania o zgodę, chyba że po drodze natrafi na coś nierozstrzygnięte. **Realny wynik oceniasz w PR, nie przez kolejne "tak/nie" w sesji** — to jest Twój punkt kontroli nad implementacją.
 
-**6 — Druga BRAMKA, ta sama logika co w punkcie 4**, przed shipowaniem — tylko dla tych samych czterech kategorii.
-
-**7 — Ty: PR.** Claude powie, że implementacja gotowa. Ty (albo prosisz Claude, żeby zrobił to za Ciebie) otwierasz PR z `Closes #42` w opisie — po mergu karta na GitHub Projects sama ląduje w Done.
-
-**8 — Ty, na koniec sesji: jedna komenda.**
+**6 — Ty, na koniec sesji: jedna komenda.**
 ```
 /handoff
 ```
-Zapisuje stan do repo, żeby następna sesja (Twoja albo kogoś innego) mogła kontynuować bez historii czatu.
+**Po co to:** sesja Claude Code się kończy (zamykasz terminal, wracasz za dzień, albo ktoś inny otwiera ten worktree) — historia czatu nie jest trwałym miejscem na stan pracy (długie sesje są automatycznie kompresowane, szczegóły się gubią). `/handoff` zapisuje do pliku w repo: co zrobione, jakie decyzje, co zablokowane, co dalej — żeby **kolejna sesja z zerową pamięcią tej rozmowy** (Twoja za tydzień, albo kolegi) mogła kontynuować, czytając jeden plik, nie zgadując z samych commitów.
 
 ```mermaid
 flowchart TD
@@ -59,12 +55,9 @@ flowchart TD
     C -.->|"czasem: pytanie\no niejasność"| C
     C --> D{"Infra / security /\ndane / płatności?"}
     D -->|"tak"| E("Ty: /stage approve plan")
-    D -->|"nie — bez stopu"| F("Claude: implementacja\n+ review, sam")
+    D -->|"nie — bez stopu"| F("Claude: implementacja\n+ review + PR, sam")
     E --> F
-    F --> G{"Infra / security /\ndane / płatności?"}
-    G -->|"tak"| H("Ty: /stage approve\nimplementation")
-    G -->|"nie — bez stopu"| I("Ty: PR + /handoff")
-    H --> I
+    F --> G("Ty: oceniasz w PR,\n/handoff na koniec")
 ```
 
 ### Gdy ten plugin się zmieni
@@ -91,7 +84,7 @@ Kiedy który task trafia do którego agenta: tabela w `plugins/ai-sdlc/commands/
 
 ## Bramka akceptacji — w skrócie
 
-Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto` — zawsze wymagają jawnej zgody człowieka (`/stage approve`), zapisanej w `specs/<numer-issue>-nazwa/status.yaml` z aktorem, datą i commitem.
+Jedna bramka w całym flow — **przed implementacją**, nie po niej. Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto` — zawsze wymagają jawnej zgody człowieka (`/stage approve plan`), zapisanej w `specs/<numer-issue>-nazwa/status.yaml` z aktorem, datą i commitem. Realny wynik implementacji oceniasz w PR, nie przez drugą bramkę w czacie — zobacz uzasadnienie w `docs/adr/0006-single-gate-before-implementation.md`.
 
 **Ważne o tym repo:** `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/` (ten plik włącznie) to dokumentacja **tylko tego repo** — nie trafiają do repo, które instalują ten plugin. Do nich dociera wyłącznie `plugins/ai-sdlc/` (agenci + komendy). Jeśli jakaś reguła ma obowiązywać podczas realnej pracy w innym repo — musi być zapisana w pliku komendy/agenta w `plugins/ai-sdlc/`, nie tutaj.
 

@@ -15,5 +15,6 @@
 | 2026-12-07 | Numeracja `specs/` numerem GitHub Issue (nie licznikiem), `taskstoissues` nieużywane, `tasks.md` lokalny — ADR-0005 | rootsher |
 | 2026-12-07 | Tabela delegacji task→agent przeniesiona z `AGENTS.md` do `commands/work.md` — tylko treść w `plugins/ai-sdlc/` dociera do repo-konsumenta | rootsher |
 | 2026-12-07 | Dokumentacja repo (README/AGENTS/docs) oczyszczona z odniesień do konkretnego produktu/masterplanu — plugin ma być total generic | rootsher |
+| 2026-12-07 | Usunięta druga bramka (`approve implementation`) — realny wynik ocenia się w PR, `/work` otwiera PR automatycznie — ADR-0006 | rootsher |
 
 Pełne uzasadnienia: `docs/adr/`.
