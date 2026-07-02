@@ -4,7 +4,7 @@ Status: zaakceptowane (2026-12-06)
 
 ## Kontekst
 
-Potrzebujemy gotowego, nie pisanego od zera flow spec→plan→tasks→implement. GitHub spec-kit (79k★, MIT) robi to dokładnie. Rozważono: (a) zapakować jako Claude Code plugin w `template-ai`, (b) używać jako zewnętrzne CLI per repo-konsument.
+Potrzebujemy gotowego, nie pisanego od zera flow spec→plan→tasks→implement. GitHub spec-kit (79k★, MIT) robi to dokładnie. Rozważono: (a) zapakować jako Claude Code plugin w tym repo, (b) używać jako zewnętrzne CLI per repo-konsument.
 
 ## Decyzja
 

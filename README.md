@@ -23,53 +23,48 @@ Potem w sesji `claude`, jednorazowo:
 ```
 Deklarujesz tu nazwę i zasady **tego konkretnego projektu** (zapis do `.specify/memory/constitution.md`).
 
-## Praca nad jednym feature/bugiem — komendy po kolei
+## Praca nad jednym feature/bugiem — kto, co, i kiedy
 
-Dotyczy każdego repo, w którym ten plugin jest zainstalowany (po `specify init` i `/speckit.constitution` — patrz wyżej).
+Dotyczy każdego repo, w którym ten plugin jest zainstalowany (po `specify init` i `/speckit.constitution` — patrz wyżej). Zasada: **tylko dwa momenty wymagają od Ciebie czegokolwiek** — opisanie taska na starcie i odpowiedź na bramkę, jeśli się pojawi. Cała reszta dzieje się sama, w jednej komendzie.
 
+**1 — Ty, na GitHubie (poza sesją Claude).** Tworzysz Issue: tytuł + opis po polsku. To Twój backlog.
+
+**2 — Ty, w terminalu: jedna komenda.**
 ```
 claude
-/work <numer-issue>
+/work 42
 ```
-`/work` ściąga treść GitHub Issue i sam startuje spec. Dalej:
-```
-/speckit.clarify      # tylko jeśli są niejasności — agent pyta sam
-/speckit.plan
-```
+(42 = numer Twojego issue)
 
-**Jeśli zmiana dotyka infrastruktury/bezpieczeństwa/danych/płatności** — zanim ruszy implementacja:
-```
-/stage approve plan
-```
-(dla pozostałych kategorii ten krok nic nie blokuje, można go pominąć)
+**3 — Claude, automatycznie, bez pytania o zgodę na każdy krok:** ściąga treść issue, pisze spec (`specs/42-nazwa/spec.md`), pisze plan (`plan.md`). **Jedyny moment, w którym może się do Ciebie odezwać:** jeśli coś w Twoim opisie jest niejasne — zada pytanie w czacie. Odpowiadasz normalnym tekstem, nie komendą. Jeśli wszystko jasne — nie zobaczysz tu nic, Claude jedzie dalej sam.
 
-```
-/speckit.tasks
-/speckit.implement
-```
-Główna sesja deleguje specjalistyczne kawałki do agentów (tabela niżej) i robi review (`code-reviewer` zawsze, `security-auditor` dla kategorii security).
+**4 — BRAMKA, ale tylko czasami.** Jeśli task dotyczy infrastruktury, bezpieczeństwa, danych albo płatności, Claude **zatrzyma się i napisze wprost**, np.: *"Ta zmiana dotyka kategorii `security` — zanim pójdę dalej, uruchom `/stage approve plan`."* **To jest sygnał, że masz coś zrobić** — wpisujesz dosłownie tę komendę. Ona sama zapyta "tak/nie", zapisze zgodę do pliku z datą i Twoim loginem, zrobi commit. Jeśli task nie dotyczy żadnej z tych czterech kategorii — **ten krok się w ogóle nie pojawi**, Claude jedzie dalej bez pytania.
 
-**Druga bramka** (tylko kategorie krytyczne):
-```
-/stage approve implementation
-```
+**5 — Claude, automatycznie: implementacja i review.** Po zgodzie (albo od razu, jeśli bramka się nie pojawiła) Claude sam pisze kod, delegując specjalistyczne kawałki do agentów (tabela w `plugins/ai-sdlc/commands/work.md`), i robi review. Znowu: nic nie musisz odpalać, obserwujesz w czacie co się dzieje.
 
-PR z `Closes #<numer-issue>` w opisie — po mergu karta na GitHub Projects sama ląduje w Done. Na koniec sesji:
+**6 — Druga BRAMKA, ta sama logika co w punkcie 4**, przed shipowaniem — tylko dla tych samych czterech kategorii.
+
+**7 — Ty: PR.** Claude powie, że implementacja gotowa. Ty (albo prosisz Claude, żeby zrobił to za Ciebie) otwierasz PR z `Closes #42` w opisie — po mergu karta na GitHub Projects sama ląduje w Done.
+
+**8 — Ty, na koniec sesji: jedna komenda.**
 ```
 /handoff
 ```
+Zapisuje stan do repo, żeby następna sesja (Twoja albo kogoś innego) mogła kontynuować bez historii czatu.
 
 ```mermaid
-flowchart LR
-    A("1. Opisujesz task\nw GitHub Issue") --> B("2. Claude pisze\nspec + plan")
-    B --> C{"Dotyka infra /\nsecurity / danych /\npłatności?"}
-    C -->|"tak"| D("Ty zatwierdzasz")
-    C -->|"nie"| E("3. Implementacja\n+ review")
-    D --> E
-    E --> F{"Dotyka infra /\nsecurity / danych /\npłatności?"}
-    F -->|"tak"| G("Ty zatwierdzasz")
-    F -->|"nie"| H("4. Gotowe")
-    G --> H
+flowchart TD
+    A("Ty: opisujesz task\nw GitHub Issue") --> B("Ty: claude, /work 42")
+    B --> C("Claude: spec + plan\n(sam, bez pytania)")
+    C -.->|"czasem: pytanie\no niejasność"| C
+    C --> D{"Infra / security /\ndane / płatności?"}
+    D -->|"tak"| E("Ty: /stage approve plan")
+    D -->|"nie — bez stopu"| F("Claude: implementacja\n+ review, sam")
+    E --> F
+    F --> G{"Infra / security /\ndane / płatności?"}
+    G -->|"tak"| H("Ty: /stage approve\nimplementation")
+    G -->|"nie — bez stopu"| I("Ty: PR + /handoff")
+    H --> I
 ```
 
 ### Gdy ten plugin się zmieni
@@ -92,11 +87,13 @@ Potem restart sesji (`exit`, `claude` ponownie) — plugin ładuje się na starc
 | `database.md` | `postgres-pro` | PostgreSQL, migracje, współbieżność |
 | `code-reviewer.md` | `code-reviewer` | review diffu |
 
-Kiedy który task trafia do którego agenta: tabela w `AGENTS.md`. Atrybucja licencji: `docs/THIRD_PARTY_LICENSES.md`.
+Kiedy który task trafia do którego agenta: tabela w `plugins/ai-sdlc/commands/work.md` (to jedyna kopia — żyje w pluginie, więc faktycznie dociera do sesji w repo-konsumencie). Atrybucja licencji: `docs/THIRD_PARTY_LICENSES.md`.
 
 ## Bramka akceptacji — w skrócie
 
-Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto` — zawsze wymagają jawnej zgody człowieka (`/stage approve`), zapisanej w `specs/<numer-issue>-nazwa/status.yaml` z aktorem, datą i commitem. Pełne zasady i dlaczego: `AGENTS.md`.
+Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto` — zawsze wymagają jawnej zgody człowieka (`/stage approve`), zapisanej w `specs/<numer-issue>-nazwa/status.yaml` z aktorem, datą i commitem.
+
+**Ważne o tym repo:** `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/` (ten plik włącznie) to dokumentacja **tylko tego repo** — nie trafiają do repo, które instalują ten plugin. Do nich dociera wyłącznie `plugins/ai-sdlc/` (agenci + komendy). Jeśli jakaś reguła ma obowiązywać podczas realnej pracy w innym repo — musi być zapisana w pliku komendy/agenta w `plugins/ai-sdlc/`, nie tutaj.
 
 ## Decyzje i uzasadnienia
 

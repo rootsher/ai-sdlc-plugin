@@ -1,22 +1,20 @@
 # Etap 00 — Plan techniczny (Gate 2)
 
-Status: **draft — czeka na Gate 2**
-Bazuje na: `spec.md` (Gate 1 zatwierdzony)
+Status: **zatwierdzone**
+Bazuje na: `spec.md`
 
-## 0. Praca równoległa (dopisane po pytaniu w rozmowie)
+## 0. Praca równoległa
 
-`status.yaml` żyje **per feature/bug**, w `specs/NNN-nazwa/status.yaml` (folder tworzy spec-kit), nie jako jeden globalny plik repo. Równoległa praca = `git worktree add ../x feature/x` per task, osobna sesja `claude` per worktree. Kolizje między równoległymi pracami (ta sama migracja/kontrakt/tabela) nie są czymś, co bramka wykrywa — to nadal odpowiedzialność człowieka, zgodnie z masterplanem.
+`status.yaml` żyje **per feature/bug**, w `specs/<numer-issue>-nazwa/status.yaml` (folder tworzy spec-kit, numerowany numerem GitHub Issue — patrz `docs/adr/0005-*`), nie jako jeden globalny plik repo. Równoległa praca = ręczny `git worktree add` per task, osobna sesja `claude` per worktree. Kolizje między równoległymi pracami (ta sama migracja/kontrakt/tabela) nie są czymś, co bramka wykrywa — to odpowiedzialność człowieka.
 
-## 1. Kategorie zmian — placeholder, do ustalenia później
+## 1. Kategorie zmian
 
-Lista startowa w `status.yaml` to **szkic**, nie ostateczna taksonomia:
-`infrastructure`, `security`, `data`, `payments`, `feature`, `chore`.
-Twarda reguła (nie do zmiany bez edycji walidatora): `infrastructure`, `security`, `data`, `payments` → `mode` nigdy `auto`. Pozostałe kategorie i ich dokładne nazwy ustalimy przy pierwszym realnym użyciu (etap 11+ / pierwszy produkt) — tu zostawiamy miejsce, nie blokujemy implementacji.
+Twarda reguła (zaszyta w `/stage-init` i `/stage approve`, nie do zmiany bez edycji tych plików): `infrastructure`, `security`, `data`, `payments` → `mode` nigdy `auto`. Pozostałe kategorie (np. `feature`, `chore`) i ich dokładna lista nie są zamknięte — każdy projekt korzystający z tego pluginu może dodawać własne, twarda reguła dla tych czterech obowiązuje niezależnie.
 
-## 2. Struktura repo `template-ai`
+## 2. Struktura repo `ai-sdlc-plugin`
 
 ```
-template-ai/
+ai-sdlc-plugin/
   .claude-plugin/
     marketplace.json
   plugins/
@@ -24,91 +22,72 @@ template-ai/
       .claude-plugin/
         plugin.json
       agents/
-        devops.md
-        architect.md
-        security-auditor.md
-        qa.md
-        database.md
-        code-reviewer.md
+        devops.md            # subagent_type: devops-engineer
+        architect.md         # subagent_type: architect-reviewer
+        security-auditor.md  # subagent_type: security-auditor
+        qa.md                # subagent_type: qa-expert
+        database.md          # subagent_type: postgres-pro
+        code-reviewer.md     # subagent_type: code-reviewer
       commands/
-        stage-approve.md       # /stage approve <gate>
-        status.md               # /status
-        handoff.md               # /handoff
+        work.md          # /work <issue> — prowadzi przez cały flow + tabela delegacji
+        stage-init.md    # /stage-init — tworzy status.yaml dla nowej specyfikacji
+        stage-approve.md # /stage approve <plan|implementation>
+        status.md        # /status
+        handoff.md       # /handoff
   docs/
     stages/00-foundation/{spec.md, plan.md, tasks.md, acceptance.md, decisions.md}
-    # status.yaml NIE tutaj — żyje per feature w specs/NNN-nazwa/status.yaml w repo konsumenta (template-app/admin lub produkcie)
     adr/0001-voltagent-subagents.md
     adr/0002-no-bmad-no-claude-flow.md
     adr/0003-speckit-cli-not-plugin.md
     adr/0004-no-claude-rules-dir.md
+    adr/0005-numbering-and-task-granularity.md
+    THIRD_PARTY_LICENSES.md
   README.md
   AGENTS.md
   CLAUDE.md
 ```
 
-Agenty w `agents/` to **skopiowana i przeglądnięta treść** z `VoltAgent/awesome-claude-code-subagents` (licencja MIT, wymagana atrybucja w README), nie link/submodule — żeby repo było samodzielne i żeby można było każdą rolę świadomie przerobić.
+Agenty w `agents/` to **skopiowana i przeglądnięta treść** z `VoltAgent/awesome-claude-code-subagents` (MIT, wymagana atrybucja — `docs/THIRD_PARTY_LICENSES.md`), nie link/submodule.
 
-## 3. Struktura `template-app` i `template-admin`
+**Ważne:** reguły, które muszą obowiązywać w repo-konsumencie podczas realnej pracy (tabela delegacji, logika bramki) żyją **wewnątrz** `plugins/ai-sdlc/commands/*.md` — nie w `README.md`/`AGENTS.md`/`docs/` w korzeniu, bo te pliki nie są częścią instalowanego pluginu i nie docierają do sesji w innym repo.
+
+## 3. Struktura repo-konsumenta (przykład: `template-app`/`template-admin`)
 
 ```
 <repo>/
   .claude/
-    settings.json        # extraKnownMarketplaces + enabledPlugins → template-ai
-  README.md                # zawiera diagram flow z bramkami (sekcja 5) + instrukcję setupu
+    settings.json        # extraKnownMarketplaces + enabledPlugins → ai-sdlc-plugin
+  README.md                # projektowe minimum + link do ai-sdlc-plugin, bez duplikowania instrukcji
   .gitignore
-  docs/.gitkeep
 ```
 
-`template-app`: dodatkowo `apps/.gitkeep`, `packages/.gitkeep` (puste, bez treści produktu).
-`template-admin`: dodatkowo `terraform/.gitkeep`, `ansible/.gitkeep`, `compose/.gitkeep`.
-
-`.claude/settings.json` (identyczny w obu, poza nazwą marketplace jeśli kiedyś się rozjedzie):
+`.claude/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "template-ai": {
-      "source": { "source": "github", "repo": "rootsher/template-ai" }
+    "ai-sdlc-plugin": {
+      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin" }
     }
   },
   "enabledPlugins": {
-    "ai-sdlc@template-ai": true
+    "ai-sdlc@ai-sdlc-plugin": true
   }
 }
 ```
 
 ## 4. Kroki implementacji
 
-1. Utworzyć 3 repo na GitHubie (`rootsher/template-ai`, `rootsher/template-app`, `rootsher/template-admin`) — prywatne, oznaczone "Template repository".
-2. Zbudować lokalnie strukturę z sekcji 2 i 3, zainicjować git, pierwszy commit, push.
+1. Utworzyć repo na GitHubie (`rootsher/ai-sdlc-plugin` — prywatne, **nie** oznaczone jako Template repository, bo to plugin do instalacji, nie do klonowania; `rootsher/template-app`, `rootsher/template-admin` — prywatne, oznaczone jako Template repository).
+2. Zbudować strukturę z sekcji 2 i 3, zainicjować git, commit, push.
 3. Przegląd i wklejenie treści 6 ról z VoltAgent (z atrybucją licencji).
-4. Napisać 3 proste komendy (`stage-approve.md`, `status.md`, `handoff.md`) — każda to krótki plik instrukcji dla Claude Code, nie kod.
-5. Napisać `README.md` w `template-ai` i w obu konsumentach z diagramem (mermaid) flow bramek — patrz sekcja 5.
-6. `specify init` w `template-app`/`template-admin` — osobny krok, bo wymaga lokalnego `uv`/Python; dokumentacja w README, wykonanie przy pierwszym realnym użyciu (nie teraz, bo "bez treści produktu" w zakresie etapu 00).
-7. Walidacja: `.claude-plugin/marketplace.json` i `plugin.json` muszą parsować się zgodnie ze schematem Claude Code (sprawdzić `claude plugin marketplace add ./template-ai` lokalnie przed push).
+4. Napisać komendy (`work.md`, `stage-init.md`, `stage-approve.md`, `status.md`, `handoff.md`) — każda to krótki plik instrukcji dla Claude Code, nie kod.
+5. Napisać `README.md` z pełnym, jasnym opisem "kto/co/kiedy" podczas pracy nad zmianą + diagramem.
+6. `specify init` w repo-konsumencie — osobny krok, przy pierwszym realnym użyciu.
+7. Walidacja: `claude plugin marketplace add`/`claude plugin install` lokalnie przed push.
 
-## 5. Diagram flow (do README)
+## 5. Kryteria Gate 2
 
-```mermaid
-flowchart TD
-    A["/speckit.specify opis zmiany"] --> B["/speckit.clarify agent dopytuje"]
-    B --> C["/speckit.plan plan techniczny"]
-    C --> D{"kategoria zmiany?"}
-    D -->|"infra / security / data / payments"| E["GATE: /stage approve plan\nmanual — zawsze"]
-    D -->|"inne, mode: auto"| F["przechodzi dalej automatycznie"]
-    E -->|"approved w status.yaml"| G["/speckit.tasks"]
-    F --> G
-    G --> H["/speckit.implement\ndelegacja do subagentów VoltAgent"]
-    H --> I["/review\ncode-reviewer + security-auditor"]
-    I --> J{"kategoria zmiany?"}
-    J -->|"infra / security / data / payments"| K["GATE: /stage approve implementation\nmanual — zawsze"]
-    J -->|"inne, mode: auto"| L["merge/ship bez stopu"]
-    K -->|"approved"| L
-    L --> M["/handoff\nzapis stanu do repo"]
-```
-
-## 6. Kryteria Gate 2 (zanim zaczniemy implementację)
-
-- [ ] Struktura katalogów (sekcja 2, 3) zatwierdzona.
-- [ ] Format `.claude/settings.json` zatwierdzony.
-- [ ] Diagram w sekcji 5 odpowiada temu, co rozumiesz jako flow.
-- [ ] Zgoda na utworzenie 3 repo na GitHubie teraz (prywatne, `rootsher`, template-enabled).
+- [x] Struktura katalogów (sekcja 2, 3) zatwierdzona.
+- [x] Format `.claude/settings.json` zatwierdzony.
+- [x] Diagram w README odpowiada rzeczywistemu flow.
+- [x] Zgoda na utworzenie repo na GitHubie.

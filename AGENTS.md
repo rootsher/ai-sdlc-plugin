@@ -34,18 +34,7 @@ Nie twórz dodatkowych plików `.claude/agents/*.md` "na wszelki wypadek" — do
 
 ## Delegacja w `/speckit.implement` — jawna zasada, nie domyślne zachowanie
 
-**`/speckit.implement` sam nic nie wie o tych 6 agentach** — to generyczna komenda spec-kit, bez świadomości naszego pluginu. Delegację robi główna sesja, przechodząc po `tasks.md`, według tej tabeli — nie z automatu, nie "na czuja":
-
-| Task dotyczy | Delegacja do (`Task` tool, `subagent_type`) |
-|---|---|
-| migracja, schema, zapytanie SQL, wydajność PostgreSQL | `postgres-pro` |
-| Terraform/Ansible/Docker/Coolify/CI pipeline | `devops-engineer` |
-| granica modułów, kontrakt API, decyzja projektowa w planie | `architect-reviewer` |
-| strategia/pokrycie testów, scenariusze QA | `qa-expert` |
-| każdy diff przed `/stage approve implementation` | `code-reviewer` (zawsze) + `security-auditor` (jeśli kategoria `security`/dotyka auth/danych) |
-| generyczny kod aplikacji (reszta) | główna sesja, bez delegacji — nie każdy task potrzebuje specjalisty |
-
-Jeśli task nie pasuje jasno do żadnego wiersza — robi go główna sesja. Nie wymuszaj delegacji tam, gdzie nie jest potrzebna (to psuje sens "nie dziewięciu subagentów do każdej zmiany").
+**Ważne: ten plik (`AGENTS.md`) nie trafia do sesji w repo, które instaluje ten plugin** — tylko `plugins/ai-sdlc/` (agenci + komendy) jest faktycznie instalowane. Dlatego jedyna obowiązująca kopia reguły delegacji jest **w `plugins/ai-sdlc/commands/work.md`** (sekcja "Delegacja podczas `/speckit.implement`") — nie duplikuj jej tutaj, żeby nie rozjeżdżały się dwie wersje tej samej reguły.
 
 ## Co jest odrzucone i dlaczego (pełne ADR w `docs/adr/`)
 
