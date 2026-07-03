@@ -42,11 +42,16 @@ claude
 
 **5 — Claude, automatycznie: implementacja, review, PR.** Po zgodzie (albo od razu, jeśli bramka się nie pojawiła) Claude sam pisze kod, delegując specjalistyczne kawałki do agentów (tabela w `plugins/ai-sdlc/commands/work.md`), robi review (`code-reviewer` zawsze + `security-auditor` dla kategorii `security`), i **sam otwiera PR** z `Closes #42` i podsumowaniem co zrobił — bez pytania o zgodę, chyba że po drodze natrafi na coś nierozstrzygnięte. **Realny wynik oceniasz w PR, nie przez kolejne "tak/nie" w sesji** — to jest Twój punkt kontroli nad implementacją.
 
-**6 — Ty, na koniec sesji: jedna komenda.**
+**6 — automatycznie, nic nie musisz robić.** Po otwarciu PR Claude sam wykonuje `/handoff` — zapisuje do `specs/42-nazwa/handoff.md`: co zrobione, jakie decyzje, co zablokowane, co dalej. **Po co to:** sesja Claude Code się kończy (zamykasz terminal, wracasz za dzień) — historia czatu nie jest trwałym miejscem na stan pracy (długie sesje są automatycznie kompresowane, szczegóły się gubią). Ten plik to jedyne miejsce, z którego kolejna sesja (zero pamięci tej rozmowy) wie, co się działo.
+
+**7 — jeśli coś trzeba poprawić później: ta sama komenda.**
 ```
-/handoff
+claude
+/work 42
 ```
-**Po co to:** sesja Claude Code się kończy (zamykasz terminal, wracasz za dzień, albo ktoś inny otwiera ten worktree) — historia czatu nie jest trwałym miejscem na stan pracy (długie sesje są automatycznie kompresowane, szczegóły się gubią). `/handoff` zapisuje do pliku w repo: co zrobione, jakie decyzje, co zablokowane, co dalej — żeby **kolejna sesja z zerową pamięcią tej rozmowy** (Twoja za tydzień, albo kolegi) mogła kontynuować, czytając jeden plik, nie zgadując z samych commitów.
+`/work` rozpoznaje, że `specs/42-*/` już istnieje, czyta `handoff.md`, mówi Ci krótko co było zrobione i skąd kontynuuje — **nie zaczyna specyfikacji od nowa**. Nie ma osobnej komendy "resume" — `/work` jest tym samym poleceniem dla nowego startu i dla powrotu.
+
+Możesz też wywołać `/handoff` ręcznie w dowolnym momencie wcześniej (np. kończysz sesję w połowie implementacji) — to się nie wyklucza z automatycznym wywołaniem na końcu.
 
 ```mermaid
 flowchart TD
@@ -57,7 +62,9 @@ flowchart TD
     D -->|"tak"| E("Ty: /stage approve plan")
     D -->|"nie — bez stopu"| F("Claude: implementacja\n+ review + PR, sam")
     E --> F
-    F --> G("Ty: oceniasz w PR,\n/handoff na koniec")
+    F --> G("Claude: /handoff\nautomatycznie")
+    G --> H("Ty: oceniasz w PR")
+    H -.->|"coś do poprawy?"| I("Ty: /work 42 ponownie\n= powrót, nie nowy start")
 ```
 
 ### Gdy ten plugin się zmieni

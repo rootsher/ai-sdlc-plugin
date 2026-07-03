@@ -13,8 +13,11 @@ allowed-tools: Read, Write, Glob
    feature: <nazwa-folderu>
    category: <kategoria>
    mode: <manual|auto>
+   stage: specified
    approvals:
      plan: pending
    ```
    Jedna bramka (plan) — nie ma pola `implementation`, bo nie ma drugiej bramki w czacie; realny wynik ocenia się w PR.
+
+   **`stage`** to pole, które `/work` aktualizuje przy każdym przejściu (`specified` → `planned` → `implementing` → `pr-open`) — dzięki temu `/status` pokazuje realny postęp, nie tylko stan bramki. Nie aktualizujesz tego pola tutaj poza wartością startową.
 6. Nie commituj automatycznie — poinformuj, że plik jest gotowy do przeglądu.
