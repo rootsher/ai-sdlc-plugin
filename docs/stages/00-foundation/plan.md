@@ -39,8 +39,8 @@ ai-sdlc-plugin/
     adr/0001-voltagent-subagents.md
     adr/0002-no-bmad-no-claude-flow.md
     adr/0003-speckit-cli-not-plugin.md
-    adr/0004-no-claude-rules-dir.md
-    adr/0005-numbering-and-task-granularity.md
+    adr/0004-numbering-and-task-granularity.md
+    adr/0005-single-gate-before-implementation.md
     THIRD_PARTY_LICENSES.md
   README.md
   AGENTS.md

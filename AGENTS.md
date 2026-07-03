@@ -41,4 +41,4 @@ Nie twórz dodatkowych plików `.claude/agents/*.md` "na wszelki wypadek" — do
 - BMAD-METHOD jako pakiet — ADR-0002.
 - claude-flow/Ruflo — ADR-0002.
 - spec-kit jako wendorowany plugin (tylko CLI) — ADR-0003.
-- `.claude/rules/` jako katalog — nie istnieje w obecnym Claude Code — ADR-0004.
+- `.claude/rules/` jako katalog — nie istnieje w obecnym Claude Code, zasady trwałe lądują w `AGENTS.md`/`CLAUDE.md`.

@@ -1,4 +1,4 @@
-# ADR-0005: Numeracja specs/ADR odporna na pracę równoległą + taski zostają lokalne
+# ADR-0004: Numeracja specs/ADR odporna na pracę równoległą + taski zostają lokalne
 
 Status: zaakceptowane (2026-12-06)
 

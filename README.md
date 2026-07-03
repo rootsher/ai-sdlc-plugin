@@ -84,7 +84,7 @@ Kiedy który task trafia do którego agenta: tabela w `plugins/ai-sdlc/commands/
 
 ## Bramka akceptacji — w skrócie
 
-Jedna bramka w całym flow — **przed implementacją**, nie po niej. Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto` — zawsze wymagają jawnej zgody człowieka (`/stage approve plan`), zapisanej w `specs/<numer-issue>-nazwa/status.yaml` z aktorem, datą i commitem. Realny wynik implementacji oceniasz w PR, nie przez drugą bramkę w czacie — zobacz uzasadnienie w `docs/adr/0006-single-gate-before-implementation.md`.
+Jedna bramka w całym flow — **przed implementacją**, nie po niej. Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto` — zawsze wymagają jawnej zgody człowieka (`/stage approve plan`), zapisanej w `specs/<numer-issue>-nazwa/status.yaml` z aktorem, datą i commitem. Realny wynik implementacji oceniasz w PR, nie przez drugą bramkę w czacie — zobacz uzasadnienie w `docs/adr/0005-single-gate-before-implementation.md`.
 
 **Ważne o tym repo:** `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/` (ten plik włącznie) to dokumentacja **tylko tego repo** — nie trafiają do repo, które instalują ten plugin. Do nich dociera wyłącznie `plugins/ai-sdlc/` (agenci + komendy). Jeśli jakaś reguła ma obowiązywać podczas realnej pracy w innym repo — musi być zapisana w pliku komendy/agenta w `plugins/ai-sdlc/`, nie tutaj.
 

@@ -1,4 +1,4 @@
-# ADR-0006: Jedna bramka (przed implementacją), nie dwie
+# ADR-0005: Jedna bramka (przed implementacją), nie dwie
 
 Status: zaakceptowane (2026-12-07)
 
