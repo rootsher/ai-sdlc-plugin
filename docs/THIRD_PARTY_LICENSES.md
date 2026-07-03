@@ -1,8 +1,8 @@
-# Licencje zewnętrzne
+# Third party licenses
 
 ## VoltAgent/awesome-claude-code-subagents
 
-Pliki w `plugins/ai-sdlc/agents/` (devops.md, architect.md, security-auditor.md, qa.md, database.md, code-reviewer.md) pochodzą z https://github.com/VoltAgent/awesome-claude-code-subagents, zmodyfikowane (dodana atrybucja, w razie potrzeby przycięte).
+The files in `plugins/ai-sdlc/agents/` (devops.md, architect.md, security-auditor.md, qa.md, database.md, code-reviewer.md) come from https://github.com/VoltAgent/awesome-claude-code-subagents, modified (attribution added, trimmed where needed).
 
 ```
 MIT License
@@ -28,8 +28,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-VoltAgent nie audytuje bezpieczeństwa treści agentów ("as is", brak gwarancji) — przegląd przed użyciem jest naszą odpowiedzialnością, nie ich.
+VoltAgent does not audit the security of its agents' content ("as is", no guarantee). Reviewing content before use is our own responsibility, not theirs.
 
 ## GitHub spec-kit
 
-Instalowany jako CLI w repo-konsumencie (`specify init`), nie jest zwendorowany w tym repo. MIT License, https://github.com/github/spec-kit.
+Installed as a CLI in the consuming repository (`specify init`), not vendored into this repository. MIT License, https://github.com/github/spec-kit.

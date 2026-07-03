@@ -1,56 +1,58 @@
 ---
-description: Start pracy nad jednym GitHub Issue — ściąga treść, prowadzi przez cały flow spec-kit automatycznie, zatrzymuje się tylko przy realnych decyzjach człowieka.
-argument-hint: <numer-issue>
+description: Start work on one GitHub issue. Pulls the content, drives the whole spec-kit flow on its own, stops only for real human decisions.
+argument-hint: <issue-number>
 allowed-tools: Read, Glob, Bash(gh issue view:*), Bash(git branch:*), Bash(git status:*), Bash(git checkout:*), Bash(git push:*), Bash(gh pr create:*), Bash(git log:*)
 ---
 
-Argument: `$ARGUMENTS` — numer issue. Brak numeru → zapytaj, nie zgaduj.
+Argument: `$ARGUMENTS` is the issue number. No number given: ask, do not guess.
 
-## Krok 0 — nowy start czy powrót?
+Check `.specify/memory/constitution.md` if it exists. If it states a communication language for this project, talk to the user in that language for the rest of this command. Otherwise, reply in the language the user is writing in.
 
-Sprawdź, czy `specs/$ARGUMENTS-*/` już istnieje.
+## Step 0: new start or resume?
 
-- **Nie istnieje** → nowy start, idź do "Nowy start" niżej.
-- **Istnieje** → to powrót do czegoś, co już było zaczęte. Przeczytaj `specs/$ARGUMENTS-*/handoff.md` (jeśli jest) i pole `stage` w `status.yaml` — to jest Twój punkt odniesienia, od którego kroku kontynuować (`specified`→krok 4, `planned`→krok 6, `implementing`→krok 7/8, `pr-open`→sprawdź PR, zapytaj co poprawić). Powiedz użytkownikowi krótko, co było zrobione i jaki był "Następny krok" z handoffu, np.: *"Wracam do #$ARGUMENTS. Ostatnio: <skrót z handoff.md>, stage: <stage>. Kontynuuję od: <następny krok>."* Nie uruchamiaj ponownie kroków, które `stage` wskazuje jako już zrobione; jeśli bramka była `approved`, nie pytaj o nią drugi raz. Jeśli `handoff.md` nie istnieje, a `status.yaml` też nie ma sensownego `stage` — oceń stan z `git log`/`tasks.md` i powiedz użytkownikowi, co widzisz, zanim ruszysz dalej.
+Check whether `specs/$ARGUMENTS-*/` already exists.
 
-## Nowy start — co robisz automatycznie, bez pytania użytkownika o zgodę na każdy krok
+- Does not exist: this is a new start. Go to "New start" below.
+- Exists: this is a resume of something already started. Read `specs/$ARGUMENTS-*/handoff.md` if present, and the `stage` field in `status.yaml`. That field is your reference point for which step to resume from (`specified` means go to step 4, `planned` means go to step 6, `implementing` means go to step 7 or 8, `pr-open` means check the PR and ask what needs fixing). Tell the user briefly what was done and what the handoff's "Next step" was, for example: "Resuming issue #$ARGUMENTS. Last time: <summary from handoff.md>, stage: <stage>. Continuing from: <next step>." Do not rerun steps that `stage` marks as already done. If a gate was already approved, do not ask about it again. If there is no `handoff.md` and `status.yaml` has no useful `stage` either, read `git log` and `tasks.md`, tell the user what you see, then proceed.
 
-1. `gh issue view $ARGUMENTS` — pobierz tytuł i treść.
-2. Sprawdź `git status`/`git branch`. Jeśli jesteś na głównej brance z czystym stanem — zapytaj, czy przełączyć na `issue-$ARGUMENTS` (tylko po "tak"). Jeśli już jesteś na roboczej brance — zostań na niej.
-3. Odpal `/speckit.specify` na podstawie treści issue — użytkownik nie przepisuje opisu ręcznie. **Numer powstałego spec folderu = numer issue** (`specs/$ARGUMENTS-nazwa`), nie kolejny z lokalnego licznika — dwie równoległe sesje na różnych issue nigdy nie dostaną tego samego numeru.
-4. Odpal `/speckit.clarify`. Jeśli nie ma niejasności — przejdź dalej bez zatrzymywania się. Jeśli są — **to jest moment, w którym pytasz użytkownika** (normalnym tekstem w czacie, nie osobną komendą) i czekasz na odpowiedź.
-5. Odpal `/speckit.plan`. Zaktualizuj `stage: planned` w `status.yaml`.
-6. **STOP — sprawdź kategorię zmiany** (patrz sekcja "Bramka" niżej). Jeśli kategoria krytyczna: zatrzymaj się tutaj, nie idź dalej, dopóki nie zobaczysz `approved` w `status.yaml`. To jest **jedyny** stop w całym flow.
-7. Po zatwierdzeniu (albo od razu, jeśli nie było wymagane): zaktualizuj `stage: implementing`, potem `/speckit.tasks`, `/speckit.implement` — deleguj kawałki pracy zgodnie z tabelą "Delegacja" niżej, resztę implementuj sam.
-8. Po implementacji: review (`code-reviewer` zawsze; `security-auditor` jeśli kategoria to `security` albo zmiana dotyka auth/danych). To automatyczny krok jakości, nie bramka — nie pytasz o zgodę, sam poprawiasz, co review wykaże.
-9. Jeśli nie było żadnych nierozwiązanych pytań/blokerów: **otwórz PR sam** (`gh pr create`), z opisem co zrobiono i `Closes #$ARGUMENTS`. Zaktualizuj `stage: pr-open`. Użytkownik przegląda wynik w PR — to jest jego punkt kontroli nad implementacją, nie osobny stop w czacie. Jeśli coś jest nierozstrzygnięte — zapytaj przed otwarciem PR, nie otwieraj z niedopowiedzeniami.
-10. **Automatycznie, bez pytania:** wykonaj procedurę z `commands/handoff.md` (zapis stanu do `specs/$ARGUMENTS-*/handoff.md`). Nie musisz o to prosić użytkownika — robisz to sam, zawsze na końcu, żeby ewentualny powrót (patrz Krok 0) miał z czego czytać. Użytkownik może i tak wywołać `/handoff` ręcznie w dowolnym momencie wcześniej (np. kończąc sesję w połowie pracy) — to się nie wyklucza.
+## New start: what you do on your own, without asking for approval at every step
 
-**Nie uruchamiaj** `/speckit.github.taskstoissues` — `tasks.md` zostaje lokalny, jedyną kartą na GitHubie jest issue `$ARGUMENTS`.
+1. `gh issue view $ARGUMENTS`: pull the title and body.
+2. Check `git status`/`git branch`. If you are on the main branch with a clean working tree, ask whether to switch to `issue-$ARGUMENTS` (only after a "yes"). If you are already on a working branch, stay on it.
+3. Run `/speckit.specify` based on the issue content, so the user does not have to retype the description. The resulting spec folder number must equal the issue number (`specs/$ARGUMENTS-name`), not the next number from a local counter, so two parallel sessions on different issues never collide.
+4. Run `/speckit.clarify`. If there is nothing unclear, move on without stopping. If there is, this is the moment to ask the user (plain text in the chat, not a separate command) and wait for an answer.
+5. Run `/speckit.plan`. Update `stage: planned` in `status.yaml`.
+6. STOP and check the change category (see "Gate" below). If the category is critical, stop here and do not continue until you see `approved` in `status.yaml`. This is the only stop in the whole flow.
+7. Once approved (or immediately, if approval was not required), update `stage: implementing`, then run `/speckit.tasks` and `/speckit.implement`. Delegate pieces of the work per the table below; implement the rest yourself.
+8. After implementation: review (`code-reviewer` always, `security-auditor` if the category is `security` or the change touches auth or data). This is an automatic quality step, not a gate. Do not ask for approval, just fix what the review finds.
+9. If there are no unresolved questions or blockers, open a pull request yourself (`gh pr create`) describing what was done, with `Closes #$ARGUMENTS`. Update `stage: pr-open`. The user reviews the result in the PR; that is their point of control over the implementation, not a separate stop in the chat. If something is unresolved, ask before opening the PR rather than opening it with open questions.
+10. Automatically, without asking: run the procedure in `commands/handoff.md` (writes state to `specs/$ARGUMENTS-*/handoff.md`). You do not need to be asked; do this every time at the end, so a later resume (see Step 0) has something to read from. The user can still call `/handoff` manually at any earlier point (for example, ending a session mid-implementation); that does not conflict with the automatic call.
 
-## Bramka — kiedy się zatrzymać i co wtedy napisać
+Do not run `/speckit.github.taskstoissues`. `tasks.md` stays local; the only card on GitHub is issue `$ARGUMENTS`.
 
-Kategoria zmiany (oceniasz sam, na podstawie treści issue/planu): `infrastructure`, `security`, `data`, `payments` → **krytyczna**. Wszystko inne → nie krytyczna.
+## Gate: when to stop and what to say
 
-**Jest jedna bramka w całym flow — przed implementacją (krok 6), nie po niej.** Zatwierdzasz **podejście**, zanim powstanie jakikolwiek kod. Po implementacji **nie ma** drugiej bramki w czacie — realny wynik (diff) użytkownik ocenia w PR, nie przez kolejne "tak/nie" w sesji.
+You judge the category yourself from the issue content or the plan: `infrastructure`, `security`, `data`, `payments` are critical. Everything else is not.
 
-**Jeśli kategoria krytyczna:** napisz użytkownikowi dosłownie coś w stylu: *"Ta zmiana dotyka kategorii `<kategoria>` — zanim pójdę dalej, uruchom `/stage approve plan`."* Potem **czekaj** — nie implementuj, nie zakładaj zgody. Użytkownik sam wpisuje tę komendę (`stage-approve.md`, zapisuje zgodę do `status.yaml` z datą/aktorem/commitem). Gdy zobaczysz w pliku `approved` — kontynuuj od miejsca, w którym stanąłeś, aż do otwarcia PR (krok 9), bez kolejnego stopu.
+There is one gate in the whole flow, before implementation (step 6), not after it. You approve the approach before any code exists. There is no second gate after implementation; the user judges the real result (the diff) in the PR, not through another yes/no in the chat.
 
-**Jeśli kategoria nie krytyczna:** nie zatrzymuj się wcale, nie wspominaj o bramce, idź do samego PR.
+If the category is critical, tell the user something like: "This change touches the `<category>` category. Before I continue, run `/stage approve plan`." Then wait. Do not implement, do not assume approval. The user types that command themselves (`stage-approve.md` writes the approval into `status.yaml` with date, actor, and commit). Once you see `approved` in the file, continue from where you stopped, all the way to opening the PR (step 9), without another stop.
 
-**To nie to samo co delegacja review w kroku 8** (tabela niżej): `code-reviewer` ogląda diff **zawsze**, niezależnie od kategorii; `security-auditor` dołącza tylko dla kategorii `security`. To jest kwestia **kto patrzy na kod**, nie **czy człowiek musi zatwierdzić** — review w kroku 8 dzieje się zawsze automatycznie, bramka w kroku 6 tylko dla kategorii krytycznych.
+If the category is not critical, do not stop at all, do not mention the gate, go straight to the PR.
 
-## Delegacja podczas `/speckit.implement` — jawna zasada
+This is not the same as the review delegation in step 8 (table below): `code-reviewer` looks at the diff always, regardless of category; `security-auditor` joins only for the `security` category. That is about who looks at the code, not about whether a human must approve. Review in step 8 always happens automatically; the gate in step 6 only applies to critical categories.
 
-Nie deleguj z automatu i nie decyduj "na czuja" — trzymaj się tabeli. Jeśli task nie pasuje do żadnego wiersza, zrób go sam, bez wołania specjalisty:
+## Delegation during `/speckit.implement`
 
-| Task dotyczy | Delegacja do (`Task` tool, `subagent_type`) |
+Do not delegate automatically or by feel. Follow this table. If a task does not clearly match any row, do it yourself, without calling a specialist:
+
+| Task is about | Delegate to (`Task` tool, `subagent_type`) |
 |---|---|
-| migracja, schema, zapytanie SQL, wydajność PostgreSQL | `postgres-pro` |
-| Terraform/Ansible/Docker/Coolify/CI pipeline | `devops-engineer` |
-| granica modułów, kontrakt API, decyzja projektowa | `architect-reviewer` |
-| strategia/pokrycie testów, scenariusze QA | `qa-expert` |
-| każdy diff w kroku 8 (review, przed PR) | `code-reviewer` (zawsze) + `security-auditor` (gdy kategoria `security` / dotyczy auth/danych) |
-| generyczny kod aplikacji (reszta) | robisz sam, bez delegacji |
+| migration, schema, SQL query, PostgreSQL performance | `postgres-pro` |
+| Terraform, Ansible, Docker, Coolify, CI pipeline | `devops-engineer` |
+| module boundary, API contract, design decision | `architect-reviewer` |
+| test strategy, test coverage, QA scenarios | `qa-expert` |
+| any diff in step 8 (review, before the PR) | `code-reviewer` (always) plus `security-auditor` (when the category is `security`, or auth or data is touched) |
+| generic application code (everything else) | you do it yourself, no delegation |
 
-Jeśli użytkownik poprosi o pracę równoległą na kilku issue naraz — to on sam otwiera kolejny terminal i tam odpala `claude` + `/work <inny-numer>`. Ty (ta komenda) tego nie robisz.
+If the user wants to work on several issues in parallel, that is on them: they open another terminal and run `claude` plus `/work <another number>` there. This command does not do that for them.

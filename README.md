@@ -1,100 +1,102 @@
 # ai-sdlc-plugin
 
-Silnik AI-SDLC — instalowalny jako Claude Code plugin w **dowolnym repo** (nie tylko `template-app`/`template-admin`). Instalujesz to **w repo, nad którym pracujesz**, nie pracujesz tutaj nad featurem.
+An AI SDLC engine, installable as a Claude Code plugin in any repository. You install this in the repository you are actually working in; you do not work on a feature here.
 
-## Co dostarcza i skąd pochodzi
+## What it provides and where it comes from
 
-| Potrzeba | Skąd | Gdzie |
+| Need | Source | Location |
 |---|---|---|
-| Spec → plan → tasks → implement | [spec-kit](https://github.com/github/spec-kit) (CLI, MIT) | instalujesz w repo-konsumencie |
-| Subagenty-wykonawcy | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 6 ról | `plugins/ai-sdlc/agents/` |
-| Bramka akceptacji, `/work`, `/status`, `/handoff` | własne — nic gotowego tego nie robi jawnie | `plugins/ai-sdlc/commands/` |
+| Spec, plan, tasks, implement | spec-kit (CLI, MIT): https://github.com/github/spec-kit | installed in the consuming repository |
+| Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), 6 roles: https://github.com/VoltAgent/awesome-claude-code-subagents | `plugins/ai-sdlc/agents/` |
+| Approval gate, `/work`, `/status`, `/handoff` | our own, because nothing off the shelf does this explicitly | `plugins/ai-sdlc/commands/` |
 
-## Instalacja w repo, nad którym pracujesz (raz)
+## Install in the repository you are working in (once)
 
 ```bash
 claude plugin marketplace add rootsher/ai-sdlc-plugin --scope project
 claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
-specify init    # spec-kit: wymaga Python 3.11+ i uv
+specify init
 ```
-Potem w sesji `claude`, jednorazowo:
+Requires Python 3.11 or later and `uv` for spec-kit.
+
+Then, once, in a `claude` session:
 ```
 /speckit.constitution
 ```
-Deklarujesz tu nazwę i zasady **tego konkretnego projektu** (zapis do `.specify/memory/constitution.md`).
+This records the name and principles of this particular project, written to `.specify/memory/constitution.md`. It is also where you can state a communication language for this project (for example, "communicate with the user in Polish"); the commands in this plugin check that file and follow it. If nothing is stated, they reply in whatever language the user is writing in.
 
-## Praca nad jednym feature/bugiem — kto, co, i kiedy
+## Working on one feature or bug: who does what, and when
 
-Dotyczy każdego repo, w którym ten plugin jest zainstalowany (po `specify init` i `/speckit.constitution` — patrz wyżej). Zasada: **tylko trzy momenty wymagają od Ciebie czegokolwiek** — opisanie taska, odpowiedź na bramkę (jeśli się pojawi) i `/handoff` na koniec. Cała reszta dzieje się sama.
+This applies to any repository where this plugin is installed, after `specify init` and `/speckit.constitution` above. Only three moments need anything from you: describing the task, answering the gate if it appears, and nothing else, since handoff is now automatic.
 
-**1 — Ty, na GitHubie (poza sesją Claude).** Tworzysz Issue: tytuł + opis po polsku. To Twój backlog.
+**1. You, on GitHub, outside the Claude session.** Create an issue: a title and a description, in plain language. That is your backlog.
 
-**2 — Ty, w terminalu: jedna komenda.**
+**2. You, in the terminal: one command.**
 ```
 claude
 /work 42
 ```
-(42 = numer Twojego issue)
+(42 is your issue number)
 
-**3 — Claude, automatycznie, bez pytania o zgodę na każdy krok:** ściąga treść issue, pisze spec (`specs/42-nazwa/spec.md`), pisze plan (`plan.md`). **Jedyny moment, w którym może się do Ciebie odezwać:** jeśli coś w Twoim opisie jest niejasne — zada pytanie w czacie. Odpowiadasz normalnym tekstem, nie komendą. Jeśli wszystko jasne — nie zobaczysz tu nic, Claude jedzie dalej sam.
+**3. Claude, automatically, without asking for approval at every step.** It pulls the issue content, writes the spec (`specs/42-name/spec.md`), writes the plan (`plan.md`). The one moment it might speak to you: if something in your description is unclear, it asks in the chat. You answer in plain text, not a command. If everything is clear, you will not see anything here; Claude moves on by itself.
 
-**4 — BRAMKA, ale tylko czasami, i tylko jedna w całym flow.** Jeśli task dotyczy infrastruktury, bezpieczeństwa, danych albo płatności, Claude **zatrzyma się tutaj, przed napisaniem kodu**, i napisze wprost, np.: *"Ta zmiana dotyka kategorii `security` — zanim pójdę dalej, uruchom `/stage approve plan`."* **To jest sygnał, że masz coś zrobić** — wpisujesz dosłownie tę komendę. Ona sama zapyta "tak/nie", zapisze zgodę do pliku z datą i Twoim loginem, zrobi commit. Jeśli task nie dotyczy żadnej z tych czterech kategorii — **ten krok się w ogóle nie pojawi**, Claude jedzie dalej bez pytania. Po tym punkcie **nie ma już żadnej bramki w czacie** — dalej wszystko dzieje się automatycznie, aż do PR.
+**4. A gate, but only sometimes, and only once in the whole flow.** If the task touches infrastructure, security, data, or payments, Claude stops here, before writing any code, and says so directly, for example: "This change touches the `security` category. Before I continue, run `/stage approve plan`." That is the signal that you need to do something: you type that exact command. It asks yes or no, writes the approval to a file with the date and your login, and commits. If the task does not touch any of those four categories, this step does not appear at all; Claude keeps going without asking. After this point there is no further gate in the chat; everything else happens automatically, up to the pull request.
 
-**5 — Claude, automatycznie: implementacja, review, PR.** Po zgodzie (albo od razu, jeśli bramka się nie pojawiła) Claude sam pisze kod, delegując specjalistyczne kawałki do agentów (tabela w `plugins/ai-sdlc/commands/work.md`), robi review (`code-reviewer` zawsze + `security-auditor` dla kategorii `security`), i **sam otwiera PR** z `Closes #42` i podsumowaniem co zrobił — bez pytania o zgodę, chyba że po drodze natrafi na coś nierozstrzygnięte. **Realny wynik oceniasz w PR, nie przez kolejne "tak/nie" w sesji** — to jest Twój punkt kontroli nad implementacją.
+**5. Claude, automatically: implementation, review, pull request.** After approval (or immediately, if no gate applied), Claude writes the code itself, delegating specialized pieces to agents (table in `plugins/ai-sdlc/commands/work.md`), runs review (`code-reviewer` always, plus `security-auditor` for the `security` category), and opens the pull request itself, with `Closes #42` and a summary of what it did, without asking for approval, unless it hits something unresolved along the way. You judge the real result in the pull request, not through another yes or no in the session; that is your point of control over the implementation.
 
-**6 — automatycznie, nic nie musisz robić.** Po otwarciu PR Claude sam wykonuje `/handoff` — zapisuje do `specs/42-nazwa/handoff.md`: co zrobione, jakie decyzje, co zablokowane, co dalej. **Po co to:** sesja Claude Code się kończy (zamykasz terminal, wracasz za dzień) — historia czatu nie jest trwałym miejscem na stan pracy (długie sesje są automatycznie kompresowane, szczegóły się gubią). Ten plik to jedyne miejsce, z którego kolejna sesja (zero pamięci tej rozmowy) wie, co się działo.
+**6. Automatically, nothing for you to do.** After opening the pull request, Claude runs `/handoff` itself, writing to `specs/42-name/handoff.md`: what was done, what was decided, what is blocked, what is next, then commits and pushes that file to the same branch, so it lands inside the open pull request automatically. Sessions end; chat history is not a durable place to keep state, since long sessions get compacted and detail is lost. This file is the one place a later session, with zero memory of this conversation, can read from.
 
-**7 — jeśli coś trzeba poprawić później: ta sama komenda.**
+**7. If something needs fixing later: the same command.**
 ```
 claude
 /work 42
 ```
-`/work` rozpoznaje, że `specs/42-*/` już istnieje, czyta `handoff.md`, mówi Ci krótko co było zrobione i skąd kontynuuje — **nie zaczyna specyfikacji od nowa**. Nie ma osobnej komendy "resume" — `/work` jest tym samym poleceniem dla nowego startu i dla powrotu.
+`/work` recognizes that `specs/42-*/` already exists, reads `handoff.md`, tells you briefly what was done and where it is resuming from, and does not restart the specification from scratch. There is no separate "resume" command; `/work` is the same command for a new start and for a return.
 
-Możesz też wywołać `/handoff` ręcznie w dowolnym momencie wcześniej (np. kończysz sesję w połowie implementacji) — to się nie wyklucza z automatycznym wywołaniem na końcu.
+You can also call `/handoff` manually at any earlier point, for example when ending a session in the middle of implementation; that does not conflict with the automatic call at the end.
 
 ```mermaid
 flowchart TD
-    A("Ty: opisujesz task\nw GitHub Issue") --> B("Ty: claude, /work 42")
-    B --> C("Claude: spec + plan\n(sam, bez pytania)")
-    C -.->|"czasem: pytanie\no niejasność"| C
-    C --> D{"Infra / security /\ndane / płatności?"}
-    D -->|"tak"| E("Ty: /stage approve plan")
-    D -->|"nie — bez stopu"| F("Claude: implementacja\n+ review + PR, sam")
+    A("You: describe the task\nas a GitHub issue") --> B("You: claude, /work 42")
+    B --> C("Claude: spec and plan\non its own")
+    C -.->|"sometimes: a question\nabout something unclear"| C
+    C --> D{"Infrastructure, security,\ndata, or payments?"}
+    D -->|"yes"| E("You: /stage approve plan")
+    D -->|"no, no stop"| F("Claude: implementation,\nreview, PR, on its own")
     E --> F
-    F --> G("Claude: /handoff\nautomatycznie")
-    G --> H("Ty: oceniasz w PR")
-    H -.->|"coś do poprawy?"| I("Ty: /work 42 ponownie\n= powrót, nie nowy start")
+    F --> G("Claude: /handoff\nautomatically")
+    G --> H("You: review the PR")
+    H -.->|"something to fix?"| I("You: /work 42 again,\na resume, not a new start")
 ```
 
-### Gdy ten plugin się zmieni
+## When this plugin changes
 
-Zmiany tutaj **nie docierają automatycznie** do repo, które go zainstalowały. W każdym z nich, kiedy chcesz zaktualizować:
+Changes here do not reach the repositories that installed it automatically. In each of them, when you want to update:
 ```bash
 claude plugin marketplace update ai-sdlc-plugin
 claude plugin update ai-sdlc@ai-sdlc-plugin
 ```
-Potem restart sesji (`exit`, `claude` ponownie) — plugin ładuje się na starcie sesji, nie w jej trakcie.
+Then restart the session (`exit`, then `claude` again); the plugin loads at session start, not mid-session.
 
-## Subagenty i ich prawdziwe nazwy wywołania
+## Agents and their real invocation names
 
-| Plik | `subagent_type` | Rola |
+| File | `subagent_type` | Role |
 |---|---|---|
-| `devops.md` | `devops-engineer` | Terraform/Ansible/Docker/Coolify |
-| `architect.md` | `architect-reviewer` | granice modułów, kontrakty, decyzje projektowe |
-| `security-auditor.md` | `security-auditor` | bezpieczeństwo, uprawnienia, IaC |
-| `qa.md` | `qa-expert` | testy, regresje |
-| `database.md` | `postgres-pro` | PostgreSQL, migracje, współbieżność |
-| `code-reviewer.md` | `code-reviewer` | review diffu |
+| `devops.md` | `devops-engineer` | Terraform, Ansible, Docker, Coolify |
+| `architect.md` | `architect-reviewer` | module boundaries, contracts, design decisions |
+| `security-auditor.md` | `security-auditor` | security, permissions, infrastructure as code |
+| `qa.md` | `qa-expert` | tests, regressions |
+| `database.md` | `postgres-pro` | PostgreSQL, migrations, concurrency |
+| `code-reviewer.md` | `code-reviewer` | diff review |
 
-Kiedy który task trafia do którego agenta: tabela w `plugins/ai-sdlc/commands/work.md` (to jedyna kopia — żyje w pluginie, więc faktycznie dociera do sesji w repo-konsumencie). Atrybucja licencji: `docs/THIRD_PARTY_LICENSES.md`.
+Which task goes to which agent: the table in `plugins/ai-sdlc/commands/work.md`, the one copy that actually reaches a session in a consuming repository. License attribution: `docs/THIRD_PARTY_LICENSES.md`.
 
-## Bramka akceptacji — w skrócie
+## The approval gate, in short
 
-Jedna bramka w całym flow — **przed implementacją**, nie po niej. Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto` — zawsze wymagają jawnej zgody człowieka (`/stage approve plan`), zapisanej w `specs/<numer-issue>-nazwa/status.yaml` z aktorem, datą i commitem. Realny wynik implementacji oceniasz w PR, nie przez drugą bramkę w czacie — zobacz uzasadnienie w `docs/adr/0005-single-gate-before-implementation.md`.
+One gate in the whole flow, before implementation, not after it. Full reasoning: `docs/adr/0005-single-gate-before-implementation.md`. The categories `infrastructure`, `security`, `data`, and `payments` never allow `mode: auto`; they always require an explicit human approval (`/stage approve plan`), recorded in `specs/<issue-number>-name/status.yaml` with an actor, a date, and a commit. The real result of the implementation is judged in the pull request, not through a second gate in the chat.
 
-**Ważne o tym repo:** `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/` (ten plik włącznie) to dokumentacja **tylko tego repo** — nie trafiają do repo, które instalują ten plugin. Do nich dociera wyłącznie `plugins/ai-sdlc/` (agenci + komendy). Jeśli jakaś reguła ma obowiązywać podczas realnej pracy w innym repo — musi być zapisana w pliku komendy/agenta w `plugins/ai-sdlc/`, nie tutaj.
+A note about this repository itself: `README.md`, `AGENTS.md`, `CLAUDE.md`, and `docs/` (this file included) are documentation for this repository only; they do not reach a repository that installs this plugin. Only `plugins/ai-sdlc/` (agents and commands) does. If a rule needs to hold during real work in another repository, it belongs in a command or agent file under `plugins/ai-sdlc/`, not here.
 
-## Decyzje i uzasadnienia
+## Decisions and reasoning
 
-`docs/stages/00-foundation/{spec.md,plan.md,decisions.md}`, `docs/adr/`.
+`docs/stages/00-foundation/{spec.md, plan.md, decisions.md}`, `docs/adr/`.

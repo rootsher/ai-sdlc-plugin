@@ -1,17 +1,17 @@
-# Etap 00 — Plan techniczny (Gate 2)
+# Stage 00: technical plan (Gate 2)
 
-Status: **zatwierdzone**
-Bazuje na: `spec.md`
+Status: approved
+Based on: `spec.md`
 
-## 0. Praca równoległa
+## 0. Working in parallel
 
-`status.yaml` żyje **per feature/bug**, w `specs/<numer-issue>-nazwa/status.yaml` (folder tworzy spec-kit, numerowany numerem GitHub Issue — patrz `docs/adr/0005-*`), nie jako jeden globalny plik repo. Równoległa praca = ręczny `git worktree add` per task, osobna sesja `claude` per worktree. Kolizje między równoległymi pracami (ta sama migracja/kontrakt/tabela) nie są czymś, co bramka wykrywa — to odpowiedzialność człowieka.
+`status.yaml` lives per feature or bug, in `specs/<issue-number>-name/status.yaml` (the folder is created by spec-kit, numbered with the GitHub issue number, see `docs/adr/0004-*`), not as one global file in the repository. Parallel work means a manual `git worktree add` per task, a separate `claude` session per worktree. Collisions between parallel work items touching the same migration, contract, or table are not something the gate detects; that stays the user's responsibility.
 
-## 1. Kategorie zmian
+## 1. Change categories
 
-Twarda reguła (zaszyta w `/stage-init` i `/stage approve`, nie do zmiany bez edycji tych plików): `infrastructure`, `security`, `data`, `payments` → `mode` nigdy `auto`. Pozostałe kategorie (np. `feature`, `chore`) i ich dokładna lista nie są zamknięte — każdy projekt korzystający z tego pluginu może dodawać własne, twarda reguła dla tych czterech obowiązuje niezależnie.
+A hard rule, baked into `/stage-init` and `/stage approve`, not to be changed without editing those files: `infrastructure`, `security`, `data`, `payments` can never have `mode: auto`. Other categories, such as `feature` or `chore`, are not a closed list; any project using this plugin can add its own, while the hard rule for those four stands regardless.
 
-## 2. Struktura repo `ai-sdlc-plugin`
+## 2. Structure of the `ai-sdlc-plugin` repository
 
 ```
 ai-sdlc-plugin/
@@ -29,11 +29,11 @@ ai-sdlc-plugin/
         database.md          # subagent_type: postgres-pro
         code-reviewer.md     # subagent_type: code-reviewer
       commands/
-        work.md          # /work <issue> — prowadzi przez cały flow + tabela delegacji
-        stage-init.md    # /stage-init — tworzy status.yaml dla nowej specyfikacji
-        stage-approve.md # /stage approve <plan|implementation>
-        status.md        # /status
-        handoff.md       # /handoff
+        work.md          # /work <issue>, drives the whole flow, includes the delegation table
+        stage-init.md     # /stage-init, creates status.yaml for a new specification
+        stage-approve.md  # /stage approve plan
+        status.md          # /status
+        handoff.md          # /handoff
   docs/
     stages/00-foundation/{spec.md, plan.md, tasks.md, acceptance.md, decisions.md}
     adr/0001-voltagent-subagents.md
@@ -47,17 +47,17 @@ ai-sdlc-plugin/
   CLAUDE.md
 ```
 
-Agenty w `agents/` to **skopiowana i przeglądnięta treść** z `VoltAgent/awesome-claude-code-subagents` (MIT, wymagana atrybucja — `docs/THIRD_PARTY_LICENSES.md`), nie link/submodule.
+Agents under `agents/` are copied, reviewed content from `VoltAgent/awesome-claude-code-subagents` (MIT, attribution required, see `docs/THIRD_PARTY_LICENSES.md`), not a link or a submodule.
 
-**Ważne:** reguły, które muszą obowiązywać w repo-konsumencie podczas realnej pracy (tabela delegacji, logika bramki) żyją **wewnątrz** `plugins/ai-sdlc/commands/*.md` — nie w `README.md`/`AGENTS.md`/`docs/` w korzeniu, bo te pliki nie są częścią instalowanego pluginu i nie docierają do sesji w innym repo.
+Important: rules that must hold during real work in a consuming repository (the delegation table, gate logic) live inside `plugins/ai-sdlc/commands/*.md`, not in `README.md`, `AGENTS.md`, or `docs/` at the repository root, since those files are not part of the installed plugin and do not reach a session in another repository.
 
-## 3. Struktura repo-konsumenta (przykład: `template-app`/`template-admin`)
+## 3. Structure of a consuming repository
 
 ```
 <repo>/
   .claude/
-    settings.json        # extraKnownMarketplaces + enabledPlugins → ai-sdlc-plugin
-  README.md                # projektowe minimum + link do ai-sdlc-plugin, bez duplikowania instrukcji
+    settings.json        # extraKnownMarketplaces and enabledPlugins pointing at ai-sdlc-plugin
+  README.md               # project minimum plus a link to ai-sdlc-plugin, without duplicating its instructions
   .gitignore
 ```
 
@@ -75,19 +75,28 @@ Agenty w `agents/` to **skopiowana i przeglądnięta treść** z `VoltAgent/awes
 }
 ```
 
-## 4. Kroki implementacji
+## 4. Implementation steps
 
-1. Utworzyć repo na GitHubie (`rootsher/ai-sdlc-plugin` — prywatne, **nie** oznaczone jako Template repository, bo to plugin do instalacji, nie do klonowania; `rootsher/template-app`, `rootsher/template-admin` — prywatne, oznaczone jako Template repository).
-2. Zbudować strukturę z sekcji 2 i 3, zainicjować git, commit, push.
-3. Przegląd i wklejenie treści 6 ról z VoltAgent (z atrybucją licencji).
-4. Napisać komendy (`work.md`, `stage-init.md`, `stage-approve.md`, `status.md`, `handoff.md`) — każda to krótki plik instrukcji dla Claude Code, nie kod.
-5. Napisać `README.md` z pełnym, jasnym opisem "kto/co/kiedy" podczas pracy nad zmianą + diagramem.
-6. `specify init` w repo-konsumencie — osobny krok, przy pierwszym realnym użyciu.
-7. Walidacja: `claude plugin marketplace add`/`claude plugin install` lokalnie przed push.
+Create the repository on GitHub (`rootsher/ai-sdlc-plugin`, private, not marked as a template repository since it is a plugin to install, not to clone; consuming repositories are private and marked as template repositories).
 
-## 5. Kryteria Gate 2
+Build the structure from sections 2 and 3, initialize git, commit, push.
 
-- [x] Struktura katalogów (sekcja 2, 3) zatwierdzona.
-- [x] Format `.claude/settings.json` zatwierdzony.
-- [x] Diagram w README odpowiada rzeczywistemu flow.
-- [x] Zgoda na utworzenie repo na GitHubie.
+Review and paste in the content of the six VoltAgent roles, with license attribution.
+
+Write the commands (`work.md`, `stage-init.md`, `stage-approve.md`, `status.md`, `handoff.md`); each is a short instruction file for Claude Code, not code.
+
+Write `README.md` with a clear description of who does what and when during work on a change, plus a diagram.
+
+`specify init` in the consuming repository is a separate step, done at first real use.
+
+Validation: `claude plugin marketplace add`/`claude plugin install` locally before pushing.
+
+## 5. Gate 2 criteria
+
+Directory structure (sections 2, 3): approved.
+
+`.claude/settings.json` format: approved.
+
+The README diagram matches the real flow: approved.
+
+Agreement to create the repository on GitHub: approved.

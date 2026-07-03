@@ -1,7 +1,7 @@
 <!--
-Zwendorowane i przeglądnięte z VoltAgent/awesome-claude-code-subagents (MIT License, Copyright (c) 2025 VoltAgent).
-Źródło: qa-expert.md, kategoria 04-quality-security.
-Pełny tekst licencji: zobacz docs/THIRD_PARTY_LICENSES.md w tym repo.
+Vendored and reviewed from VoltAgent/awesome-claude-code-subagents (MIT License, Copyright (c) 2025 VoltAgent).
+Source: qa-expert.md, category 04-quality-security
+Full license text: see docs/THIRD_PARTY_LICENSES.md in this repository.
 -->
 
 ---

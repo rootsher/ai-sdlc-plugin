@@ -1,21 +1,25 @@
-# ADR-0004: Numeracja specs/ADR odporna na pracę równoległą + taski zostają lokalne
+# ADR-0004: Spec and ADR numbering resilient to parallel work, and tasks stay local
 
-Status: zaakceptowane (2026-12-06)
+Status: accepted (2026-12-06)
 
-## Kontekst
+## Context
 
-Dwa problemy znalezione przy pytaniu o pracę równoległą:
+Two problems surfaced while discussing parallel work.
 
-1. spec-kit numeruje `specs/NNN-nazwa` jako `max+1` ze skanu **lokalnego** `specs/` w danym worktree — nie widzi sąsiednich worktree. Potwierdzony, znany problem community (`jantman/robot-army#41`, `Stelliad/stelliad-skills#24`): dwie równoległe sesje mogą wylosować ten sam numer.
-2. Rozszerzenie `/speckit.github.taskstoissues` tworzy osobne, siostrzane issues (`T001`, `T002`...) per task — nie prawdziwe GitHub sub-issues (parent/child), i nie dokumentuje linkowania z powrotem do issue feature'a.
+First, spec-kit numbers `specs/NNN-name` as the highest existing number plus one, scanned only in the local worktree; it cannot see a sibling worktree. This is a known, confirmed problem in the community (reported issues about spec numbers colliding because they are scanned per worktree). Two parallel sessions can draw the same number.
 
-## Decyzja
+Second, the `/speckit.github.taskstoissues` extension creates separate, sibling issues (`T001`, `T002`, and so on) per task, not real GitHub sub-issues with a parent and child relationship, and does not document linking back to the feature's own issue.
 
-1. **Spec foldery nazywamy numerem GitHub Issue, nie sekwencyjnym licznikiem**: `specs/42-rezerwacje` nie `specs/005-rezerwacje`. Numer issue jest przydzielany centralnie przez GitHub — zero kolizji z definicji, zero potrzeby globalnego locka czy dodatkowego rozszerzenia (`speckit-global-numbering`).
-2. **ADR-y numerujemy datą**: `docs/adr/RRRR-MM-DD-tytul.md` nie `0NNN-tytul.md` — ta sama logika, ten plik jest wyjątkiem bo powstał przed tą decyzją.
-3. **Nie używamy `/speckit.github.taskstoissues`.** `tasks.md` zostaje lokalny, w worktree — jedyna karta na GitHub Projects to issue feature'a/buga, na którym robi się `/work`. Granulacja task-po-tasku jest wewnętrzną sprawą sesji Claude podczas `/speckit.implement`, nie wymaga reprezentacji na boardzie.
+## Decision
 
-## Konsekwencje
+Spec folders are named after the GitHub issue number, not a sequential counter: `specs/42-booking` rather than `specs/005-booking`. An issue number is assigned centrally by GitHub, so there is no collision by definition, and no need for a global lock or an extra extension.
 
-- `/work <issue>` musi przekazać numer issue do `/speckit.specify` tak, żeby finalny folder nosił ten numer, nie kolejny z lokalnego licznika — do zweryfikowania przy pierwszym realnym użyciu (flaga `--number` w spec-kit, potwierdzona w PR #2036 upstream).
-- Board na GitHub Projects pozostaje czytelny — jedna karta = jeden feature/bug, bez zalewu dziesiątek T00N issues.
+ADRs are numbered sequentially as before; this file documents the exception made for specs, which face the parallel worktree problem that ADRs, written less often and merged more deliberately, do not.
+
+We do not use `/speckit.github.taskstoissues`. `tasks.md` stays local, inside the worktree; the only card on GitHub is the issue for the feature or bug itself.
+
+## Consequences
+
+`/work <issue>` passes the issue number through to `/speckit.specify` so the resulting folder carries that number, not the next one from a local counter; confirmed against spec-kit's actual numbering option at first real use.
+
+The GitHub Projects board stays readable: one card per feature or bug, not flooded with dozens of `T00N` issues.

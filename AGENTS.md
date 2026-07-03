@@ -1,44 +1,48 @@
-# AGENTS.md — ai-sdlc-plugin
+# AGENTS.md: ai-sdlc-plugin
 
-Zasady kanoniczne dla pracy AI w tym repo i w każdym repo, które instaluje ten plugin. `CLAUDE.md` odsyła tutaj.
+Canonical rules for AI work in this repository and in every repository that installs this plugin. `CLAUDE.md` points here.
 
-## Filozofia
+## Philosophy
 
-Gdzie istnieje sprawdzony, utrzymywany standard — używamy go. Własne piszemy tylko tam, gdzie żaden standard nie daje potrzebnej gwarancji. Każdy plik ma być czytelny w jedno popołudnie — jeśli coś robi się niezrozumiałe, to sygnał, że za dużo budujemy sami.
+Where a proven, maintained standard exists, use it. Write something of our own only where no standard gives the guarantee we actually need. Every file should be readable and understandable in one afternoon. If something becomes hard to follow, that is a sign we are building too much ourselves.
 
-## Skąd co pochodzi
+## Where things come from
 
-- **Spec → plan → tasks → implement**: spec-kit (CLI `specify-cli`, GitHub, MIT). Nie piszemy własnych komend do tego.
-- **Subagenty-wykonawcy**: VoltAgent/awesome-claude-code-subagents (MIT), wybrany i przeglądnięty podzbiór — patrz README, sekcja "Subagenty i ich prawdziwe nazwy wywołania".
-- **Bramka akceptacji, `/status`, `/handoff`**: własne, bo nic gotowego nie daje jawnej, wymuszonej zgody człowieka per kategoria ryzyka.
+Spec, plan, tasks, implement: spec-kit (CLI `specify-cli`, GitHub, MIT). We do not write our own commands for this.
 
-## Bramka akceptacji — zasady nie do obejścia
+Executor subagents: VoltAgent/awesome-claude-code-subagents (MIT), a selected and reviewed subset. See the README section "Agents and their real invocation names".
 
-1. Kategorie `infrastructure`, `security`, `data`, `payments` **nigdy** nie mają `mode: auto`. Nie neguj tej reguły nawet jeśli użytkownik poprosi o "przyspieszenie" — zapytaj go wprost, czy rozumie, że to zdejmuje bramkę dla tej kategorii, zanim cokolwiek zmienisz w walidatorze.
-2. `status.yaml` żyje **per feature/bug** w `specs/NNN-nazwa/status.yaml`, nigdy jako jeden globalny plik repo — inaczej równoległa praca (kilka feature'ów/bugów naraz) się blokuje.
-3. Nigdy nie wpisuj `approved` bez jawnej odpowiedzi człowieka w tej samej rozmowie. To nie jest formalność — to cały sens bramki.
+The approval gate, `/status`, and `/handoff`: our own, because nothing off the shelf gives an explicit, enforced human approval per risk category.
 
-## Praca równoległa
+## The approval gate: rules that must not be bypassed
 
-Jedno zadanie (feature albo bug) = jeden `git worktree` + własna branka + własna sesja `claude` w swoim terminalu. Nie edytuj tej samej migracji/kontraktu/modelu z dwóch równoległych worktree jednocześnie — bramka tego nie wykrywa, to odpowiedzialność człowieka.
+The categories `infrastructure`, `security`, `data`, and `payments` never have `mode: auto`. Do not relax this rule even if the user asks to "speed things up". Ask them directly whether they understand this removes the gate for that category, before changing anything in the validation logic.
 
-## Role (opisowe, nie pliki agentów — chyba że faktycznie potrzebne)
+`status.yaml` lives per feature or bug, in `specs/NNN-name/status.yaml`, never as one global file in the repository. Otherwise parallel work on several features or bugs at once gets blocked.
 
-| Rola | Realizacja |
+Never write `approved` without an explicit human answer in the same conversation. This is not a formality; it is the entire point of the gate.
+
+## Working in parallel
+
+One task, whether a feature or a bug, is one git worktree, its own branch, and its own `claude` session in its own terminal. Do not edit the same migration, contract, or model from two parallel worktrees at once; the gate does not detect that, it stays the user's responsibility.
+
+## Roles (described here, not shipped as agent files unless actually needed)
+
+| Role | How it is done |
 |---|---|
-| Spec Writer / Architekt decyzji | Ty + `/speckit.specify`, `/speckit.clarify`, `/speckit.plan` |
-| Wykonawca | subagenty VoltAgent (devops-engineer, architect-reviewer, postgres-pro, qa-expert, security-auditor, code-reviewer) przez natywny `Task` tool |
-| Strażnik bramki | `commands/stage-approve.md` |
+| Spec writer, decision architect | the user plus `/speckit.specify`, `/speckit.clarify`, `/speckit.plan` |
+| Executor | VoltAgent subagents (devops-engineer, architect-reviewer, postgres-pro, qa-expert, security-auditor, code-reviewer) through the native `Task` tool |
+| Gatekeeper | `commands/stage-approve.md` |
 
-Nie twórz dodatkowych plików `.claude/agents/*.md` "na wszelki wypadek" — dodawaj rolę tylko gdy konkretne zadanie jej faktycznie potrzebuje.
+Do not create extra `.claude/agents/*.md` files "just in case". Add a role only when a specific task actually needs it.
 
-## Delegacja w `/speckit.implement` — jawna zasada, nie domyślne zachowanie
+## Delegation during `/speckit.implement`: an explicit rule, not default behavior
 
-**Ważne: ten plik (`AGENTS.md`) nie trafia do sesji w repo, które instaluje ten plugin** — tylko `plugins/ai-sdlc/` (agenci + komendy) jest faktycznie instalowane. Dlatego jedyna obowiązująca kopia reguły delegacji jest **w `plugins/ai-sdlc/commands/work.md`** (sekcja "Delegacja podczas `/speckit.implement`") — nie duplikuj jej tutaj, żeby nie rozjeżdżały się dwie wersje tej samej reguły.
+Important: this file (`AGENTS.md`) does not reach a session in a repository that installs this plugin. Only `plugins/ai-sdlc/` (agents and commands) is actually installed. So the one authoritative copy of the delegation rule lives in `plugins/ai-sdlc/commands/work.md` (the "Delegation during `/speckit.implement`" section). Do not duplicate it here; two copies of the same rule would drift apart.
 
-## Co jest odrzucone i dlaczego (pełne ADR w `docs/adr/`)
+## What was rejected, and why (full ADRs in `docs/adr/`)
 
-- BMAD-METHOD jako pakiet — ADR-0002.
-- claude-flow/Ruflo — ADR-0002.
-- spec-kit jako wendorowany plugin (tylko CLI) — ADR-0003.
-- `.claude/rules/` jako katalog — nie istnieje w obecnym Claude Code, zasady trwałe lądują w `AGENTS.md`/`CLAUDE.md`.
+BMAD-METHOD as a package: ADR-0002.
+claude-flow/Ruflo: ADR-0002.
+spec-kit as a vendored plugin, CLI only: ADR-0003.
+A `.claude/rules/` directory: it does not exist in current Claude Code, lasting rules live in `AGENTS.md`/`CLAUDE.md` instead.

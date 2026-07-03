@@ -1,19 +1,21 @@
-# ADR-0005: Jedna bramka (przed implementacją), nie dwie
+# ADR-0005: One gate, before implementation, not two
 
-Status: zaakceptowane (2026-12-07)
+Status: accepted (2026-12-07)
 
-## Kontekst
+## Context
 
-Pierwotny design miał dwie bramki dla kategorii krytycznych: `approve plan` (przed implementacją) i `approve implementation` (przed PR). Uzasadnienie było realne — plan to słowa, implementacja to konkretny diff, zatwierdzenie planu nie jest dowodem bezpiecznego wykonania — ale w praktyce drugi stop w czacie okazał się zbędną ceremonią: użytkownik i tak przegląda realny diff w PR, więc drugie "tak/nie" w sesji nie dodawało kontroli, tylko tarcie.
+The original design had two gates for critical categories: `approve plan` (before implementation) and `approve implementation` (before the pull request). The reasoning was real: a plan is words, an implementation is an actual diff, and approving the plan is not proof the execution is safe. In practice, though, the second stop in the chat turned out to be unnecessary ceremony; the user reviews the real diff in the pull request anyway, so a second yes or no in the session added friction without adding control.
 
-## Decyzja
+## Decision
 
-Zostaje **jedna bramka — `approve plan`, przed implementacją**. Po zatwierdzeniu planu (albo od razu, dla kategorii nie krytycznych) `/work` prowadzi bez przerwy przez implementację, review i **samodzielnie otwiera PR** z podsumowaniem, chyba że natrafi na coś nierozstrzygnięte. PR jest punktem kontroli nad realnym wynikiem — nie kolejna bramka w czacie.
+One gate remains: `approve plan`, before implementation. Once the plan is approved (or immediately, for non-critical categories), `/work` continues without interruption through implementation and review, and opens the pull request itself with a summary, unless it runs into something unresolved. The pull request is the point of control over the real result, not another gate in the chat.
 
-Automatyczny review (`code-reviewer` zawsze, `security-auditor` dla kategorii `security`) zostaje — to inna rzecz niż bramka: jakość/bezpieczeństwo kodu przed PR, nie jawna zgoda człowieka.
+Automatic review (`code-reviewer` always, `security-auditor` for the `security` category) stays; that is a different thing from a gate, it is code quality and safety before the PR, not explicit human approval.
 
-## Konsekwencje
+## Consequences
 
-- `status.yaml` ma tylko `approvals.plan` — pole `implementation` usunięte, bo nic go nie sprawdza.
-- `/work` otwiera PR automatycznie (`gh pr create`) — wcześniej miał pytać przed otwarciem; to też zmienione, bo rolą kontroli jest teraz PR, nie pytanie w czacie.
-- Jeśli coś pójdzie nie tak w implementacji dla kategorii krytycznej bez drugiej bramki — jedyną siatką bezpieczeństwa jest review PR przez człowieka przed mergem. To świadomie przyjęte ryzyko w zamian za mniej ceremonii.
+`status.yaml` only has `approvals.plan`; the `implementation` field was removed, since nothing checked it.
+
+`/work` opens the pull request automatically (`gh pr create`); it used to ask before opening one, and that changed too, since the role of control now belongs to the PR, not a question in the chat.
+
+If something goes wrong during implementation for a critical category without a second gate, the only safety net left is a human reviewing the PR before merge. That is a risk accepted deliberately, in exchange for less ceremony.

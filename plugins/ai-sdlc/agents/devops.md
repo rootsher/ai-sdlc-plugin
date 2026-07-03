@@ -1,7 +1,7 @@
 <!--
-Zwendorowane i przeglądnięte z VoltAgent/awesome-claude-code-subagents (MIT License, Copyright (c) 2025 VoltAgent).
-Źródło: devops-engineer.md, kategoria 03-infrastructure.
-Pełny tekst licencji: zobacz docs/THIRD_PARTY_LICENSES.md w tym repo.
+Vendored and reviewed from VoltAgent/awesome-claude-code-subagents (MIT License, Copyright (c) 2025 VoltAgent).
+Source: devops-engineer.md, category 03-infrastructure
+Full license text: see docs/THIRD_PARTY_LICENSES.md in this repository.
 -->
 
 ---

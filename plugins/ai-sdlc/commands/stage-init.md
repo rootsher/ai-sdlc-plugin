@@ -1,23 +1,25 @@
 ---
-description: Tworzy status.yaml dla nowo powstałego folderu specyfikacji (po /speckit.specify).
-argument-hint: <kategoria: infrastructure|security|data|payments|feature|chore> [mode: manual|auto]
+description: Creates status.yaml for a newly created specification folder (after /speckit.specify).
+argument-hint: <category: infrastructure|security|data|payments|feature|chore> [mode: manual|auto]
 allowed-tools: Read, Write, Glob
 ---
 
-1. Znajdź najnowszy `specs/NNN-*/` bez `status.yaml` (Glob). Jeśli jest więcej niż jeden kandydat albo zero — zapytaj, dla którego feature robimy init, nie zgaduj.
-2. Kategoria z `$ARGUMENTS` — jeśli nie podana, zapytaj. Lista kategorii na razie jest szkicem (patrz `docs/stages/00-foundation/plan.md` sekcja 1) — nowa kategoria spoza listy jest OK, dopisz ją do dokumentu po zapytaniu użytkownika.
-3. `mode` z `$ARGUMENTS` — jeśli nie podany: `manual` jako bezpieczny default.
-4. **Twarda reguła**: jeśli kategoria to `infrastructure`/`security`/`data`/`payments` i podano `mode: auto` — odmów, wyjaśnij regułę, zapisz `mode: manual` niezależnie od tego, co poproszono. To nie jest do negocjacji przez argument komendy.
-5. Zapisz plik:
+Check `.specify/memory/constitution.md` if it exists. If it states a communication language for this project, use it. Otherwise, reply in the language the user is writing in.
+
+1. Find the newest `specs/NNN-*/` without a `status.yaml` (Glob). If there is more than one candidate, or none, ask the user which feature this init is for. Do not guess.
+2. Category from `$ARGUMENTS`. If not given, ask. The category list is open; a category outside the usual set is fine, add it after asking the user.
+3. `mode` from `$ARGUMENTS`. If not given, `manual` is the safe default.
+4. Hard rule: if the category is `infrastructure`, `security`, `data`, or `payments` and `mode: auto` was requested, refuse, explain the rule, and write `mode: manual` regardless of what was asked. This is not negotiable through the command argument.
+5. Write the file:
    ```yaml
-   feature: <nazwa-folderu>
-   category: <kategoria>
+   feature: <folder-name>
+   category: <category>
    mode: <manual|auto>
    stage: specified
    approvals:
      plan: pending
    ```
-   Jedna bramka (plan) — nie ma pola `implementation`, bo nie ma drugiej bramki w czacie; realny wynik ocenia się w PR.
+   One gate (plan). There is no `implementation` field, because there is no second gate in the chat; the real result is judged in the pull request.
 
-   **`stage`** to pole, które `/work` aktualizuje przy każdym przejściu (`specified` → `planned` → `implementing` → `pr-open`) — dzięki temu `/status` pokazuje realny postęp, nie tylko stan bramki. Nie aktualizujesz tego pola tutaj poza wartością startową.
-6. Nie commituj automatycznie — poinformuj, że plik jest gotowy do przeglądu.
+   `stage` is the field `/work` updates at every transition (`specified` to `planned` to `implementing` to `pr-open`), so `/status` shows real progress, not just gate state. Do not update this field here beyond its starting value.
+6. Do not commit automatically. Tell the user the file is ready for review.

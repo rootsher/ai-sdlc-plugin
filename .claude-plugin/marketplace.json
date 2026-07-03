@@ -7,7 +7,7 @@
     {
       "name": "ai-sdlc",
       "source": "./plugins/ai-sdlc",
-      "description": "Subagenty wykonawcze (VoltAgent) + bramka akceptacji + /handoff + /status dla flow spec-kit."
+      "description": "Executor subagents (VoltAgent) plus /work, an approval gate, /status and /handoff for a spec-kit based flow."
     }
   ]
 }

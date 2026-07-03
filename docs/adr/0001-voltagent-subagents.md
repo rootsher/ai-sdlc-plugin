@@ -1,16 +1,17 @@
-# ADR-0001: Subagenty-wykonawcy z VoltAgent, nie pisane od zera
+# ADR-0001: Executor subagents from VoltAgent, not written from scratch
 
-Status: zaakceptowane (2026-12-06)
+Status: accepted (2026-12-06)
 
-## Kontekst
+## Context
 
-Potrzebujemy wykonawców (devops, architekt, security, QA, database, code review) wywoływanych przez natywny `Task` tool Claude Code. Pisanie person od zera to wymyślanie koła na nowo.
+We need executors (devops, architect, security, QA, database, code review) callable through the native `Task` tool in Claude Code. Writing these personas from scratch means reinventing something that already exists and is maintained.
 
-## Decyzja
+## Decision
 
-Startujemy od `VoltAgent/awesome-claude-code-subagents` (MIT, 169 agentów, 27k★, aktywnie utrzymywane). Wybrane role: `devops-engineer`, `architect-reviewer`, `security-auditor`, `qa-expert`, `postgres-pro`, `code-reviewer`. Treść przeglądnięta i zwendorowana (nie submodule/link) do `plugins/ai-sdlc/agents/`, z atrybucją MIT.
+We start from `VoltAgent/awesome-claude-code-subagents` (MIT, 169 agents, 27k stars, actively maintained). Selected roles: `devops-engineer`, `architect-reviewer`, `security-auditor`, `qa-expert`, `postgres-pro`, `code-reviewer`. Content is reviewed and vendored, not linked or added as a submodule, into `plugins/ai-sdlc/agents/`, with MIT attribution.
 
-## Konsekwencje
+## Consequences
 
-- VoltAgent nie audytuje bezpieczeństwa swoich agentów ("as is") — przegląd przed użyciem jest naszą odpowiedzialnością.
-- Dodanie nowej roli = skopiowanie kolejnego pliku z VoltAgent + przegląd, nie pisanie od zera.
+VoltAgent does not audit the security of its agents ("as is"); reviewing content before use is our responsibility.
+
+Adding a new role means copying another file from VoltAgent and reviewing it, not writing one from scratch.

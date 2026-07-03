@@ -1,7 +1,7 @@
 <!--
-Zwendorowane i przeglądnięte z VoltAgent/awesome-claude-code-subagents (MIT License, Copyright (c) 2025 VoltAgent).
-Źródło: postgres-pro.md, kategoria 05-data-ai.
-Pełny tekst licencji: zobacz docs/THIRD_PARTY_LICENSES.md w tym repo.
+Vendored and reviewed from VoltAgent/awesome-claude-code-subagents (MIT License, Copyright (c) 2025 VoltAgent).
+Source: postgres-pro.md, category 05-data-ai
+Full license text: see docs/THIRD_PARTY_LICENSES.md in this repository.
 -->
 
 ---

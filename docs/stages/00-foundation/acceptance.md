@@ -1,11 +1,17 @@
-# Etap 00 — Kryteria akceptacji (Gate 3)
+# Stage 00: acceptance criteria (Gate 3)
 
-Skopiowane z `spec.md` sekcja 5, zaznaczane po faktycznej weryfikacji — nie deklarować PASS bez uruchomienia.
+Copied from `spec.md` section 5, checked off only after real verification; do not mark something done without running it.
 
-- [x] Repo `ai-sdlc-plugin` istnieje, prywatne, `.claude-plugin/marketplace.json` waliduje się poprawnie.
-- [x] Plugin `ai-sdlc` instaluje się lokalnie bez błędów (`claude plugin install` — 6 agentów + 5 skilli wykryte).
-- [ ] Demonstracja: wywołanie jednego wybranego agenta VoltAgent przez natywną delegację, z linkiem do źródła definicji — przy pierwszym realnym użyciu.
-- [ ] Demonstracja: `/handoff` zapisuje stan do pliku w repo, nowa sesja go odczytuje — przy pierwszym realnym użyciu.
-- [ ] Demonstracja: próba ustawienia `mode: auto` dla kategorii `security` jest odrzucana przez `/stage-init` — przy pierwszym realnym użyciu.
-- [x] `template-app`, `template-admin` mają zarejestrowany marketplace w `.claude/settings.json`, repo oznaczone jako Template repository.
-- [x] Brak sekretów w repo, brak faktycznych kosztów/zasobów chmurowych utworzonych w tym etapie.
+Repository `ai-sdlc-plugin` exists, private, `.claude-plugin/marketplace.json` validates correctly: done.
+
+Plugin `ai-sdlc` installs locally without errors (`claude plugin install`: 6 agents and 5 skills detected): done.
+
+Demonstration: calling one selected VoltAgent agent through native delegation, with a link to its source definition: pending, at first real use.
+
+Demonstration: `/handoff` writes state to a file in the repository, a new session reads it: pending, at first real use.
+
+Demonstration: an attempt to set `mode: auto` for the `security` category is rejected by `/stage-init`: pending, at first real use.
+
+Consuming repositories have the marketplace registered in `.claude/settings.json`, and are marked as template repositories on GitHub: done.
+
+No secrets in the repository, no actual cloud costs or resources created during this stage: done.

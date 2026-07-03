@@ -1,25 +1,27 @@
 ---
-description: Zapisuje jawną, ludzką akceptację bramki planu dla aktywnej specyfikacji.
+description: Records explicit human approval of the plan gate for the active specification.
 argument-hint: plan
 allowed-tools: Read, Edit, Write, Bash(git rev-parse:*), Bash(git config:*), Bash(date:*)
 ---
 
-Argument: `$ARGUMENTS` — musi być `plan` (jedyna bramka w flow, patrz `commands/work.md`). Jeśli inny/brak — zapytaj, co zatwierdzamy, i zatrzymaj się.
+Check `.specify/memory/constitution.md` if it exists. If it states a communication language for this project, use it. Otherwise, reply in the language the user is writing in.
 
-Wykonaj w tej kolejności, nie pomijaj żadnego kroku:
+Argument: `$ARGUMENTS` must be `plan` (the only gate in the flow, see `commands/work.md`). If it is anything else or missing, ask what is being approved and stop.
 
-1. Znajdź aktywny folder specyfikacji: poszukaj `specs/*/status.yaml` w repo. Jeśli jest więcej niż jeden z `approvals.plan` w stanie `pending`, zapytaj użytkownika, który feature ma na myśli (podaj listę) — nie zgaduj.
-2. Przeczytaj ten `status.yaml`. Sprawdź pole `category`.
-3. **Twarda reguła, nie do obejścia**: jeśli `category` to jedna z `infrastructure`, `security`, `data`, `payments` — ten krok wymaga jawnej, świadomej odpowiedzi "tak" od człowieka w tej samej rozmowie, niezależnie od tego, co jest wpisane w `mode`. Jeśli nie było takiej jawnej odpowiedzi w bieżącej rozmowie — zapytaj teraz wprost "Zatwierdzasz plan dla kategorii <category>? (tak/nie)" i zatrzymaj się na odpowiedzi.
-4. Jeśli zgoda jest — zaktualizuj `approvals.plan` w `status.yaml`:
+Do these steps in order, do not skip any:
+
+1. Find the active specification folder: look for `specs/*/status.yaml` in the repository. If more than one has `approvals.plan` set to `pending`, ask the user which feature they mean (list them). Do not guess.
+2. Read that `status.yaml`. Check the `category` field.
+3. Hard rule, not to be bypassed: if `category` is one of `infrastructure`, `security`, `data`, `payments`, this step requires an explicit, conscious "yes" from a human in this same conversation, regardless of what `mode` says. If there was no such explicit answer in the current conversation, ask directly now: "Do you approve the plan for category <category>? (yes/no)" and stop for the answer.
+4. If approved, update `approvals.plan` in `status.yaml`:
    ```yaml
    approvals:
      plan: approved
        actor: <git config user.email>
-       date: <dzisiejsza data ISO 8601>
+       date: <today in ISO 8601>
        commit: <git rev-parse HEAD>
    ```
-5. Zrób commit tej jednej zmiany z komunikatem `approve(plan): <nazwa feature>` — nic więcej nie commituj w tym kroku.
-6. Potwierdź użytkownikowi jedną linią co zostało zapisane i gdzie (ścieżka pliku). Przypomnij, że teraz Claude kontynuuje implementację sam, aż do PR — nie ma kolejnej bramki do zatwierdzenia.
+5. Commit this one change with the message `approve(plan): <feature name>`. Do not commit anything else in this step.
+6. Confirm to the user in one line what was written and where. Remind them that Claude now continues the implementation on its own, up to the pull request; there is no further gate to approve.
 
-Nigdy nie wpisuj `approved` bez jawnej odpowiedzi człowieka w tej rozmowie. Nigdy nie zatwierdzaj samodzielnie w imieniu użytkownika.
+Never write `approved` without an explicit human answer in this conversation. Never approve on the user's behalf.

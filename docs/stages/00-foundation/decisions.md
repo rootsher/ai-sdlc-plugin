@@ -1,20 +1,24 @@
-# Etap 00 — Decyzje (log chronologiczny)
+# Stage 00: decisions (chronological log)
 
-| Data | Decyzja | Aktor |
+| Date | Decision | Actor |
 |---|---|---|
-| 2026-12-06 | Pierwsza wersja wymagań pochodziła z jednorazowej rozmowy o konkretnym produkcie pilotażowym; ten plugin został od niej odłączony i jest w pełni generyczny — nie zależy od tamtego dokumentu i nie powinien do niego odwoływać się funkcjonalnie | rootsher |
-| 2026-12-06 | 3 repo: `ai-sdlc-plugin` (marketplace, nie template), `template-app`, `template-admin` (konsumenci, template), konto `rootsher`, prywatne | rootsher |
-| 2026-12-06 | Nie instalujemy BMAD-METHOD ani claude-flow jako pakietów — ADR-0002 | rootsher |
-| 2026-12-06 | spec-kit jako CLI, nie plugin — ADR-0003 | rootsher |
-| 2026-12-06 | VoltAgent jako źródło subagentów, 6 ról na start — ADR-0001 | rootsher |
-| 2026-12-06 | Własna bramka akceptacji z twardym zakazem `auto` dla infrastructure/security/data/payments | rootsher |
-| 2026-12-06 | `status.yaml` per feature w `specs/<numer-issue>-nazwa/`, nie globalnie — korekta po pytaniu o pracę równoległą | rootsher |
-| 2026-12-06 | Kategorie zmian poza twardą listą 4 — otwarte, rozszerzalne per projekt korzystający z pluginu | rootsher |
-| 2026-12-06 | `/work <issue>` jako komenda pluginu (nie vendorowany skrypt+tmux+make) — poprawka po feedbacku: zero kopiowanych plików, zero nowych zależności | rootsher |
-| 2026-12-07 | Rename repo `template-ai` → `ai-sdlc-plugin` — to nie jest template do klonowania, to plugin instalowany przez marketplace | rootsher |
-| 2026-12-07 | Numeracja `specs/` numerem GitHub Issue (nie licznikiem), `taskstoissues` nieużywane, `tasks.md` lokalny — ADR-0004 | rootsher |
-| 2026-12-07 | Tabela delegacji task→agent przeniesiona z `AGENTS.md` do `commands/work.md` — tylko treść w `plugins/ai-sdlc/` dociera do repo-konsumenta | rootsher |
-| 2026-12-07 | Dokumentacja repo (README/AGENTS/docs) oczyszczona z odniesień do konkretnego produktu/masterplanu — plugin ma być total generic | rootsher |
-| 2026-12-07 | Usunięta druga bramka (`approve implementation`) — realny wynik ocenia się w PR, `/work` otwiera PR automatycznie — ADR-0005 | rootsher |
+| 2026-12-06 | The first version of the requirements came out of a one-off conversation about a specific pilot product. This plugin was deliberately detached from that conversation and is fully generic; it does not depend on that document and should not reference it functionally. | rootsher |
+| 2026-12-06 | Three repositories: `ai-sdlc-plugin` (the marketplace, not a template) and two consuming repositories (templates), account `rootsher`, private. | rootsher |
+| 2026-12-06 | Do not install BMAD-METHOD or claude-flow as packages. ADR-0002. | rootsher |
+| 2026-12-06 | spec-kit as a CLI, not a plugin. ADR-0003. | rootsher |
+| 2026-12-06 | VoltAgent as the source of subagents, six roles to start. ADR-0001. | rootsher |
+| 2026-12-06 | Our own approval gate, with a hard ban on `auto` for infrastructure, security, data, and payments. | rootsher |
+| 2026-12-06 | `status.yaml` per feature, in `specs/<issue-number>-name/`, not global; a correction after a question about parallel work. | rootsher |
+| 2026-12-06 | Categories beyond the hard list of four stay open, extendable per project using the plugin. | rootsher |
+| 2026-12-06 | `/work <issue>` as a plugin command, not a vendored script plus tmux plus make; a correction after feedback, zero copied files, zero new dependencies. | rootsher |
+| 2026-12-07 | Renamed the repository to `ai-sdlc-plugin`; this is not a template to clone, it is a plugin installed through a marketplace. | rootsher |
+| 2026-12-07 | Numbered `specs/` by GitHub issue number, not a counter; `taskstoissues` unused; `tasks.md` stays local. ADR-0004. | rootsher |
+| 2026-12-07 | Moved the task to agent delegation table from `AGENTS.md` into `commands/work.md`; only content inside `plugins/ai-sdlc/` reaches a consuming repository. | rootsher |
+| 2026-12-07 | Cleaned the documentation (README, AGENTS, docs) of references to any specific product or the original pilot document; the plugin is meant to be fully generic. | rootsher |
+| 2026-12-07 | Removed the second gate (`approve implementation`); the real result is judged in the pull request, and `/work` opens the PR automatically. ADR-0005. | rootsher |
+| 2026-12-07 | Consolidated the ADRs down to significant decisions only, while the repository is still being shaped; renumbered after dropping a minor one about a rules directory. | rootsher |
+| 2026-12-07 | `/handoff` now runs automatically at the end of `/work`, and `/work` resumes from an existing `specs/<issue>/` folder instead of restarting; added a `stage` field to `status.yaml` so `/status` shows real progress. | rootsher |
+| 2026-12-07 | `/handoff` now commits and pushes the handoff file itself, so it lands inside the already open pull request instead of staying unpushed locally. | rootsher |
+| 2026-12-07 | Translated the whole repository to English; removed references to the example repositories by name; made the commands check the project's constitution file for a stated communication language. | rootsher |
 
-Pełne uzasadnienia: `docs/adr/`.
+Full reasoning: `docs/adr/`.
