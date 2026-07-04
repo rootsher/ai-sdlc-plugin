@@ -31,6 +31,12 @@ Check whether `specs/$ARGUMENTS-*/` already exists.
 
 Do not run `/speckit.github.taskstoissues`. `tasks.md` stays local; the only card on GitHub is issue `$ARGUMENTS`.
 
+## Branch name and commit messages
+
+Branch name: `issue-$ARGUMENTS` (already used in step 2, stated here for reference).
+
+Commit messages follow Conventional Commits (https://www.conventionalcommits.org): `<type>(<optional scope>): <short description>`, for example `feat(booking): add 24h cancellation window` or `fix(auth): handle expired refresh token`. Common types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`. Use `Closes #$ARGUMENTS` in the pull request description, not in every commit message; GitHub only needs it once to link and auto-close the issue on merge.
+
 ## Gate: when to stop and what to say
 
 You judge the category yourself from the issue content or the plan: `infrastructure`, `security`, `data`, `payments` are critical. Everything else is not.

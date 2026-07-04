@@ -1,5 +1,6 @@
 {
   "name": "ai-sdlc-plugin",
+  "description": "A generic AI SDLC engine for Claude Code: executor subagents, a spec-kit based flow, and an approval gate for risky changes.",
   "owner": {
     "name": "rootsher"
   },

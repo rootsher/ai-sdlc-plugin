@@ -25,6 +25,10 @@ Then, once, in a `claude` session:
 ```
 This records the name and principles of this particular project, written to `.specify/memory/constitution.md`. It is also where you can state a communication language for this project (for example, "communicate with the user in Polish"); the commands in this plugin check that file and follow it. If nothing is stated, they reply in whatever language the user is writing in.
 
+## Optional: the GitHub MCP server
+
+This plugin declares the hosted GitHub MCP server (`https://api.githubcopilot.com/mcp`) as an available tool. The commands in this plugin use the `gh` CLI by default and work without it; the MCP server gives Claude richer, structured GitHub access when a command reaches for something the CLI does not cover well, such as inspecting PR review threads or CI check runs in detail. When you enable the plugin, Claude Code asks for an optional GitHub personal access token with repo scope; it is stored in your local secure credential store, never in a committed file, and never embedded in this plugin.
+
 ## Working on one feature or bug: who does what, and when
 
 This applies to any repository where this plugin is installed, after `specify init` and `/speckit.constitution` above. Only three moments need anything from you: describing the task, answering the gate if it appears, and nothing else, since handoff is now automatic.
