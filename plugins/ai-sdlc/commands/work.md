@@ -1,7 +1,7 @@
 ---
 description: Start work on one GitHub issue. Pulls the content, drives the whole spec-kit flow on its own, stops only for real human decisions.
 argument-hint: <issue-number>
-allowed-tools: Read, Glob, Bash(gh issue view:*), Bash(git branch:*), Bash(git status:*), Bash(git checkout:*), Bash(git push:*), Bash(gh pr create:*), Bash(git log:*)
+allowed-tools: Read, Glob, Bash(gh issue view:*), Bash(git branch:*), Bash(git status:*), Bash(git checkout:*), Bash(git push:*), Bash(gh pr create:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rebase:*), Bash(git reset:*)
 ---
 
 Argument: `$ARGUMENTS` is the issue number. No number given: ask, do not guess.
@@ -23,10 +23,11 @@ Check whether `specs/$ARGUMENTS-*/` already exists.
 4. Run `/speckit.clarify`. If there is nothing unclear, move on without stopping. If there is, this is the moment to ask the user (plain text in the chat, not a separate command) and wait for an answer.
 5. Run `/speckit.plan`. Update `stage: planned` in `status.yaml`.
 6. STOP and check the change category (see "Gate" below). If the category is critical, stop here and do not continue until you see `approved` in `status.yaml`. This is the only stop in the whole flow.
-7. Once approved (or immediately, if approval was not required), update `stage: implementing`, then run `/speckit.tasks` and `/speckit.implement`. Delegate pieces of the work per the table below; implement the rest yourself.
+7. Once approved (or immediately, if approval was not required), update `stage: implementing`, then run `/speckit.tasks` and `/speckit.implement`. Delegate pieces of the work per the table below; implement the rest yourself. While working through `tasks.md`, commit to the current branch after each completed task, with a message naming that task, instead of saving everything for one commit at the end. After every few tasks, or at a natural pause, also run the handoff procedure from `commands/handoff.md` so `handoff.md` and the branch stay current even if the session is interrupted. This is about durability, not ceremony; do not ask the user before doing this, just do it.
 8. After implementation: review (`code-reviewer` always, `security-auditor` if the category is `security` or the change touches auth or data). This is an automatic quality step, not a gate. Do not ask for approval, just fix what the review finds.
-9. If there are no unresolved questions or blockers, open a pull request yourself (`gh pr create`) describing what was done, with `Closes #$ARGUMENTS`. Update `stage: pr-open`. The user reviews the result in the PR; that is their point of control over the implementation, not a separate stop in the chat. If something is unresolved, ask before opening the PR rather than opening it with open questions.
-10. Automatically, without asking: run the procedure in `commands/handoff.md` (writes state to `specs/$ARGUMENTS-*/handoff.md`). You do not need to be asked; do this every time at the end, so a later resume (see Step 0) has something to read from. The user can still call `/handoff` manually at any earlier point (for example, ending a session mid-implementation); that does not conflict with the automatic call.
+9. Before opening the pull request, look at the commit history you built up in step 7. If it is a clean, readable sequence, leave it. If it is a pile of small or messy work in progress commits, tidy it up (for example, squash them into a small number of logical commits with clear messages) before pushing the final state. Do this on the feature branch only, before the PR exists or while it has no reviews yet; do not rewrite history on a branch other people have already reviewed or built on.
+10. If there are no unresolved questions or blockers, open a pull request yourself (`gh pr create`) describing what was done, with `Closes #$ARGUMENTS`. Update `stage: pr-open`. The user reviews the result in the PR; that is their point of control over the implementation, not a separate stop in the chat. If something is unresolved, ask before opening the PR rather than opening it with open questions.
+11. Automatically, without asking: run the procedure in `commands/handoff.md` again (writes state to `specs/$ARGUMENTS-*/handoff.md`, commits it, pushes it into the now open PR). You do not need to be asked; do this every time at the end, so a later resume (see Step 0) has something current to read from. The user can still call `/handoff` manually at any earlier point; that does not conflict with the automatic calls in this flow.
 
 Do not run `/speckit.github.taskstoissues`. `tasks.md` stays local; the only card on GitHub is issue `$ARGUMENTS`.
 
@@ -36,7 +37,7 @@ You judge the category yourself from the issue content or the plan: `infrastruct
 
 There is one gate in the whole flow, before implementation (step 6), not after it. You approve the approach before any code exists. There is no second gate after implementation; the user judges the real result (the diff) in the PR, not through another yes/no in the chat.
 
-If the category is critical, tell the user something like: "This change touches the `<category>` category. Before I continue, run `/stage approve plan`." Then wait. Do not implement, do not assume approval. The user types that command themselves (`stage-approve.md` writes the approval into `status.yaml` with date, actor, and commit). Once you see `approved` in the file, continue from where you stopped, all the way to opening the PR (step 9), without another stop.
+If the category is critical, tell the user something like: "This change touches the `<category>` category. Before I continue, run `/stage approve plan`." Then wait. Do not implement, do not assume approval. The user types that command themselves (`stage-approve.md` writes the approval into `status.yaml` with date, actor, and commit). Once you see `approved` in the file, continue from where you stopped, all the way to opening the PR (step 10), without another stop.
 
 If the category is not critical, do not stop at all, do not mention the gate, go straight to the PR.
 
