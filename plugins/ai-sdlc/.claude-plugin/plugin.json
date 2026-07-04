@@ -4,23 +4,5 @@
   "version": "0.1.0",
   "author": {
     "name": "rootsher"
-  },
-  "mcpServers": {
-    "github": {
-      "type": "http",
-      "url": "https://api.githubcopilot.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.github_token}"
-      }
-    }
-  },
-  "userConfig": {
-    "github_token": {
-      "type": "string",
-      "title": "GitHub token",
-      "description": "Personal access token with repo scope, used by the GitHub MCP server for richer issue and pull request access than the gh CLI alone. Optional: commands in this plugin use the gh CLI by default and work without this.",
-      "sensitive": true,
-      "required": false
-    }
   }
 }

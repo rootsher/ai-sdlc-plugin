@@ -20,5 +20,6 @@
 | 2026-12-07 | `/handoff` now runs automatically at the end of `/work`, and `/work` resumes from an existing `specs/<issue>/` folder instead of restarting; added a `stage` field to `status.yaml` so `/status` shows real progress. | rootsher |
 | 2026-12-07 | `/handoff` now commits and pushes the handoff file itself, so it lands inside the already open pull request instead of staying unpushed locally. | rootsher |
 | 2026-12-07 | Translated the whole repository to English; removed references to the example repositories by name; made the commands check the project's constitution file for a stated communication language. | rootsher |
+| 2026-12-07 | Declared the hosted GitHub MCP server, then removed it minutes later: nothing in `work.md` actually used it, `gh` CLI already covers PR reviews and CI checks well enough for this flow, so it was unused configuration forcing an unnecessary token prompt on every user. A lesson to apply going forward: do not declare a capability before wiring it into a concrete step. | rootsher |
 
 Full reasoning: `docs/adr/`.
