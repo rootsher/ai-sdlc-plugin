@@ -8,13 +8,17 @@ An AI SDLC engine, installable as a Claude Code plugin in any repository. You in
 |---|---|---|
 | Spec, plan, tasks, implement | spec-kit (CLI, MIT): https://github.com/github/spec-kit | installed in the consuming repository |
 | Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), 6 roles: https://github.com/VoltAgent/awesome-claude-code-subagents | `plugins/ai-sdlc/agents/` |
+| Reading issues, opening pull requests | `gh` CLI, authenticated | used by `/work` |
 | Approval gate, `/work`, `/status`, `/handoff` | our own, because nothing off the shelf does this explicitly | `plugins/ai-sdlc/commands/` |
 
 ## Prerequisites
 
-The `gh` CLI must be installed and authenticated (`gh auth login`), since `/work` reads issues and opens pull requests through it. Without this, `/work` fails on its first step with an authorization error, not something subtle.
+Everything `/work` and spec-kit need on a machine, checked automatically at the start of every session (see "Automatic prerequisite check" below):
 
-Python 3.11 or later and `uv`, for spec-kit.
+- `git`
+- `gh` CLI, authenticated (`gh auth login`)
+- Python 3.11 or later
+- `uv`
 
 ## Install in the repository you are working in (once)
 
@@ -28,6 +32,12 @@ Then, once, in a `claude` session:
 ```
 /speckit.constitution
 ```
+
+## Automatic prerequisite check
+
+This plugin checks for `git`, `gh` (and whether it is authenticated), `python3` (3.11 or later), and `uv` every time a session starts in a repository where it is installed, and prints a plain warning naming anything missing or not authenticated. A session itself cannot be blocked from starting; that is a Claude Code limitation, not a choice here (`SessionStart` hooks always let the session proceed, regardless of what they return).
+
+What is actually enforced: typing `/work` is hard-blocked, not just warned about, if any of the same checks fail or `gh` is not authenticated. That is the one command that genuinely needs all four together, so it is the one gated with a real stop, not a warning you can ignore. This runs again on every `/work` attempt, not only the first one, so it also catches a `gh` login that expired or a tool that got removed after the plugin was installed.
 This records the name and principles of this particular project, written to `.specify/memory/constitution.md`. It is also where you can state a communication language for this project (for example, "communicate with the user in Polish"); the commands in this plugin check that file and follow it. If nothing is stated, they reply in whatever language the user is writing in.
 
 ## Working on one feature or bug: who does what, and when
