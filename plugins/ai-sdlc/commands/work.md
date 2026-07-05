@@ -17,7 +17,7 @@ Check whether `specs/$ARGUMENTS-*/` already exists.
 
 ## New start: what you do on your own, without asking for approval at every step
 
-1. `gh issue view $ARGUMENTS`: pull the title and body.
+1. `gh issue view $ARGUMENTS`: pull the title and body. If this fails with an authorization error, tell the user plainly to run `gh auth login`, then stop; do not retry blindly or guess at the issue content.
 2. Check `git status`/`git branch`. If you are on the main branch with a clean working tree, ask whether to switch to `issue-$ARGUMENTS` (only after a "yes"). If you are already on a working branch, stay on it.
 3. Run `/speckit.specify` based on the issue content, so the user does not have to retype the description. The resulting spec folder number must equal the issue number (`specs/$ARGUMENTS-name`), not the next number from a local counter, so two parallel sessions on different issues never collide.
 4. Run `/speckit.clarify`. If there is nothing unclear, move on without stopping. If there is, this is the moment to ask the user (plain text in the chat, not a separate command) and wait for an answer.

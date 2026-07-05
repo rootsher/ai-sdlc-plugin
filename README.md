@@ -10,6 +10,12 @@ An AI SDLC engine, installable as a Claude Code plugin in any repository. You in
 | Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), 6 roles: https://github.com/VoltAgent/awesome-claude-code-subagents | `plugins/ai-sdlc/agents/` |
 | Approval gate, `/work`, `/status`, `/handoff` | our own, because nothing off the shelf does this explicitly | `plugins/ai-sdlc/commands/` |
 
+## Prerequisites
+
+The `gh` CLI must be installed and authenticated (`gh auth login`), since `/work` reads issues and opens pull requests through it. Without this, `/work` fails on its first step with an authorization error, not something subtle.
+
+Python 3.11 or later and `uv`, for spec-kit.
+
 ## Install in the repository you are working in (once)
 
 ```bash
@@ -17,7 +23,6 @@ claude plugin marketplace add rootsher/ai-sdlc-plugin --scope project
 claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 specify init
 ```
-Requires Python 3.11 or later and `uv` for spec-kit.
 
 Then, once, in a `claude` session:
 ```
