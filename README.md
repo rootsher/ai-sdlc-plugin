@@ -13,12 +13,16 @@ An AI SDLC engine, installable as a Claude Code plugin in any repository. You in
 
 ## Prerequisites
 
-Everything `/work` and spec-kit need on a machine, checked automatically at the start of every session (see "Automatic prerequisite check" below):
+Everything `/work` and spec-kit need on a machine, checked automatically at the start of every session (see "Automatic prerequisite check" below).
 
-- `git`
-- `gh` CLI, authenticated (`gh auth login`)
-- Python 3.11 or later
-- `uv`
+| | Debian/Ubuntu (`apt`) | Fedora (`dnf`) |
+|---|---|---|
+| `git` | `sudo apt update && sudo apt install git` | `sudo dnf install git` |
+| `gh` CLI, then `gh auth login` | `sudo apt install gh`, or if that package is not found, GitHub's own repository setup first: https://github.com/cli/cli/blob/trunk/docs/install_linux.md | `sudo dnf install gh` |
+| Python 3.11 or later | `sudo apt install python3`, then check with `python3 --version`; an older distro Python may need `sudo apt install python3.11` or a tool like `pyenv` | `sudo dnf install python3`, Fedora usually ships a current enough version already |
+| `uv` | not packaged, `curl -LsSf https://astral.sh/uv/install.sh \| sh` | not packaged, same install script |
+
+Another distribution or OS needs its own package manager; the commands above are the two most common Linux cases, not an exhaustive list.
 
 ## Install in the repository you are working in (once)
 
@@ -38,9 +42,27 @@ Then, once, in a `claude` session:
 This plugin checks for `git`, `gh` (and whether it is authenticated), `python3` (3.11 or later), and `uv` every time a session starts in a repository where it is installed, and prints a plain warning naming anything missing or not authenticated. A session itself cannot be blocked from starting; that is a Claude Code limitation, not a choice here (`SessionStart` hooks always let the session proceed, regardless of what they return).
 
 What is actually enforced: typing `/work` is hard-blocked, not just warned about, if any of the same checks fail or `gh` is not authenticated. That is the one command that genuinely needs all four together, so it is the one gated with a real stop, not a warning you can ignore. This runs again on every `/work` attempt, not only the first one, so it also catches a `gh` login that expired or a tool that got removed after the plugin was installed.
-This records the name and principles of this particular project, written to `.specify/memory/constitution.md`. It is also where you can state a communication language for this project (for example, "communicate with the user in Polish"); the commands in this plugin check that file and follow it. If nothing is stated, they reply in whatever language the user is writing in.
 
-## Working on one feature or bug: who does what, and when
+`/speckit.constitution` records the name and principles of this particular project, written to `.specify/memory/constitution.md`. It is also where you can state a communication language for this project (for example, "communicate with the user in Polish"); the commands in this plugin check that file and follow it. If nothing is stated, they reply in whatever language the user is writing in.
+
+## Three ways to work, and when each one fits
+
+Not every piece of work needs the same amount of process. There are three, and nothing forces you into the heaviest one.
+
+| | Plain conversation | Raw spec-kit | `/work <issue>` |
+|---|---|---|---|
+| What exists on disk | nothing structured, just your edits | `specs/NNN-name/{spec.md,plan.md,tasks.md}`, sequentially numbered | `specs/<issue>-name/{spec.md,plan.md,tasks.md,status.yaml,handoff.md}`, numbered by issue |
+| Gate for risky categories | none | none, unless you also run `/stage-init` yourself | automatic, hard-enforced for infrastructure, security, data, payments |
+| `/status` visibility | none | yes, labeled "no gate set up", stage guessed from which files exist | yes, full: category, mode, stage, gate state |
+| `/handoff` | works if you call it, but there is no spec folder to anchor it to | works, writes to the active `specs/` folder | automatic, after the PR, and periodically during implementation |
+| Opens the pull request | nobody; you do it, or ask Claude to | nobody; you do it, or ask Claude to | Claude, automatically, with `Closes #<issue>` and a summary |
+| Delegation to specialist agents | only if you ask by name | only if you ask by name | automatic, per the table in `commands/work.md` |
+| What is manual | everything | describing what you want, and the PR | describing the task as a GitHub issue, and the gate answer if one appears |
+| Fits | a quick fix, a one-off question, exploring code | you want the written spec/plan/tasks trail, but no GitHub issue, no gate, no automatic PR | anything you want tracked, reviewed, and safely gated |
+
+You can move between these per task, not per project: a typo fix is a plain conversation, a small internal refactor might be raw spec-kit for the paper trail, a user-facing feature touching the database is `/work`.
+
+## Working on one feature or bug through `/work`: who does what, and when
 
 This applies to any repository where this plugin is installed, after `specify init` and `/speckit.constitution` above. Only three moments need anything from you: describing the task, answering the gate if it appears, and nothing else, since handoff is now automatic.
 
