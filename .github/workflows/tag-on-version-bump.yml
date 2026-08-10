@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - plugins/ai-sdlc/.claude-plugin/plugin.json
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -36,6 +37,8 @@ jobs:
       - name: Create and push tag
         if: steps.version.outputs.changed == 'true'
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           tag="v${{ steps.version.outputs.current }}"
           if git rev-parse "$tag" >/dev/null 2>&1; then
             echo "Tag $tag already exists, skipping."
