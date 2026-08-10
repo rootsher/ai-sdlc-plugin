@@ -13,13 +13,13 @@ Do these steps in order, do not skip any:
 1. Find the active specification folder: look for `specs/*/status.yaml` in the repository. If more than one has `approvals.plan` set to `pending`, ask the user which feature they mean (list them). Do not guess.
 2. Read that `status.yaml`. Check the `category` field.
 3. Hard rule, not to be bypassed: if `category` is one of `infrastructure`, `security`, `data`, `payments`, this step requires an explicit, conscious "yes" from a human in this same conversation, regardless of what `mode` says. If there was no such explicit answer in the current conversation, ask directly now: "Do you approve the plan for category <category>? (yes/no)" and stop for the answer.
-4. If approved, update `approvals.plan` in `status.yaml`:
+4. If approved, update `status.yaml`. Keep `approvals.plan` a plain string (other commands check it as one), and add the actor/date/commit as sibling fields, not nested under `plan` (a scalar cannot have child keys in YAML):
    ```yaml
    approvals:
      plan: approved
-       actor: <git config user.email>
-       date: <today in ISO 8601>
-       commit: <git rev-parse HEAD>
+   plan_approved_by: <git config user.email>
+   plan_approved_at: <today in ISO 8601>
+   plan_approved_commit: <git rev-parse HEAD>
    ```
 5. Commit this one change with the message `approve(plan): <feature name>`. Do not commit anything else in this step.
 6. Confirm to the user in one line what was written and where. Remind them that Claude now continues the implementation on its own, up to the pull request; there is no further gate to approve.

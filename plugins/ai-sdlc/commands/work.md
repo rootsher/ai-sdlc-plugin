@@ -8,7 +8,9 @@ Argument: `$ARGUMENTS` is the issue number. No number given: ask, do not guess.
 
 Check `.specify/memory/constitution.md` if it exists. If it states a communication language for this project, talk to the user in that language for the rest of this command. Otherwise, reply in the language the user is writing in.
 
-## Step 0: new start or resume?
+## Starting fresh or resuming?
+
+(Every "step N" reference below points at the numbered list under "New start"; this section is a branch before that list, not step 0 of it.)
 
 Check whether `specs/$ARGUMENTS-*/` already exists.
 
@@ -27,13 +29,15 @@ Check whether `specs/$ARGUMENTS-*/` already exists.
 8. After implementation: review (`code-reviewer` always, `security-auditor` if the category is `security` or the change touches auth or data). This is an automatic quality step, not a gate. Do not ask for approval, just fix what the review finds.
 9. Before opening the pull request, look at the commit history you built up in step 7. If it is a clean, readable sequence, leave it. If it is a pile of small or messy work in progress commits, tidy it up (for example, squash them into a small number of logical commits with clear messages) before pushing the final state. Do this on the feature branch only, before the PR exists or while it has no reviews yet; do not rewrite history on a branch other people have already reviewed or built on.
 10. If there are no unresolved questions or blockers, open a pull request yourself (`gh pr create`) describing what was done, with `Closes #$ARGUMENTS`. Update `stage: pr-open`. The user reviews the result in the PR; that is their point of control over the implementation, not a separate stop in the chat. If something is unresolved, ask before opening the PR rather than opening it with open questions.
-11. Automatically, without asking: run the procedure in `commands/handoff.md` again, with `$ARGUMENTS` as its argument (writes state to `specs/$ARGUMENTS-*/handoff.md`, commits it, pushes it into the now open PR). You do not need to be asked; do this every time at the end, so a later resume (see Step 0) has something current to read from. The user can still call `/handoff` manually at any earlier point; that does not conflict with the automatic calls in this flow.
+11. Automatically, without asking: run the procedure in `commands/handoff.md` again, with `$ARGUMENTS` as its argument (writes state to `specs/$ARGUMENTS-*/handoff.md`, commits it, pushes it into the now open PR). You do not need to be asked; do this every time at the end, so a later resume (see "Starting fresh or resuming?" above) has something current to read from. The user can still call `/handoff` manually at any earlier point; that does not conflict with the automatic calls in this flow.
 
 Do not run `/speckit.github.taskstoissues`. `tasks.md` stays local; the only card on GitHub is issue `$ARGUMENTS`.
 
 ## Branch name and commit messages
 
-Branch name: `issue-$ARGUMENTS` (already used in step 2, stated here for reference).
+This is the repository-wide convention, not something specific to this command: it applies the same way to a plain conversation or raw spec-kit work, not only to `/work`.
+
+Branch name: `issue-$ARGUMENTS` (already used in step 2, stated here for reference). Outside `/work`, where there is no issue number to anchor to, use a short descriptive branch name instead and say so plainly rather than inventing a fake number.
 
 Commit messages follow Conventional Commits (https://www.conventionalcommits.org): `<type>(<optional scope>): <short description>`, for example `feat(booking): add 24h cancellation window` or `fix(auth): handle expired refresh token`. Common types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`. Use `Closes #$ARGUMENTS` in the pull request description, not in every commit message; GitHub only needs it once to link and auto-close the issue on merge.
 
