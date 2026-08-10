@@ -62,6 +62,8 @@ Not every piece of work needs the same amount of process. There are three, and n
 
 You can move between these per task, not per project: a typo fix is a plain conversation, a small internal refactor might be raw spec-kit for the paper trail, a user-facing feature touching the database is `/work`.
 
+Branch naming and commit message format are a repository-wide convention, not something specific to `/work`: follow them in all three paths, including a plain conversation. The exact convention (branch `issue-<number>`, Conventional Commits) is written once, in `plugins/ai-sdlc/commands/work.md`, "Branch name and commit messages"; it is not repeated here so there is one place to check, not two that can drift apart.
+
 ## Working on one feature or bug through `/work`: who does what, and when
 
 This applies to any repository where this plugin is installed, after `specify init` and `/speckit.constitution` above. Only three moments need anything from you: describing the task, answering the gate if it appears, and nothing else, since handoff is now automatic.

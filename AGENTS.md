@@ -40,6 +40,16 @@ Do not create extra `.claude/agents/*.md` files "just in case". Add a role only 
 
 Important: this file (`AGENTS.md`) does not reach a session in a repository that installs this plugin. Only `plugins/ai-sdlc/` (agents and commands) is actually installed. So the one authoritative copy of the delegation rule lives in `plugins/ai-sdlc/commands/work.md` (the "Delegation during `/speckit.implement`" section). Do not duplicate it here; two copies of the same rule would drift apart.
 
+## Developing this repository itself: commits, branches, versioning
+
+This is about changes to `ai-sdlc-plugin` itself, not the Conventional Commits/branch-naming guidance that `commands/work.md` gives to a repository that installs this plugin; those are two separate conventions for two different repositories.
+
+Commit messages here follow Conventional Commits too (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `revert:`), the same standard, for the same reason: no need for a second format just because it is a different repo.
+
+Branching: a small, low-risk change (docs, a wording fix, a one-line script fix) can go straight to `main`. Anything that changes behavior a consuming repository depends on (a command's logic, the hooks, the agent list) goes through a branch and a PR, even if the only reviewer is the repository owner; the point is a reviewable diff, not ceremony for its own sake.
+
+Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repository compares this string, not file contents, to decide whether an update exists; we confirmed this directly (editing the file without bumping `version` left `claude plugin update` reporting "already at latest" despite a real change). So: bump `version` (semver: patch for a fix, minor for a new command or agent, major for a breaking change to an existing command's behavior) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. A `.github/workflows/tag-on-version-bump.yml` workflow tags the commit `v<version>` automatically on push to `main` when the version changed; nothing else to do by hand beyond bumping the field.
+
 ## What was rejected, and why (full ADRs in `docs/adr/`)
 
 BMAD-METHOD as a package: ADR-0002.

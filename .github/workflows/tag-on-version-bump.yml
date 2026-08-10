@@ -1,0 +1,45 @@
+name: Tag on version bump
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/ai-sdlc/.claude-plugin/plugin.json
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check whether version actually changed
+        id: version
+        run: |
+          current=$(jq -r '.version' plugins/ai-sdlc/.claude-plugin/plugin.json)
+          if git show HEAD~1:plugins/ai-sdlc/.claude-plugin/plugin.json > /tmp/prev.json 2>/dev/null; then
+            previous=$(jq -r '.version' /tmp/prev.json)
+          else
+            previous=""
+          fi
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+          if [ "$current" != "$previous" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create and push tag
+        if: steps.version.outputs.changed == 'true'
+        run: |
+          tag="v${{ steps.version.outputs.current }}"
+          if git rev-parse "$tag" >/dev/null 2>&1; then
+            echo "Tag $tag already exists, skipping."
+            exit 0
+          fi
+          git tag -a "$tag" -m "ai-sdlc plugin $tag"
+          git push origin "$tag"
