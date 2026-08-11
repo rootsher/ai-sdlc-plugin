@@ -49,18 +49,18 @@ What is actually enforced: typing `/work` is hard-blocked, not just warned about
 
 Not every piece of work needs the same amount of process. There are three, and nothing forces you into the heaviest one.
 
-| | Plain conversation | Raw spec-kit | `/work <issue>` |
+| | `/work <issue>` (recommended default) | Raw spec-kit | Plain conversation |
 |---|---|---|---|
-| What exists on disk | nothing structured, just your edits | `specs/NNN-name/{spec.md,plan.md,tasks.md}`, sequentially numbered | `specs/<issue>-name/{spec.md,plan.md,tasks.md,status.yaml,handoff.md}`, numbered by issue |
-| Gate for risky categories | none | none, unless you also run `/stage-init` yourself | automatic, hard-enforced for infrastructure, security, data, payments |
-| `/status` visibility | none | yes, labeled "no gate set up", stage guessed from which files exist | yes, full: category, mode, stage, gate state |
-| `/handoff` | works if you call it, but there is no spec folder to anchor it to | works, writes to the active `specs/` folder | automatic, after the PR, and periodically during implementation |
-| Opens the pull request | nobody; you do it, or ask Claude to | nobody; you do it, or ask Claude to | Claude, automatically, with `Closes #<issue>` and a summary |
-| Delegation to specialist agents | only if you ask by name | only if you ask by name | automatic, per the table in `commands/work.md` |
-| What is manual | everything | describing what you want, and the PR | describing the task as a GitHub issue, and the gate answer if one appears |
-| Fits | a quick fix, a one-off question, exploring code | you want the written spec/plan/tasks trail, but no GitHub issue, no gate, no automatic PR | anything you want tracked, reviewed, and safely gated |
+| What exists on disk | `specs/<issue>-name/{spec.md,plan.md,tasks.md,status.yaml,handoff.md}`, numbered by issue | `specs/NNN-name/{spec.md,plan.md,tasks.md}`, sequentially numbered | nothing structured, just your edits |
+| Gate for risky categories | automatic, hard-enforced for infrastructure, security, data, payments | none, unless you also run `/stage-init` yourself | none |
+| `/status` visibility | yes, full: category, mode, stage, gate state | yes, labeled "no gate set up", stage guessed from which files exist | none |
+| `/handoff` | automatic, after the PR, and periodically during implementation | works, writes to the active `specs/` folder | works if you call it, but there is no spec folder to anchor it to |
+| Opens the pull request | Claude, automatically, with `Closes #<issue>` and a summary | nobody; you do it, or ask Claude to | nobody; you do it, or ask Claude to |
+| Delegation to specialist agents | automatic, per the table in `commands/work.md` | only if you ask by name | only if you ask by name |
+| What is manual | describing the task as a GitHub issue, and the gate answer if one appears | describing what you want, and the PR | everything |
+| Fits | anything you want tracked, reviewed, and safely gated — the default choice when in doubt | you want the written spec/plan/tasks trail, but no GitHub issue, no gate, no automatic PR | a quick fix, a one-off question, exploring code |
 
-You can move between these per task, not per project: a typo fix is a plain conversation, a small internal refactor might be raw spec-kit for the paper trail, a user-facing feature touching the database is `/work`.
+`/work` is the default; reach for it unless you have a specific reason not to. You can still move between these per task, not per project: a user-facing feature touching the database is `/work`, a small internal refactor might be raw spec-kit for the paper trail without a GitHub issue, a typo fix is a plain conversation.
 
 Branch naming and commit message format are a repository-wide convention, not something specific to `/work`: follow them in all three paths, including a plain conversation. The exact convention (branch `issue-<number>`, Conventional Commits) is written once, in `plugins/ai-sdlc/commands/work.md`, "Branch name and commit messages"; it is not repeated here so there is one place to check, not two that can drift apart.
 
@@ -108,14 +108,27 @@ flowchart TD
     H -.->|"something to fix?"| I("You: /work 42 again,\na resume, not a new start")
 ```
 
-## When this plugin changes
+## Versioning and updates
 
-Changes here do not reach the repositories that installed it automatically. In each of them, when you want to update:
-```bash
-claude plugin marketplace update ai-sdlc-plugin
-claude plugin update ai-sdlc@ai-sdlc-plugin
+Every tagged version gets a git tag `v<version>` automatically (a workflow in this repository tags the commit whenever `plugin.json`'s `version` field changes; see `.github/workflows/tag-on-version-bump.yml`).
+
+A consuming repository pins to one tag explicitly, in its `.claude/settings.json`:
+```json
+{
+  "extraKnownMarketplaces": {
+    "ai-sdlc-plugin": {
+      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "v0.2.0" }
+    }
+  }
+}
 ```
-Then restart the session (`exit`, then `claude` again); the plugin loads at session start, not mid-session.
+This is a hard version, not a moving target: without `ref`, the marketplace would silently track whatever is on `main`, so a plain `claude plugin marketplace update` could pull in an unreviewed change. With `ref` pinned, nothing moves on its own, including a newer tag; `claude plugin marketplace update` just re-confirms the same pinned ref.
+
+To actually move to a newer version:
+1. Check the tags at `https://github.com/rootsher/ai-sdlc-plugin/tags` (or `gh api repos/rootsher/ai-sdlc-plugin/tags`) and read what changed for the one you want.
+2. Edit `ref` in `.claude/settings.json` to the new tag, deliberately, as a reviewed change to that file.
+3. `claude plugin marketplace update ai-sdlc-plugin`, then `claude plugin update ai-sdlc@ai-sdlc-plugin`.
+4. Restart the session (`exit`, then `claude` again); the plugin loads at session start, not mid-session.
 
 ## Agents and their real invocation names
 
