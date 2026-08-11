@@ -41,6 +41,8 @@ Branch name: `issue-$ARGUMENTS` (already used in step 2, stated here for referen
 
 Commit messages follow Conventional Commits (https://www.conventionalcommits.org): `<type>(<optional scope>): <short description>`, for example `feat(booking): add 24h cancellation window` or `fix(auth): handle expired refresh token`. Common types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`. Use `Closes #$ARGUMENTS` in the pull request description, not in every commit message; GitHub only needs it once to link and auto-close the issue on merge.
 
+Never add a `Co-Authored-By: Claude` trailer, or any other mention of Claude or an AI tool, to a commit message. This is a hard rule for every commit this command makes, not a default to override only when asked.
+
 ## Gate: when to stop and what to say
 
 You judge the category yourself from the issue content or the plan: `infrastructure`, `security`, `data`, `payments` are critical. Everything else is not.
