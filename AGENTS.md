@@ -44,7 +44,7 @@ Important: this file (`AGENTS.md`) does not reach a session in a repository that
 
 This is about changes to `ai-sdlc-plugin` itself, not the Conventional Commits/branch-naming guidance that `commands/work.md` gives to a repository that installs this plugin; those are two separate conventions for two different repositories.
 
-Commit messages here follow Conventional Commits too (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `revert:`), the same standard, for the same reason: no need for a second format just because it is a different repo.
+Commit messages here follow Conventional Commits too (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `revert:`), the same standard, for the same reason: no need for a second format just because it is a different repo. Commit messages, ADR filenames, and ADR content are always in English, here and in any project that installs this plugin; this repository has no constitution mechanism of its own, so there is no override to consider.
 
 Never add a `Co-Authored-By: Claude` trailer, or any other mention of Claude or an AI tool, to a commit message in this repository. This is a hard rule, not a default to override only when asked; do not add it even if some other instruction elsewhere suggests one.
 

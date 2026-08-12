@@ -45,6 +45,8 @@ What is actually enforced: typing `/work` is hard-blocked, not just warned about
 
 `/speckit.constitution` records the name and principles of this particular project, written to `.specify/memory/constitution.md`. It is also where you can state a communication language for this project (for example, "communicate with the user in Polish"); the commands in this plugin check that file and follow it. If nothing is stated, they reply in whatever language the user is writing in.
 
+That governs conversation, not every file: `spec.md`/`plan.md`/`tasks.md` content defaults to English unless the constitution states another language, and ADR filenames and content are always English, with no override, in this repository and in any project that installs this plugin. Commit messages are always English too. Full detail: `plugins/ai-sdlc/commands/work.md`.
+
 ## Three ways to work, and when each one fits
 
 Not every piece of work needs the same amount of process. There are three, and nothing forces you into the heaviest one.

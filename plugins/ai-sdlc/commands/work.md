@@ -8,6 +8,12 @@ Argument: `$ARGUMENTS` is the issue number. No number given: ask, do not guess.
 
 Check `.specify/memory/constitution.md` if it exists. If it states a communication language for this project, talk to the user in that language for the rest of this command. Otherwise, reply in the language the user is writing in.
 
+This is about what you say to the user, not about file content, which follows different rules:
+
+- `spec.md`, `plan.md`, `tasks.md` (whatever `/speckit.specify`/`/speckit.plan`/`/speckit.tasks` produce): write their content in the language the constitution states, if it states one; otherwise write them in English, regardless of what language you are chatting with the user in. English is the default for these files, not the user's input language.
+- ADRs (`docs/adr/`, if this project keeps them): always in English, filenames and content, no exception, even if the constitution states another language. This is fixed, not configurable.
+- Commit messages: always in English.
+
 ## Starting fresh or resuming?
 
 (Every "step N" reference below points at the numbered list under "New start"; this section is a branch before that list, not step 0 of it.)
@@ -37,7 +43,13 @@ Do not run `/speckit.github.taskstoissues`. `tasks.md` stays local; the only car
 
 This is the repository-wide convention, not something specific to this command: it applies the same way to a plain conversation or raw spec-kit work, not only to `/work`.
 
-Branch name: `issue-$ARGUMENTS` (already used in step 2, stated here for reference). Outside `/work`, where there is no issue number to anchor to, use a short descriptive branch name instead and say so plainly rather than inventing a fake number.
+Branch name depends on which of the three paths (see the README) created it:
+
+- `/work`: `issue-$ARGUMENTS` (already used in step 2, stated here for reference).
+- Raw spec-kit, no issue: `spec/<NNN>-<name>`, matching the spec folder spec-kit created (`specs/NNN-name/`), so the branch and the folder are traceable to each other.
+- A plain conversation, no spec folder either: `<type>/<short-description>`, using a Conventional Commits type as the prefix, for example `fix/readme-typo` or `chore/update-deps`.
+
+Do not invent a fake issue number outside `/work`; use the pattern for the path you are actually on.
 
 Commit messages follow Conventional Commits (https://www.conventionalcommits.org): `<type>(<optional scope>): <short description>`, for example `feat(booking): add 24h cancellation window` or `fix(auth): handle expired refresh token`. Common types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`. Use `Closes #$ARGUMENTS` in the pull request description, not in every commit message; GitHub only needs it once to link and auto-close the issue on merge.
 
