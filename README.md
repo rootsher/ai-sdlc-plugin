@@ -68,21 +68,15 @@ Branch naming and commit message format are a repository-wide convention, not so
 
 ## What this actually looks like
 
-What raw spec-kit takes five separate commands to do, typed by hand, one at a time:
+First, once per project, right after `specify init`:
 
-> `/speckit.specify Add a 24-hour cancellation window for bookings`
-> `/speckit.clarify`
-> `/speckit.plan`
-> `/speckit.tasks`
-> `/speckit.implement`
+> `/speckit.constitution`
 
-and then opening the pull request yourself, writing the summary yourself.
-
-What `/work` takes:
+Then, for a real task, one command:
 
 > `/work 42`
 
-One command. It runs that same sequence on its own, plus the gate check for risky categories, per-task commits as it goes, review, cleanup of the commit history, opening the pull request with a summary, and the handoff. Nothing to type between steps unless it genuinely needs an answer from you.
+That one command is enough: it runs `/speckit.specify`, `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, and `/speckit.implement` on its own, in order, plus the gate check for risky categories, per-task commits as it goes, review, cleanup of the commit history, opening the pull request with a summary, and the handoff. Nothing to type in between unless it genuinely needs an answer from you.
 
 Directory layout after `/work 42` has gotten past the plan:
 
