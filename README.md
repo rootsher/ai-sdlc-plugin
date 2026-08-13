@@ -66,43 +66,6 @@ Not every piece of work needs the same amount of process. There are three, and n
 
 Branch naming and commit message format are a repository-wide convention, not something specific to `/work`: follow them in all three paths, including a plain conversation. The exact convention (branch `issue-<number>`, Conventional Commits) is written once, in `plugins/ai-sdlc/commands/work.md`, "Branch name and commit messages"; it is not repeated here so there is one place to check, not two that can drift apart.
 
-## What this actually looks like
-
-First, once per project, right after `specify init`:
-
-> `/speckit.constitution`
-
-Then, for a real task, one command:
-
-> `/work 42`
-
-That one command is enough: it runs `/speckit.specify`, `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, and `/speckit.implement` on its own, in order, plus the gate check for risky categories, per-task commits as it goes, review, cleanup of the commit history, opening the pull request with a summary, and the handoff. Nothing to type in between unless it genuinely needs an answer from you.
-
-Directory layout after `/work 42` has gotten past the plan:
-
-- `specs/`
-  - `42-booking-cancellation/`
-    - `spec.md` — what and why
-    - `plan.md` — the technical approach
-    - `tasks.md` — the concrete steps, local only, never on GitHub
-    - `status.yaml` — category, mode, stage, the gate's approval state
-    - `handoff.md` — current state, rewritten as work progresses
-
-The gate, word for word, when a change is critical:
-
-> This change touches the `security` category. Before I continue, run `/stage approve plan`.
-
-Resuming something from an earlier session, word for word:
-
-> Resuming issue #42. Last time: added the migration and the cancellation endpoint. Stage: implementing. Continuing from: write tests for the 24-hour cancellation window.
-
-`/status` across a few features at once, mixing a `/work` one with a raw spec-kit one:
-
-| Feature | Gated | Category / mode | Stage | Plan approval |
-|---|---|---|---|---|
-| 42-booking-cancellation | yes | security / manual | implementing | approved |
-| 51-rename-helper | no, raw spec-kit | n/a | tasks defined, no gate set up | n/a |
-
 ## Working on one feature or bug through `/work`: who does what, and when
 
 This applies to any repository where this plugin is installed, after `specify init` and `/speckit.constitution` above. Only three moments need anything from you: describing the task, answering the gate if it appears, and nothing else, since handoff is now automatic.
