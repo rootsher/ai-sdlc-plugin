@@ -21,7 +21,7 @@ Do these steps in order, do not skip any:
    plan_approved_at: <today in ISO 8601>
    plan_approved_commit: <git rev-parse HEAD>
    ```
-5. Commit this one change with the message `approve(plan): <feature name>`. Do not commit anything else in this step.
+5. Commit this one change with the message `approve(plan): <feature name>`, in English regardless of the chat language, and never with a `Co-Authored-By: Claude` trailer or any other mention of an AI tool. Do not commit anything else in this step.
 6. Confirm to the user in one line what was written and where. Remind them that Claude now continues the implementation on its own, up to the pull request; there is no further gate to approve.
 
 Never write `approved` without an explicit human answer in this conversation. Never approve on the user's behalf.

@@ -7,6 +7,12 @@ local file if upstream changed. Does not commit, push, or open a PR; the
 GitHub Actions workflow that calls this does that part, and a human reviews
 the resulting PR before merging (ADR-0001: we review vendored content, we
 do not auto-merge it silently).
+
+Which local file maps to which upstream file is not hardcoded here: it is
+read from each local file's own attribution comment ("Source: X.md, category
+Y"), the same one ADR-0001 requires when a role is added. Adding a seventh
+agent means adding its file with a correct header; this script picks it up
+on its own, nothing to update in two places.
 """
 import pathlib
 import re
@@ -17,17 +23,46 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 AGENTS_DIR = REPO_ROOT / "plugins" / "ai-sdlc" / "agents"
 RAW_BASE = "https://raw.githubusercontent.com/VoltAgent/awesome-claude-code-subagents/main"
 
-# local filename -> upstream path under categories/
-MAPPING = {
-    "devops.md": "03-infrastructure/devops-engineer.md",
-    "architect.md": "04-quality-security/architect-reviewer.md",
-    "security-auditor.md": "04-quality-security/security-auditor.md",
-    "qa.md": "04-quality-security/qa-expert.md",
-    "database.md": "05-data-ai/postgres-pro.md",
-    "code-reviewer.md": "04-quality-security/code-reviewer.md",
-}
-
 ATTRIBUTION_RE = re.compile(r"\n<!--\n.*?-->\n\n", re.DOTALL)
+SOURCE_LINE_RE = re.compile(r"^Source:\s*(\S+),\s*category\s+(\S+)\s*$", re.MULTILINE)
+
+# Deliberate, reviewed deviations from upstream wording (ADR-0001), applied to
+# the freshly fetched upstream text before comparing or writing. Without this,
+# the script would see our own intentional edit as an upstream "change" and
+# revert it every run. Add an entry here whenever a local edit like this is
+# made; a plain diff against raw upstream is not enough once we edit content,
+# not just add the attribution header.
+LOCAL_OVERRIDES = [
+    (
+        re.compile(r"^1\. Query context manager for ", re.MULTILINE),
+        "1. Read the repository and the task description for ",
+    ),
+]
+
+
+def apply_local_overrides(upstream_text: str) -> str:
+    for pattern, replacement in LOCAL_OVERRIDES:
+        upstream_text = pattern.sub(replacement, upstream_text)
+    return upstream_text
+
+
+def discover_mapping() -> dict[str, str]:
+    """local filename -> upstream path under categories/, read from each
+    file's own attribution header rather than kept as a separate list."""
+    mapping = {}
+    for local_file in sorted(AGENTS_DIR.glob("*.md")):
+        text = local_file.read_text(encoding="utf-8")
+        match = SOURCE_LINE_RE.search(text)
+        if not match:
+            print(
+                f"WARNING: {local_file.name} has no 'Source: X.md, category Y' "
+                "attribution line, skipping it",
+                file=sys.stderr,
+            )
+            continue
+        filename, category = match.group(1), match.group(2)
+        mapping[local_file.name] = f"{category}/{filename}"
+    return mapping
 
 
 def fetch(upstream_path: str) -> str:
@@ -64,14 +99,18 @@ def insert_attribution(upstream_content: str, upstream_path: str) -> str:
 
 
 def main() -> int:
+    mapping = discover_mapping()
+    if not mapping:
+        print("WARNING: no agent files with a usable attribution header found", file=sys.stderr)
+
     changed = []
-    for local_name, upstream_path in MAPPING.items():
+    for local_name, upstream_path in mapping.items():
         local_file = AGENTS_DIR / local_name
         local_text = local_file.read_text(encoding="utf-8")
         local_body_only = strip_attribution(local_text).strip()
 
         try:
-            upstream_raw = fetch(upstream_path)
+            upstream_raw = apply_local_overrides(fetch(upstream_path))
         except Exception as exc:  # network/HTTP error: report, don't fail the whole run
             print(f"WARNING: could not fetch {upstream_path}: {exc}", file=sys.stderr)
             continue
