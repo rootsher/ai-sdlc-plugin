@@ -110,6 +110,18 @@ flowchart TD
     H -.->|"something to fix?"| I("You: /work 42 again,\na resume, not a new start")
 ```
 
+## What is inside a spec folder
+
+`/work 42` creates `specs/42-name/` (raw spec-kit creates `specs/NNN-name/` instead, numbered sequentially, without an issue behind it). Five files, three from spec-kit and two of ours:
+
+- `spec.md`, written by `/speckit.specify`: what the change is and why, no technical detail yet.
+- `plan.md`, written by `/speckit.plan`: the technical approach, once the spec is agreed.
+- `tasks.md`, written by `/speckit.tasks`: the concrete steps, stays local, never becomes a GitHub issue of its own.
+- `status.yaml`, ours: `feature`, `category`, `mode`, `stage` (`specified`, `planned`, `implementing`, or `pr-open`), and `approvals.plan` (`pending` or `approved`). Created by `/stage-init`, updated by `/work` as it moves through the steps.
+- `handoff.md`, ours: what was done, decisions made, what is blocked, the next step. Rewritten each time, not a history log; the one file a session with no memory of this conversation reads to continue.
+
+Raw spec-kit without `/stage-init` only ever has the first three; `/status` reports that case as "no gate set up" rather than guessing at the other two.
+
 ## Versioning and updates
 
 Every tagged version gets a git tag `v<version>` automatically (a workflow in this repository tags the commit whenever `plugin.json`'s `version` field changes; see `.github/workflows/tag-on-version-bump.yml`).
