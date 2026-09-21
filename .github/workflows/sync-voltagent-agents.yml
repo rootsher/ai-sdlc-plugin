@@ -17,26 +17,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Run sync script
-        id: sync
+      - name: Check for upstream changes
+        id: check
         run: |
           python3 scripts/sync-voltagent-agents.py | tee /tmp/sync.log
+          git checkout -- plugins/ai-sdlc/agents/ # this run was only to decide changed=true/false
           if grep -q '^CHANGED_FILES=' /tmp/sync.log; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Bump patch version
-        if: steps.sync.outputs.changed == 'true'
-        run: |
-          jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' \
-            plugins/ai-sdlc/.claude-plugin/plugin.json > /tmp/plugin.json
-          mv /tmp/plugin.json plugins/ai-sdlc/.claude-plugin/plugin.json
-          jq -r '.version' plugins/ai-sdlc/.claude-plugin/plugin.json
-
       - name: Open or update the review PR
-        if: steps.sync.outputs.changed == 'true'
+        if: steps.check.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -47,13 +40,20 @@ jobs:
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
             git fetch origin "$branch"
             git checkout -B "$branch" "origin/$branch"
-            git checkout origin/main -- . 2>/dev/null || true
+            git checkout origin/main -- . # start from main's current content, not the branch's old diff
           else
             git checkout -b "$branch"
           fi
 
-          # Re-run on top of the branch's base so we commit the actual new content either way.
-          python3 scripts/sync-voltagent-agents.py > /tmp/sync2.log || true
+          # Run on the sync branch's actual base, so the diff we commit is real.
+          python3 scripts/sync-voltagent-agents.py
+
+          # Bump the version here, after the file reset above and before the
+          # commit; bumping it earlier, on main, gets wiped out by the
+          # "checkout origin/main -- ." reset.
+          jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' \
+            plugins/ai-sdlc/.claude-plugin/plugin.json > /tmp/plugin.json
+          mv /tmp/plugin.json plugins/ai-sdlc/.claude-plugin/plugin.json
 
           git add plugins/ai-sdlc/agents/ plugins/ai-sdlc/.claude-plugin/plugin.json
           if git diff --cached --quiet; then

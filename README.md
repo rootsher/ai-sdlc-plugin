@@ -163,6 +163,27 @@ One gate in the whole flow, before implementation, not after it. Full reasoning:
 
 A note about this repository itself: `README.md`, `AGENTS.md`, `CLAUDE.md`, and `docs/` (this file included) are documentation for this repository only; they do not reach a repository that installs this plugin. Only `plugins/ai-sdlc/` (agents and commands) does. If a rule needs to hold during real work in another repository, it belongs in a command or agent file under `plugins/ai-sdlc/`, not here.
 
+## Token cost
+
+Every session in a repository with this plugin installed pays a fixed, always-on cost, regardless of whether you use anything: about 620 tokens (`claude plugin details ai-sdlc@ai-sdlc-plugin` shows the exact current number). The two hooks add nothing to this; they run in the harness, not the model's context.
+
+Beyond that, each piece only costs tokens when it actually runs:
+
+| Component | On invoke |
+|---|---|
+| `work` | about 3.5k |
+| `handoff` | about 0.9k |
+| `stage-approve` | about 0.7k |
+| `status` | about 0.5k |
+| `stage-init` | about 0.5k |
+| each VoltAgent subagent (`architect`, `code-reviewer`, `database`, `devops`, `qa`, `security-auditor`) | about 2.3k to 2.5k |
+
+A session that never touches any of this (a plain conversation) pays only the roughly 620-token always-on cost. These are estimates from the tool itself, not a bill; run `claude plugin details ai-sdlc@ai-sdlc-plugin` yourself for the current numbers, since they change as the plugin's files change.
+
+## License
+
+MIT, see `LICENSE`. Covers this repository's own code and documentation; the vendored agent files under `plugins/ai-sdlc/agents/` carry VoltAgent's own MIT license and attribution instead, see `docs/THIRD_PARTY_LICENSES.md`.
+
 ## Decisions and reasoning
 
 `docs/stages/00-foundation/{spec.md, plan.md, decisions.md}`, `docs/adr/`.
