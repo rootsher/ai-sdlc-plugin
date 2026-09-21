@@ -27,10 +27,11 @@ Another distribution or OS needs its own package manager; the commands above are
 ## Install in the repository you are working in (once)
 
 ```bash
-claude plugin marketplace add rootsher/ai-sdlc-plugin --scope project
+claude plugin marketplace add rootsher/ai-sdlc-plugin@v0.2.4 --scope project
 claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 specify init
 ```
+`@v0.2.4` pins the marketplace to that tag from the start, the hard version described in "Versioning and updates" below; check `https://github.com/rootsher/ai-sdlc-plugin/tags` for the current latest before you install, this number is not kept up to date by itself.
 
 Then, once, in a `claude` session:
 ```
@@ -131,7 +132,7 @@ A consuming repository pins to one tag explicitly, in its `.claude/settings.json
 {
   "extraKnownMarketplaces": {
     "ai-sdlc-plugin": {
-      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "v0.2.0" }
+      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "v0.2.4" }
     }
   }
 }
