@@ -55,7 +55,7 @@ Not every piece of work needs the same amount of process. There are three, and n
 | | `/work <issue>` (recommended default) | Raw spec-kit | Plain conversation |
 |---|---|---|---|
 | What exists on disk | `specs/<issue>-name/{spec.md,plan.md,tasks.md,status.yaml,handoff.md}`, numbered by issue | `specs/NNN-name/{spec.md,plan.md,tasks.md}`, sequentially numbered | nothing structured, just your edits |
-| Gate for risky categories | automatic, hard-enforced for infrastructure, security, data, payments | none, unless you also run `/stage-init` yourself | none |
+| Gate | automatic, for infrastructure/security/data/payments, or anything judged a large change | none, unless you also run `/stage-init` yourself | none |
 | `/status` visibility | yes, full: category, mode, stage, gate state | yes, labeled "no gate set up", stage guessed from which files exist | none |
 | `/handoff` | automatic, after the PR, and periodically during implementation | works, writes to the active `specs/` folder | works if you call it, but there is no spec folder to anchor it to |
 | Opens the pull request | Claude, automatically, with `Closes #<issue>` and a summary | nobody; you do it, or ask Claude to | nobody; you do it, or ask Claude to |
@@ -80,7 +80,7 @@ claude
 ```
 (42 is your issue number)
 
-**3. Claude, automatically, without asking for approval at every step.** It pulls the issue content, writes the spec (`specs/42-name/spec.md`), writes the plan (`plan.md`). The one moment it might speak to you: if something in your description is unclear, it asks in the chat. You answer in plain text, not a command. If everything is clear, you will not see anything here; Claude moves on by itself.
+**3. Claude, automatically, without asking for approval at every step.** It pulls the issue content, writes the spec (`specs/42-name/spec.md`), decides the category (`infrastructure`, `security`, `data`, `payments`, `feature`, `chore`, or a new one it names) and says which one and why in one sentence, since that decision controls whether a gate appears later, then writes the plan (`plan.md`). The one moment it might stop and wait for you: if something in your description is unclear, it asks in the chat. You answer in plain text, not a command. If everything is clear, you will not see anything beyond that one-sentence category note; Claude moves on by itself.
 
 **4. A gate, but only sometimes, and only once in the whole flow.** If the task touches infrastructure, security, data, or payments, Claude stops here, before writing any code, and says so directly, for example: "This change touches the `security` category. Before I continue, run `/stage approve plan`." That is the signal that you need to do something: you type that exact command. It asks yes or no, writes the approval to a file with the date and your login, and commits. If the task does not touch any of those four categories, this step does not appear at all; Claude keeps going without asking. After this point there is no further gate in the chat; everything else happens automatically, up to the pull request.
 
@@ -160,7 +160,7 @@ Which task goes to which agent: the table in `plugins/ai-sdlc/commands/work.md`,
 
 ## The approval gate, in short
 
-One gate in the whole flow, before implementation, not after it. Full reasoning: `docs/adr/0005-single-gate-before-implementation.md`. The categories `infrastructure`, `security`, `data`, and `payments` never allow `mode: auto`; they always require an explicit human approval (`/stage approve plan`), recorded in `specs/<issue-number>-name/status.yaml` with an actor, a date, and a commit. The real result of the implementation is judged in the pull request, not through a second gate in the chat.
+One gate in the whole flow, before implementation, not after it. Full reasoning: `docs/adr/0005-single-gate-before-implementation.md`. It fires for two separate reasons, decided once the plan exists: the categories `infrastructure`, `security`, `data`, and `payments` always require it, no exception; and so does anything else Claude judges to be a large change (many files or modules, a schema change, a new dependency), even under an ordinary category like `feature`. Either reason sets `mode: manual` and requires an explicit human approval (`/stage approve plan`), recorded in `specs/<issue-number>-name/status.yaml` with an actor, a date, and a commit. A small, routine, non-critical change gets `mode: auto` and skips the gate entirely. The real result of the implementation is judged in the pull request, not through a second gate in the chat.
 
 A note about this repository itself: `README.md`, `AGENTS.md`, `CLAUDE.md`, and `docs/` (this file included) are documentation for this repository only; they do not reach a repository that installs this plugin. Only `plugins/ai-sdlc/` (agents and commands) does. If a rule needs to hold during real work in another repository, it belongs in a command or agent file under `plugins/ai-sdlc/`, not here.
 

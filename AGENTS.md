@@ -16,7 +16,7 @@ The approval gate, `/status`, and `/handoff`: our own, because nothing off the s
 
 ## The approval gate: rules that must not be bypassed
 
-The categories `infrastructure`, `security`, `data`, and `payments` never have `mode: auto`. Do not relax this rule even if the user asks to "speed things up". Ask them directly whether they understand this removes the gate for that category, before changing anything in the validation logic.
+The categories `infrastructure`, `security`, `data`, and `payments` never have `mode: auto`. Do not relax this rule even if the user asks to "speed things up". Ask them directly whether they understand this removes the gate for that category, before changing anything in the validation logic. `mode: manual` also applies, even outside those four categories, whenever the plan looks like a large change; `/work` (`commands/work.md`, "Gate") decides this once the plan exists, not at the moment the spec folder is created.
 
 `status.yaml` lives per feature or bug, in `specs/NNN-name/status.yaml`, never as one global file in the repository. Otherwise parallel work on several features or bugs at once gets blocked.
 

@@ -11,8 +11,8 @@ Argument: `$ARGUMENTS` must be `plan` (the only gate in the flow, see `commands/
 Do these steps in order, do not skip any:
 
 1. Find the active specification folder: look for `specs/*/status.yaml` in the repository. If more than one has `approvals.plan` set to `pending`, ask the user which feature they mean (list them). Do not guess.
-2. Read that `status.yaml`. Check the `category` field.
-3. Hard rule, not to be bypassed: if `category` is one of `infrastructure`, `security`, `data`, `payments`, this step requires an explicit, conscious "yes" from a human in this same conversation, regardless of what `mode` says. If there was no such explicit answer in the current conversation, ask directly now: "Do you approve the plan for category <category>? (yes/no)" and stop for the answer.
+2. Read that `status.yaml`. Check the `category` and `mode` fields.
+3. Hard rule, not to be bypassed: this step always requires an explicit, conscious "yes" from a human in this same conversation; `mode: manual` is what put this feature here in the first place (set by `/work`, either because `category` is one of `infrastructure`, `security`, `data`, `payments`, or because the plan looked like a big change). If there was no such explicit answer in the current conversation, ask directly now: "Do you approve the plan for `<feature>` (category `<category>`)? (yes/no)" and stop for the answer. Do not skip this because `category` happens to be something mundane like `feature`; `mode` already decided this needs a human, not `category` alone.
 4. If approved, update `status.yaml`. Keep `approvals.plan` a plain string (other commands check it as one), and add the actor/date/commit as sibling fields, not nested under `plan` (a scalar cannot have child keys in YAML):
    ```yaml
    approvals:
