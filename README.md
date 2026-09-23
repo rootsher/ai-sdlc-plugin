@@ -181,6 +181,8 @@ Beyond that, each piece only costs tokens when it actually runs:
 
 A session that never touches any of this (a plain conversation) pays only the roughly 620-token always-on cost. These are estimates from the tool itself, not a bill; run `claude plugin details ai-sdlc@ai-sdlc-plugin` yourself for the current numbers, since they change as the plugin's files change.
 
+In practical terms this is small change. A session's context window is 200k tokens on Sonnet (up to 1M on Opus with usage credits on Pro, or by default on Max/Team/Enterprise), so the always-on cost is about 0.3% of a 200k window, and even `/work` firing (about 3.5k) is under 2%. Against weekly usage quotas, which Anthropic does not publish as fixed token numbers but which independent measurement puts at roughly 23.6M tokens a week on Pro and far more on Max, dozens of `/work` sessions a week add up to a small fraction of one week's budget. The actual token cost of a session is overwhelmingly the conversation itself, the files read, and the code written, not this plugin's fixed overhead.
+
 ## License
 
 MIT, see `LICENSE`. Covers this repository's own code and documentation; the vendored agent files under `plugins/ai-sdlc/agents/` carry VoltAgent's own MIT license and attribution instead, see `docs/THIRD_PARTY_LICENSES.md`.
