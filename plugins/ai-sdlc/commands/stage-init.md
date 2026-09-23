@@ -1,6 +1,6 @@
 ---
 description: Creates status.yaml for a newly created specification folder (after /speckit.specify).
-argument-hint: <category: infrastructure|security|data|payments|feature|chore> [mode: manual|auto]
+argument-hint: "<category: infrastructure|security|data|payments|feature|chore> [mode: manual|auto]"
 allowed-tools: Read, Write, Glob
 ---
 
