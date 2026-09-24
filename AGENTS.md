@@ -4,54 +4,54 @@ Canonical rules for AI work in this repository and in every repository that inst
 
 ## Philosophy
 
-Where a proven, maintained standard exists, use it. Write something of our own only where no standard gives the guarantee we actually need. Every file should be readable in one afternoon — if something gets hard to follow, that's a sign we're building too much ourselves.
+Where a proven, maintained standard exists, use it. Write something of our own only where no standard gives the guarantee we actually need. Every file should be readable in one afternoon; if something gets hard to follow, that's a sign we're building too much ourselves.
 
 ## Where things come from
 
 | | Source |
 |---|---|
-| Spec, plan, tasks, implement | spec-kit (CLI `specify-cli`, GitHub, MIT) — we don't write our own commands for this |
-| Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), a reviewed subset — see README "Agents" |
-| Approval gate, `/status`, `/handoff` | ours — nothing off the shelf gives explicit, enforced human approval per risk category |
+| Spec, plan, tasks, implement | spec-kit (CLI `specify-cli`, GitHub, MIT), we don't write our own commands for this |
+| Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), a reviewed subset, see README "Agents" |
+| Approval gate, `/status`, `/handoff` | ours, nothing off the shelf gives explicit, enforced human approval per risk category |
 
 ## The approval gate: rules that must not be bypassed
 
-`infrastructure`/`security`/`data`/`payments` never get `mode: auto`. Don't relax this even if asked to "speed things up" — ask directly whether the user understands this removes the gate for that category before touching the validation logic. `mode: manual` also applies outside those four categories whenever the plan looks like a large change; `/work` (`commands/work.md`, "Gate") decides this once the plan exists, not at spec-folder creation.
+`infrastructure`/`security`/`data`/`payments` never get `mode: auto`. Don't relax this even if asked to "speed things up"; ask directly whether the user understands this removes the gate for that category before touching the validation logic. `mode: manual` also applies outside those four categories whenever the plan looks like a large change; `/work` (`commands/work.md`, "Gate") decides this once the plan exists, not at spec-folder creation.
 
-`status.yaml` lives per feature/bug (`specs/NNN-name/status.yaml`), never as one global file — otherwise parallel work on several features blocks itself.
+`status.yaml` lives per feature/bug (`specs/NNN-name/status.yaml`), never as one global file, otherwise parallel work on several features blocks itself.
 
 Never write `approved` without an explicit human answer in the same conversation. That's the entire point of the gate, not a formality.
 
 ## Working in parallel
 
-One task (feature or bug) = one git worktree, its own branch, its own `claude` session in its own terminal. Don't edit the same migration, contract, or model from two parallel worktrees — the gate doesn't catch that; it's the user's responsibility.
+One task (feature or bug) = one git worktree, its own branch, its own `claude` session in its own terminal. Don't edit the same migration, contract, or model from two parallel worktrees; the gate doesn't catch that, it's the user's responsibility.
 
 ## Roles (described here, not shipped as agent files unless actually needed)
 
 | Role | How it's done |
 |---|---|
-| Spec writer, decision architect | the user + `/speckit.specify`, `/speckit.clarify`, `/speckit.plan` |
+| Spec writer, decision architect | the user plus `/speckit.specify`, `/speckit.clarify`, `/speckit.plan` |
 | Executor | VoltAgent subagents (`devops-engineer`, `architect-reviewer`, `postgres-pro`, `qa-expert`, `security-auditor`, `code-reviewer`) via the native `Task` tool |
 | Gatekeeper | `commands/stage-approve.md` |
 
-Don't create extra `.claude/agents/*.md` files "just in case" — add a role only when a specific task needs it.
+Don't create extra `.claude/agents/*.md` files "just in case"; add a role only when a specific task needs it.
 
 ## Delegation during `/speckit.implement`
 
-This file never reaches a session in a repo that installs this plugin — only `plugins/ai-sdlc/` ships. The one authoritative copy of the delegation rule lives in `plugins/ai-sdlc/commands/work.md` ("Delegation during `/speckit.implement`"). Don't duplicate it here; two copies would drift.
+This file never reaches a session in a repo that installs this plugin, only `plugins/ai-sdlc/` ships. The one authoritative copy of the delegation rule lives in `plugins/ai-sdlc/commands/work.md` ("Delegation during `/speckit.implement`"). Don't duplicate it here; two copies would drift.
 
 ## Developing this repository itself: commits, branches, versioning
 
-About changes to `ai-sdlc-plugin` itself — not the Conventional Commits/branch-naming guidance `commands/work.md` gives to a repo that *installs* this plugin; two separate conventions for two different repos.
+About changes to `ai-sdlc-plugin` itself, not the Conventional Commits/branch-naming guidance `commands/work.md` gives to a repo that *installs* this plugin; two separate conventions for two different repos.
 
-Commits here follow Conventional Commits too (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `revert:`) — same standard, no need for a second format. Commit messages, ADR filenames, and ADR content are always English, here and anywhere this plugin is installed; this repo has no constitution mechanism, so there's no override to consider.
+Commits here follow Conventional Commits too (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `revert:`), same standard, no need for a second format. Commit messages, ADR filenames, and ADR content are always English, here and anywhere this plugin is installed; this repo has no constitution mechanism, so there's no override to consider.
 
 Never add a `Co-Authored-By: Claude` trailer or any AI-tool mention to a commit here. Hard rule, not a default to skip only when asked.
 
-Branching: a small, low-risk change (docs, wording, a one-line script fix) can go straight to `main`. Anything that changes behavior a consuming repo depends on (a command's logic, hooks, the agent list) goes through a branch and PR, even if the only reviewer is the repo owner — the point is a reviewable diff, not ceremony.
+Branching: a small, low-risk change (docs, wording, a one-line script fix) can go straight to `main`. Anything that changes behavior a consuming repo depends on (a command's logic, hooks, the agent list) goes through a branch and PR, even if the only reviewer is the repo owner; the point is a reviewable diff, not ceremony.
 
-Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repo compares this string, not file contents — confirmed directly (editing without bumping `version` left it reporting "already at latest" despite a real change). So bump `version` (semver: patch for a fix, minor for a new command/agent, major for a breaking change) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. `.github/workflows/tag-on-version-bump.yml` tags the commit `v<version>` automatically on push to `main` when the version changed — nothing else by hand.
+Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repo compares this string, not file contents (confirmed directly: editing without bumping `version` left it reporting "already at latest" despite a real change). So bump `version` (semver: patch for a fix, minor for a new command/agent, major for a breaking change) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. `.github/workflows/tag-on-version-bump.yml` tags the commit `v<version>` automatically on push to `main` when the version changed, nothing else by hand.
 
 ## What was rejected, and why (full ADRs in `docs/adr/`)
 
-BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. A `.claude/rules/` directory: doesn't exist in current Claude Code — lasting rules live in `AGENTS.md`/`CLAUDE.md` instead.
+BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. A `.claude/rules/` directory: doesn't exist in current Claude Code, lasting rules live in `AGENTS.md`/`CLAUDE.md` instead.

@@ -20,28 +20,28 @@ File content follows different rules than chat:
 Check whether `specs/$ARGUMENTS-*/` exists.
 
 - **No**: new start, go to "New start".
-- **Yes**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` → resume at step 5, `planned` → step 7, `implementing` → step 8/9, `pr-open` → check the PR and ask what needs fixing). Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
+- **Yes**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` means resume at step 5, `planned` means step 7, `implementing` means step 8/9, `pr-open` means check the PR and ask what needs fixing). Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
 
 ## New start
 
-1. `gh issue view $ARGUMENTS` for title/body. Auth error: tell the user to run `gh auth login` and stop — don't retry blindly.
+1. `gh issue view $ARGUMENTS` for title/body. Auth error: tell the user to run `gh auth login` and stop, don't retry blindly.
 2. Check `git status`/`git branch`. Clean tree on main: ask before switching to `issue-$ARGUMENTS`. Already on a working branch: stay.
-3. Run `/speckit.specify` from the issue content (don't make the user retype it). Spec folder number must equal the issue number (`specs/$ARGUMENTS-name`), never a local counter — keeps parallel sessions on different issues from colliding.
-4. Decide the category (`infrastructure`/`security`/`data`/`payments`/`feature`/`chore`, or a new one if none fit — say so). State it and why in one sentence; this isn't a question unless genuinely unclear. Run `/stage-init <category>` — this is what actually creates `status.yaml`.
+3. Run `/speckit.specify` from the issue content (don't make the user retype it). Spec folder number must equal the issue number (`specs/$ARGUMENTS-name`), never a local counter, so parallel sessions on different issues never collide.
+4. Decide the category (`infrastructure`/`security`/`data`/`payments`/`feature`/`chore`, or a new one if none fit, say so). State it and why in one sentence; this isn't a question unless genuinely unclear. Run `/stage-init <category>`, this is what actually creates `status.yaml`.
 5. Run `/speckit.clarify`. Nothing unclear: move on. Something unclear: ask in chat and wait.
 6. Run `/speckit.plan`. Set `stage: planned`.
-7. **STOP** and decide the gate (see "Gate" below) — the only stop in the flow. Critical category: do not continue until `status.yaml` shows `approved`.
-8. Once approved (or immediately if not required): `stage: implementing`, then `/speckit.tasks` and `/speckit.implement`. Delegate per the table below. Commit after each completed task (message naming that task), not one commit at the end. After every few tasks, or at a natural pause, run `commands/handoff.md` with `$ARGUMENTS` — without being asked — so a session interruption never loses more than a few tasks of state.
-9. Review: `code-reviewer` always, `security-auditor` too if category is `security` or the change touches auth/data. Automatic quality step, not a gate — just fix what it finds.
-10. Before the PR, look at the commit history from step 8. Clean and readable: leave it. Messy/WIP: squash into logical commits first — only on the feature branch, before review, never rewriting history others have already reviewed or built on.
+7. **STOP** and decide the gate (see "Gate" below), the only stop in the flow. Critical category: do not continue until `status.yaml` shows `approved`.
+8. Once approved (or immediately if not required): `stage: implementing`, then `/speckit.tasks` and `/speckit.implement`. Delegate per the table below. Commit after each completed task (message naming that task), not one commit at the end. After every few tasks, or at a natural pause, run `commands/handoff.md` with `$ARGUMENTS`, without being asked, so a session interruption never loses more than a few tasks of state.
+9. Review: `code-reviewer` always, `security-auditor` too if category is `security` or the change touches auth/data. Automatic quality step, not a gate, just fix what it finds.
+10. Before the PR, look at the commit history from step 8. Clean and readable: leave it. Messy/WIP: squash into logical commits first, only on the feature branch, before review, never rewriting history others have already reviewed or built on.
 11. No unresolved questions: open the PR yourself (`gh pr create`), describing the change, `Closes #$ARGUMENTS`. Set `stage: pr-open`. The PR is the user's point of control, not another chat stop. Something unresolved: ask first.
-12. Automatically: run `commands/handoff.md` again with `$ARGUMENTS` (writes `handoff.md`, commits, pushes — lands in the now-open PR). Always do this at the end so a later resume has something current. The user can still call `/handoff` manually earlier; no conflict.
+12. Automatically: run `commands/handoff.md` again with `$ARGUMENTS` (writes `handoff.md`, commits, pushes, lands in the now-open PR). Always do this at the end so a later resume has something current. The user can still call `/handoff` manually earlier; no conflict.
 
-Do not run `/speckit.github.taskstoissues` — `tasks.md` stays local, the only GitHub card is issue `$ARGUMENTS`.
+Do not run `/speckit.github.taskstoissues`; `tasks.md` stays local, the only GitHub card is issue `$ARGUMENTS`.
 
 ## Branch name and commit messages
 
-Repository-wide convention — applies to plain conversation and raw spec-kit too, not only `/work`.
+Repository-wide convention, applies to plain conversation and raw spec-kit too, not only `/work`.
 
 Branch name, by path (see README for the three paths):
 - `/work`: `issue-$ARGUMENTS`.
@@ -56,17 +56,17 @@ Never add a `Co-Authored-By: Claude` trailer or any other AI-tool mention to a c
 
 ## Gate: when to stop and what to say
 
-Decided at step 7, not step 4 — `plan.md` exists by then, so there's real scope to judge, not just the raw issue text.
+Decided at step 7, not step 4: `plan.md` exists by then, so there's real scope to judge, not just the raw issue text.
 
 1. Category `infrastructure`/`security`/`data`/`payments`: `mode: manual`, forced, no judgment call.
-2. Otherwise, judge the plan's scope — many files/modules, a schema or migration, a new external dependency, an architecture-level change, anything you'd call a "big feature" rather than small and contained. Looks big: `mode: manual`, and state in one sentence why, so the user can disagree.
+2. Otherwise, judge the plan's scope: many files/modules, a schema or migration, a new external dependency, an architecture-level change, anything you'd call a "big feature" rather than small and contained. Looks big: `mode: manual`, and state in one sentence why, so the user can disagree.
 3. Otherwise: `mode: auto`.
 
 Write the real `mode` into `status.yaml` yourself (`/stage-init` at step 4 only set a placeholder).
 
-One gate in the whole flow, before implementation (step 7) — approve the approach before code exists. No second gate after: the user judges the real result in the PR diff, not another chat yes/no.
+One gate in the whole flow, before implementation (step 7). Approve the approach before code exists. No second gate after: the user judges the real result in the PR diff, not another chat yes/no.
 
-`mode: manual`: tell the user why ("This touches `<category>`" or "This looks like a big change (<why>)") "— run `/stage approve plan`." Then wait; don't implement, don't assume approval. Once `status.yaml` shows `approved`, continue straight through to the PR (step 11), no further stop.
+`mode: manual`: tell the user why ("This touches `<category>`" or "This looks like a big change (<why>)") "run `/stage approve plan`." Then wait; don't implement, don't assume approval. Once `status.yaml` shows `approved`, continue straight through to the PR (step 11), no further stop.
 
 `mode: auto`: don't stop, don't mention the gate, go straight to the PR.
 
@@ -82,7 +82,7 @@ Follow this table; no feel-based delegation. No clear match: do it yourself, no 
 | Terraform, Ansible, Docker, Coolify, CI pipeline | `devops-engineer` |
 | module boundary, API contract, design decision | `architect-reviewer` |
 | test strategy, coverage, QA scenarios | `qa-expert` |
-| any diff in step 9 (review, before the PR) | `code-reviewer` (always) + `security-auditor` (category `security`, or auth/data touched) |
+| any diff in step 9 (review, before the PR) | `code-reviewer` (always) plus `security-auditor` (category `security`, or auth/data touched) |
 | generic application code (everything else) | yourself, no delegation |
 
-Parallel issues: the user opens another terminal, runs `claude` + `/work <other number>` there. This command doesn't do that for them.
+Parallel issues: the user opens another terminal, runs `claude` plus `/work <other number>` there. This command doesn't do that for them.

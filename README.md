@@ -9,7 +9,7 @@ AI SDLC engine, installable as a Claude Code plugin in any repository. Install i
 | Spec, plan, tasks, implement | spec-kit (CLI, MIT): https://github.com/github/spec-kit | installed in the consuming repo |
 | Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), 6 roles | `plugins/ai-sdlc/agents/` |
 | Issues, pull requests | `gh` CLI, authenticated | used by `/work` |
-| Approval gate, `/work`, `/status`, `/handoff` | ours — nothing off the shelf does this | `plugins/ai-sdlc/commands/` |
+| Approval gate, `/work`, `/status`, `/handoff` | ours, nothing off the shelf does this | `plugins/ai-sdlc/commands/` |
 
 ## Prerequisites
 
@@ -27,41 +27,41 @@ Other OS: its own package manager.
 ## Install (once per repo)
 
 ```bash
-claude plugin marketplace add rootsher/ai-sdlc-plugin@v0.3.2 --scope project
+claude plugin marketplace add rootsher/ai-sdlc-plugin@v0.3.3 --scope project
 claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 specify init
 ```
-Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag — `@v0.3.2` above goes stale on its own.
+Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@v0.3.3` above goes stale on its own).
 
-Then once, in a `claude` session: `/speckit.constitution` — records the project's name, principles, and optionally a communication language (e.g. "reply in Polish"). Default without it: English for `spec.md`/`plan.md`/`tasks.md` and chat replies match whatever language you type in. ADRs and commit messages are **always** English, no override, ever.
+Then once, in a `claude` session: `/speckit.constitution` records the project's name, principles, and optionally a communication language (e.g. "reply in Polish"). Default without it: English for `spec.md`/`plan.md`/`tasks.md` and chat replies match whatever language you type in. ADRs and commit messages are **always** English, no override, ever.
 
 ## Prerequisite check
 
-Every session start: warns (doesn't block — Claude Code hooks can't block session start) if `git`/`gh`/`python3`/`uv` are missing or `gh` isn't authenticated. Typing `/work` specifically: **hard-blocked** if any of those fail, checked fresh every time.
+Every session start: warns (doesn't block, Claude Code hooks can't block session start) if `git`/`gh`/`python3`/`uv` are missing or `gh` isn't authenticated. Typing `/work` specifically: **hard-blocked** if any of those fail, checked fresh every time.
 
 ## Three ways to work
 
-| | `/work <issue>` — default | Raw spec-kit | Plain conversation |
+| | `/work <issue>`, default | Raw spec-kit | Plain conversation |
 |---|---|---|---|
 | Files | `specs/<issue>-name/{spec,plan,tasks,status.yaml,handoff}.md` | `specs/NNN-name/{spec,plan,tasks}.md` | none |
-| Gate | yes — critical category or large change | only if you run `/stage-init` | no |
+| Gate | yes, critical category or large change | only if you run `/stage-init` | no |
 | `/status` | full | yes, "no gate set up" | no |
 | `/handoff` | automatic | manual, works | manual, no folder to anchor to |
 | Opens PR | Claude, automatically | you, or ask Claude | you, or ask Claude |
 | Delegation | automatic | by name only | by name only |
-| Fits | tracked, reviewed, gated work — default when unsure | want the paper trail, no issue/gate/PR needed | typo fix, one-off question, exploring |
+| Fits | tracked, reviewed, gated work, default when unsure | want the paper trail, no issue/gate/PR needed | typo fix, one-off question, exploring |
 
-Branch names and commit format are the same convention in all three paths (not just `/work`) — see `commands/work.md`, "Branch name and commit messages".
+Branch names and commit format are the same convention in all three paths (not just `/work`), see `commands/work.md`, "Branch name and commit messages".
 
 ## `/work`: step by step
 
-1. **You** — GitHub Issue: title + description.
-2. **You** — `claude` then `/work 42`.
-3. **Claude** — pulls the issue, writes `spec.md`, picks a category (states it, doesn't ask unless genuinely unclear), writes `plan.md`. Only stops to ask if your description was ambiguous.
-4. **Gate, sometimes** — fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security` — run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate → straight through.
-5. **Claude** — implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with `Closes #42` and a summary. No second gate — the PR is your checkpoint.
-6. **Claude** — runs `/handoff` automatically, commits and pushes it into the PR.
-7. **You, later** — same command, `/work 42`: reads `handoff.md`, resumes, doesn't restart.
+1. **You**: GitHub Issue, title + description.
+2. **You**: `claude` then `/work 42`.
+3. **Claude**: pulls the issue, writes `spec.md`, picks a category (states it, doesn't ask unless genuinely unclear), writes `plan.md`. Only stops to ask if your description was ambiguous.
+4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security`, run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
+5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with `Closes #42` and a summary. No second gate, the PR is your checkpoint.
+6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
+7. **You, later**: same command, `/work 42`. Reads `handoff.md`, resumes, doesn't restart.
 
 ```mermaid
 flowchart TD
@@ -86,11 +86,11 @@ Every `plugin.json` version bump gets a matching git tag `v<version>` automatica
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "v0.3.2" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "v0.3.3" }
 }}}
 ```
 
-No `ref` = silently tracks `main`. With `ref` pinned, nothing moves on its own — `claude plugin marketplace update` just reconfirms the same tag. To upgrade: check the tags, edit `ref` yourself, `marketplace update` + `plugin update`, restart the session.
+No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on its own; `claude plugin marketplace update` just reconfirms the same tag. To upgrade: check the tags, edit `ref` yourself, `marketplace update` + `plugin update`, restart the session.
 
 ## Agents
 
@@ -103,13 +103,13 @@ No `ref` = silently tracks `main`. With `ref` pinned, nothing moves on its own �
 | `database.md` | `postgres-pro` | PostgreSQL, migrations, concurrency |
 | `code-reviewer.md` | `code-reviewer` | diff review |
 
-Task→agent routing: table in `commands/work.md` (the copy that actually ships). License attribution: `docs/THIRD_PARTY_LICENSES.md`.
+Task to agent routing: table in `commands/work.md` (the copy that actually ships). License attribution: `docs/THIRD_PARTY_LICENSES.md`.
 
 ## The gate, in short
 
-One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires `/stage approve plan`, recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation — the PR is the check. Reasoning: `docs/adr/0005-single-gate-before-implementation.md`.
+One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires `/stage approve plan`, recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation, the PR is the check. Reasoning: `docs/adr/0005-single-gate-before-implementation.md`.
 
-This repo's own docs (`README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`) don't ship to installers — only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
+This repo's own docs (`README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
 
 ## Token cost: negligible
 
@@ -117,14 +117,18 @@ This repo's own docs (`README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`) don't ship
 |---|---|---|
 | Every session, fixed | ~620 | 0.3% |
 | `/work` firing (priciest) | ~3.5k | 1.8% |
-| One VoltAgent agent | ~2.3k–2.5k | ~1.2% |
-| `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k–0.9k | under 0.5% |
+| One VoltAgent agent | ~2.3k to 2.5k | ~1.2% |
+| `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k to 0.9k | under 0.5% |
 
-Weekly Pro quota: ~23.6M tokens (independent measurement, not official). Dozens of `/work` runs a week: still under 1%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
+Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/work` runs a week still stay under 1%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
 
 ## License
 
 MIT, see `LICENSE`. Vendored agents under `plugins/ai-sdlc/agents/` keep VoltAgent's own MIT license, see `docs/THIRD_PARTY_LICENSES.md`.
+
+## Author
+
+Konrad Kowalski ([@rootsher](https://github.com/rootsher)).
 
 ## Decisions and reasoning
 
