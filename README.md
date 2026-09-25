@@ -126,10 +126,10 @@ Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). 
 
 MIT, see `LICENSE`. Vendored agents under `plugins/ai-sdlc/agents/` keep VoltAgent's own MIT license, see `docs/THIRD_PARTY_LICENSES.md`.
 
-## Author
-
-Konrad Kowalski ([@rootsher](https://github.com/rootsher)).
-
 ## Decisions and reasoning
 
 `docs/stages/00-foundation/`, `docs/adr/`.
+
+## Author
+
+Konrad Kowalski ([@rootsher](https://github.com/rootsher)).
