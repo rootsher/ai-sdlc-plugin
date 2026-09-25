@@ -22,8 +22,6 @@ Checked automatically every session; see below.
 | Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
 | `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
 
-Other OS: its own package manager.
-
 ## Install (once per repo)
 
 ```bash
