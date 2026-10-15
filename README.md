@@ -31,7 +31,13 @@ specify init
 ```
 Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@v0.3.3` above goes stale on its own).
 
-Then once, in a `claude` session, run `/speckit.constitution` to set the project's name and principles (and optionally a communication language).
+Then once, in a `claude` session, run:
+
+```
+> /speckit.constitution
+```
+
+Sets the project's name and principles (and optionally a communication language).
 
 ## Prerequisite check
 
