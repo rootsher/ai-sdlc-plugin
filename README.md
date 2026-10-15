@@ -31,7 +31,7 @@ specify init
 ```
 Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@v0.3.3` above goes stale on its own).
 
-Then once, in a `claude` session: `/speckit.constitution` records the project's name, principles, and optionally a communication language (e.g. "reply in Polish"). Default without it: English for `spec.md`/`plan.md`/`tasks.md` and chat replies match whatever language you type in. ADRs and commit messages are **always** English, no override, ever.
+Then once, in a `claude` session, run `/speckit.constitution` to set the project's name and principles (and optionally a communication language).
 
 ## Prerequisite check
 
