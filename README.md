@@ -25,16 +25,16 @@ Checked automatically every session; see below.
 ## Install (once per repo)
 
 ```bash
-claude plugin marketplace add rootsher/ai-sdlc-plugin@v0.3.3 --scope project
-claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
-specify init
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@v0.3.3 --scope project
+$ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
+$ specify init
 ```
 Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@v0.3.3` above goes stale on its own).
 
 Then once, in a `claude` session, run:
 
-```
-> /speckit.constitution
+```bash
+$ /speckit.constitution
 ```
 
 Sets the project's name (an existing project on GitHub) and principles (and optionally a communication language).
