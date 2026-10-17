@@ -34,7 +34,7 @@ Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@v0.
 Then once, in a `claude` session, run:
 
 ```bash
-$ /speckit.constitution
+/speckit.constitution
 ```
 
 Sets the project's name (an existing project on GitHub) and principles (and optionally a communication language).
