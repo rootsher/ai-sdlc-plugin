@@ -1,8 +1,10 @@
 # Stage 00: AI SDLC foundation
 
-Status: approved (Gate 1, Gate 2, Gate 3)
+Status: approved (spec review, plan review, acceptance review)
 Author: Claude Code (session), approved by: rootsher
 Date: 2026-12-06 through 2026-12-07
+
+Note: "spec review"/"plan review"/"acceptance review" above are checkpoints in *building this plugin itself* through its own spec-kit stages. They are unrelated to the plugin's own runtime approval gate (`mode: manual`/`auto` in a consuming repo's `status.yaml`), which is a single gate, not three; see `README.md`, "The gate, in short".
 
 ## 1. Goal
 
@@ -58,7 +60,9 @@ R6: Every skill or agent file is short and readable; the owner must be able to r
 
 R7: Any rule that must hold during real work in a consuming repository (for example, the delegation table, gate rules) lives in `plugins/ai-sdlc/`, not in root level documentation (`README.md`, `AGENTS.md`, `docs/`), since that does not reach an installation.
 
-## 5. Acceptance criteria (Gate 3)
+R8: Every `plugin.json` version bump is tagged automatically (`v<version>`), and a consuming repository pins that tag explicitly via `ref` rather than silently tracking `main`.
+
+## 5. Acceptance criteria (acceptance review)
 
 Repository `ai-sdlc-plugin` exists, private, `.claude-plugin/marketplace.json` validates correctly: done.
 

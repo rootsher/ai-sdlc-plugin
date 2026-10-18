@@ -1,4 +1,4 @@
-# Stage 00: technical plan (Gate 2)
+# Stage 00: technical plan (plan review)
 
 Status: approved
 Based on: `spec.md`
@@ -66,7 +66,7 @@ Important: rules that must hold during real work in a consuming repository (the 
 {
   "extraKnownMarketplaces": {
     "ai-sdlc-plugin": {
-      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin" }
+      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "v0.3.3" }
     }
   },
   "enabledPlugins": {
@@ -74,6 +74,7 @@ Important: rules that must hold during real work in a consuming repository (the 
   }
 }
 ```
+`ref` pins a tag explicitly, see `README.md`, "Versioning".
 
 ## 4. Implementation steps
 
@@ -91,7 +92,7 @@ Write `README.md` with a clear description of who does what and when during work
 
 Validation: `claude plugin marketplace add`/`claude plugin install` locally before pushing.
 
-## 5. Gate 2 criteria
+## 5. Plan review criteria
 
 Directory structure (sections 2, 3): approved.
 

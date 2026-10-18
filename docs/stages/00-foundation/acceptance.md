@@ -1,4 +1,4 @@
-# Stage 00: acceptance criteria (Gate 3)
+# Stage 00: acceptance criteria (acceptance review)
 
 Copied from `spec.md` section 5, checked off only after real verification; do not mark something done without running it.
 
