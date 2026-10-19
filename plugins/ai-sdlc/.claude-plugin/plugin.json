@@ -1,9 +1,13 @@
 {
   "name": "ai-sdlc",
+  "displayName": "AI SDLC",
   "description": "Executor subagents from VoltAgent (devops-engineer, architect-reviewer, security-auditor, qa-expert, postgres-pro, code-reviewer) plus /work (start or resume an issue), /stage-init, /stage approve, /status, /handoff.",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "author": {
     "name": "Konrad Kowalski (rootsher)"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/rootsher/ai-sdlc-plugin",
+  "repository": "https://github.com/rootsher/ai-sdlc-plugin",
+  "keywords": ["sdlc", "spec-kit", "subagents", "approval-gate", "github-issues"]
 }

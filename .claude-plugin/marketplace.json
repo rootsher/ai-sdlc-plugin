@@ -2,13 +2,16 @@
   "name": "ai-sdlc-plugin",
   "description": "A generic AI SDLC engine for Claude Code: executor subagents, a spec-kit based flow, and an approval gate for risky changes.",
   "owner": {
-    "name": "rootsher"
+    "name": "rootsher",
+    "url": "https://github.com/rootsher"
   },
   "plugins": [
     {
       "name": "ai-sdlc",
       "source": "./plugins/ai-sdlc",
-      "description": "Executor subagents (VoltAgent) plus /work, an approval gate, /status and /handoff for a spec-kit based flow."
+      "description": "Executor subagents (VoltAgent) plus /work, an approval gate, /status and /handoff for a spec-kit based flow.",
+      "category": "sdlc",
+      "tags": ["sdlc", "spec-kit", "subagents", "approval-gate"]
     }
   ]
 }
