@@ -18,12 +18,14 @@ jobs:
         with:
           fetch-depth: 0 # need full history and tags, not just the last commit
 
+      - name: Install Claude Code CLI
+        run: curl -fsSL https://claude.ai/install.sh | bash
+
       - name: Check whether the current version already has a tag
         id: version
         run: |
           current=$(jq -r '.version' plugins/ai-sdlc/.claude-plugin/plugin.json)
-          echo "current=$current" >> "$GITHUB_OUTPUT"
-          if git rev-parse "v$current" >/dev/null 2>&1; then
+          if git rev-parse "ai-sdlc--v$current" >/dev/null 2>&1; then
             echo "needs_tag=false" >> "$GITHUB_OUTPUT"
           else
             echo "needs_tag=true" >> "$GITHUB_OUTPUT"
@@ -34,6 +36,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          tag="v${{ steps.version.outputs.current }}"
-          git tag -a "$tag" -m "ai-sdlc plugin $tag"
-          git push origin "$tag"
+          ~/.local/bin/claude plugin tag --push -m "ai-sdlc %s" ./plugins/ai-sdlc

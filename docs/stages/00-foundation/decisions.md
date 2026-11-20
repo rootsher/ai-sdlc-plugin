@@ -30,5 +30,7 @@
 | 2026-12-07 | Found a real YAML bug: `stage-init.md`'s frontmatter had an unquoted colon inside `argument-hint`'s value, breaking parsing; `claude plugin validate` did not catch this, only direct YAML parsing did. Fixed by quoting the value; added a direct PyYAML check of every command file's frontmatter as a standing verification step after any edit. | rootsher |
 | 2026-12-07 | Found `scripts/__pycache__/*.pyc` had been committed accidentally; removed with `git rm --cached` and added `__pycache__/`/`*.pyc` to `.gitignore`. | rootsher |
 | 2026-12-07 | Condensed `README.md` and `plugins/ai-sdlc/commands/*.md` for glanceability; removed every em dash (a flagged AI writing tell) in favor of plain punctuation; added an Author section to `README.md`; set GitHub repo topics (`claude-code`, `claude-code-plugin`, `spec-kit`, `sdlc`, `ai-agents`, `developer-tools`, `automation`, `github-actions`) ahead of making the repository public. | rootsher |
+| 2026-12-07 | Added publish-readiness metadata to `plugin.json`/`marketplace.json` (`homepage`, `repository`, `keywords`, `displayName`, `owner.url`, `category`/`tags`) and a `validate.yml` CI workflow running `claude plugin validate --strict` on every push/PR. | rootsher |
+| 2026-12-07 | Found the CLI has a native `claude plugin tag --push` command that does what our hand-rolled `tag-on-version-bump.yml` did; switched to it. Tag naming changed from `v<version>` to the native `ai-sdlc--v<version>`; consuming repos' `ref` pins updated to match. | rootsher |
 
 Full reasoning: `docs/adr/`.
