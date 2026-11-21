@@ -7,7 +7,7 @@ AI SDLC engine, installable as a Claude Code plugin in any repository. Install i
 | Need | Source | Location |
 |---|---|---|
 | Spec, plan, tasks, implement | spec-kit (CLI, MIT): https://github.com/github/spec-kit | installed in the consuming repo |
-| Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), 6 roles | `plugins/ai-sdlc/agents/` |
+| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 6 roles | `plugins/ai-sdlc/agents/` |
 | Issues, pull requests | `gh` CLI, authenticated | used by `/work` |
 | Approval gate, `/work`, `/status`, `/handoff` | ours, nothing off the shelf does this | `plugins/ai-sdlc/commands/` |
 
