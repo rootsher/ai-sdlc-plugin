@@ -109,6 +109,8 @@ No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on it
 
 Task to agent routing: table in `commands/work.md` (the copy that actually ships). License attribution: `docs/THIRD_PARTY_LICENSES.md`.
 
+Need a specialist outside these 6 (the [full VoltAgent catalog](https://github.com/VoltAgent/awesome-claude-code-subagents) has about 169, across 10 categories)? Don't ask this plugin for it. Copy that one agent's `.md` file into your own repo's `.claude/agents/`, keeping its MIT attribution header; Claude Code picks up project-level agents the same way it picks up this plugin's.
+
 ## The gate, in short
 
 One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires `/stage approve plan`, recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation, the PR is the check. Reasoning: `docs/adr/0005-single-gate-before-implementation.md`.
