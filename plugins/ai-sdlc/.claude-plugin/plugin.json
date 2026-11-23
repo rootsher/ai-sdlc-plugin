@@ -2,7 +2,7 @@
   "name": "ai-sdlc",
   "displayName": "AI SDLC",
   "description": "Executor subagents from VoltAgent (devops-engineer, architect-reviewer, security-auditor, qa-expert, postgres-pro, code-reviewer) plus /work (start or resume an issue), /stage-init, /stage approve, /status, /handoff.",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "author": {
     "name": "Konrad Kowalski (rootsher)"
   },

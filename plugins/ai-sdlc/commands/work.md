@@ -74,7 +74,7 @@ This is separate from review delegation (step 9): `code-reviewer`/`security-audi
 
 ## Delegation during `/speckit.implement`
 
-Follow this table; no feel-based delegation. No clear match: do it yourself, no specialist call.
+Follow this table; no feel-based delegation.
 
 | Task is about | Delegate to (`Task` tool, `subagent_type`) |
 |---|---|
@@ -84,5 +84,7 @@ Follow this table; no feel-based delegation. No clear match: do it yourself, no 
 | test strategy, coverage, QA scenarios | `qa-expert` |
 | any diff in step 9 (review, before the PR) | `code-reviewer` (always) plus `security-auditor` (category `security`, or auth/data touched) |
 | generic application code (everything else) | yourself, no delegation |
+
+No clear match: check whether this repo defines its own agent under `.claude/agents/` for that kind of work (projects add these themselves, see `README.md`, "Agents"). A matching one exists: delegate to it. None exists: do it yourself, no specialist call.
 
 Parallel issues: the user opens another terminal, runs `claude` plus `/work <other number>` there. This command doesn't do that for them.

@@ -25,11 +25,11 @@ Checked automatically every session; see below.
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.3.4 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.3.5 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@ai-sdlc--v0.3.4` above goes stale on its own).
+Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@ai-sdlc--v0.3.5` above goes stale on its own).
 
 Then once, in a `claude` session, run:
 
@@ -90,7 +90,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.3.4" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.3.5" }
 }}}
 ```
 
