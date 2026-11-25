@@ -31,7 +31,7 @@ One task (feature or bug) = one git worktree, its own branch, its own `claude` s
 | Role | How it's done |
 |---|---|
 | Spec writer, decision architect | the user plus `/speckit.specify`, `/speckit.clarify`, `/speckit.plan` |
-| Executor | VoltAgent subagents (`devops-engineer`, `architect-reviewer`, `postgres-pro`, `qa-expert`, `security-auditor`, `code-reviewer`) via the native `Task` tool |
+| Executor | VoltAgent subagents via the native `Task` tool, see README "Agents" for the current list |
 | Gatekeeper | `commands/stage-approve.md` |
 
 Don't create extra `.claude/agents/*.md` files "just in case"; add a role only when a specific task needs it.

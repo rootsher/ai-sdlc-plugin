@@ -16,7 +16,7 @@ A repository that is a Claude Code plugin marketplace (`.claude-plugin/marketpla
 
 Spec, plan, tasks, implement: `specify-cli` (GitHub spec-kit, MIT, 79k stars). `specify init` scaffolds real, editable command files into the consuming repository: `/speckit.constitution`, `/speckit.specify`, `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement`, `/speckit.analyze`. We do not write these commands ourselves.
 
-Executor subagents: a selected subset of definitions from `VoltAgent/awesome-claude-code-subagents` (MIT, 169 agents, 10 categories): devops, architect, security-auditor, qa, database, code-reviewer. Each one is reviewed before use.
+Executor subagents: a selected subset of definitions from `VoltAgent/awesome-claude-code-subagents` (MIT, 169 agents, 10 categories), each one reviewed before use; current list in README.md, "Agents".
 
 Our narrow addition inside the `ai-sdlc` plugin (`plugins/ai-sdlc/`), the only part we actually write ourselves:
 

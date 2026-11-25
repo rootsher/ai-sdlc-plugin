@@ -28,6 +28,8 @@ ai-sdlc-plugin/
         qa.md                # subagent_type: qa-expert
         database.md          # subagent_type: postgres-pro
         code-reviewer.md     # subagent_type: code-reviewer
+        test-automator.md         # subagent_type: test-automator
+        documentation-engineer.md # subagent_type: documentation-engineer
       commands/
         work.md          # /work <issue>, drives the whole flow, includes the delegation table
         stage-init.md     # /stage-init, creates status.yaml for a new specification

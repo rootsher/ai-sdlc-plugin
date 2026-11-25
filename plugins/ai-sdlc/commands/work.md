@@ -82,6 +82,8 @@ Follow this table; no feel-based delegation.
 | Terraform, Ansible, Docker, Coolify, CI pipeline | `devops-engineer` |
 | module boundary, API contract, design decision | `architect-reviewer` |
 | test strategy, coverage, QA scenarios | `qa-expert` |
+| writing or maintaining automated test suites, test scripts, CI test integration | `test-automator` |
+| API docs, guides, READMEs, keeping docs in sync with code | `documentation-engineer` |
 | any diff in step 9 (review, before the PR) | `code-reviewer` (always) plus `security-auditor` (category `security`, or auth/data touched) |
 | generic application code (everything else) | yourself, no delegation |
 

@@ -2,7 +2,7 @@
 
 ## VoltAgent/awesome-claude-code-subagents
 
-The files in `plugins/ai-sdlc/agents/` (devops.md, architect.md, security-auditor.md, qa.md, database.md, code-reviewer.md) come from https://github.com/VoltAgent/awesome-claude-code-subagents, modified (attribution added, trimmed where needed).
+The files in `plugins/ai-sdlc/agents/` (devops.md, architect.md, security-auditor.md, qa.md, database.md, code-reviewer.md, test-automator.md, documentation-engineer.md) come from https://github.com/VoltAgent/awesome-claude-code-subagents, modified (attribution added, trimmed where needed).
 
 ```
 MIT License
