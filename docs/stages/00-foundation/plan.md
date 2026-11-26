@@ -30,6 +30,10 @@ ai-sdlc-plugin/
         code-reviewer.md     # subagent_type: code-reviewer
         test-automator.md         # subagent_type: test-automator
         documentation-engineer.md # subagent_type: documentation-engineer
+        typescript-pro.md         # subagent_type: typescript-pro
+        react-specialist.md       # subagent_type: react-specialist
+        nextjs-developer.md       # subagent_type: nextjs-developer
+        node-specialist.md        # subagent_type: node-specialist
       commands/
         work.md          # /work <issue>, drives the whole flow, includes the delegation table
         stage-init.md     # /stage-init, creates status.yaml for a new specification

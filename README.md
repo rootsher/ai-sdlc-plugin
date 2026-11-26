@@ -7,7 +7,7 @@ AI SDLC engine, installable as a Claude Code plugin in any repository. Install i
 | Need | Source | Location |
 |---|---|---|
 | Spec, plan, tasks, implement | spec-kit (CLI, MIT): https://github.com/github/spec-kit | installed in the consuming repo |
-| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 8 roles | `plugins/ai-sdlc/agents/` |
+| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 12 roles | `plugins/ai-sdlc/agents/` |
 | Issues, pull requests | `gh` CLI, authenticated | used by `/work` |
 | Approval gate, `/work`, `/status`, `/handoff` | ours, nothing off the shelf does this | `plugins/ai-sdlc/commands/` |
 
@@ -25,11 +25,11 @@ Checked automatically every session; see below.
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.4.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.5.0 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@ai-sdlc--v0.4.0` above goes stale on its own).
+Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@ai-sdlc--v0.5.0` above goes stale on its own).
 
 Then once, in a `claude` session, run:
 
@@ -90,7 +90,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.4.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.5.0" }
 }}}
 ```
 
@@ -108,6 +108,12 @@ No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on it
 | `code-reviewer.md` | `code-reviewer` | diff review |
 | `test-automator.md` | `test-automator` | writing/maintaining automated test suites |
 | `documentation-engineer.md` | `documentation-engineer` | API docs, guides, keeping docs in sync with code |
+| `typescript-pro.md` | `typescript-pro` | advanced TypeScript, type-level programming |
+| `react-specialist.md` | `react-specialist` | React 18+, performance, state management |
+| `nextjs-developer.md` | `nextjs-developer` | Next.js 14+, App Router, server components |
+| `node-specialist.md` | `node-specialist` | Node.js backends, APIs, CLIs |
+
+The last four are stack-specific (today's dominant web stack), unlike the rest of this list; if your project isn't on that stack, ignore them, Claude only delegates there when the task actually matches.
 
 Task to agent routing: table in `commands/work.md` (the copy that actually ships). License attribution: `docs/THIRD_PARTY_LICENSES.md`.
 

@@ -84,6 +84,10 @@ Follow this table; no feel-based delegation.
 | test strategy, coverage, QA scenarios | `qa-expert` |
 | writing or maintaining automated test suites, test scripts, CI test integration | `test-automator` |
 | API docs, guides, READMEs, keeping docs in sync with code | `documentation-engineer` |
+| advanced TypeScript, complex generics, type-level programming | `typescript-pro` |
+| React component/state/performance work | `react-specialist` |
+| Next.js App Router, server components, server actions | `nextjs-developer` |
+| Node.js backend, API, CLI code | `node-specialist` |
 | any diff in step 9 (review, before the PR) | `code-reviewer` (always) plus `security-auditor` (category `security`, or auth/data touched) |
 | generic application code (everything else) | yourself, no delegation |
 
