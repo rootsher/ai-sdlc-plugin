@@ -2,9 +2,9 @@
 
 Copied from `spec.md` section 5, checked off only after real verification; do not mark something done without running it.
 
-Repository `ai-sdlc-plugin` exists, private, `.claude-plugin/marketplace.json` validates correctly: done.
+Repository `ai-sdlc-plugin` exists (public since 2026-12-07), `.claude-plugin/marketplace.json` validates correctly: done.
 
-Plugin `ai-sdlc` installs locally without errors (`claude plugin install`: 6 agents and 5 skills detected): done.
+Plugin `ai-sdlc` installs locally without errors (`claude plugin install`: 12 agents and 5 skills detected): done.
 
 Demonstration: calling one selected VoltAgent agent through native delegation, with a link to its source definition: pending, at first real use.
 

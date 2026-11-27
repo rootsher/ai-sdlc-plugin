@@ -21,15 +21,16 @@ Checked automatically every session; see below.
 | `gh`, then `gh auth login` | `sudo apt install gh` (or GitHub's repo setup: https://github.com/cli/cli/blob/trunk/docs/install_linux.md) | `sudo dnf install gh` |
 | Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
 | `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
+| `jq` (needed by the `/work` approval-gate hook itself) | `sudo apt install jq` | `sudo dnf install jq` |
 
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.5.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.5.1 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@ai-sdlc--v0.5.0` above goes stale on its own).
+Check https://github.com/rootsher/ai-sdlc-plugin/tags for the current tag (`@ai-sdlc--v0.5.1` above goes stale on its own).
 
 Then once, in a `claude` session, run:
 
@@ -41,7 +42,7 @@ Sets the project's name (an existing project on GitHub) and principles (and opti
 
 ## Prerequisite check
 
-Every session start: warns (doesn't block, Claude Code hooks can't block session start) if `git`/`gh`/`python3`/`uv` are missing or `gh` isn't authenticated. Typing `/work` specifically: **hard-blocked** if any of those fail, checked fresh every time.
+Every session start: warns (doesn't block, Claude Code hooks can't block session start) if `git`/`gh`/`python3`/`uv`/`jq` are missing or `gh` isn't authenticated. Typing `/work` specifically: **hard-blocked** if any of those fail, checked fresh every time.
 
 ## Three ways to work
 
@@ -90,7 +91,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.5.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.5.1" }
 }}}
 ```
 
@@ -108,12 +109,11 @@ No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on it
 | `code-reviewer.md` | `code-reviewer` | diff review |
 | `test-automator.md` | `test-automator` | writing/maintaining automated test suites |
 | `documentation-engineer.md` | `documentation-engineer` | API docs, guides, keeping docs in sync with code |
+| **Language-specific** (today's dominant web stack; ignore if your project isn't on it) | | |
 | `typescript-pro.md` | `typescript-pro` | advanced TypeScript, type-level programming |
 | `react-specialist.md` | `react-specialist` | React 18+, performance, state management |
 | `nextjs-developer.md` | `nextjs-developer` | Next.js 14+, App Router, server components |
 | `node-specialist.md` | `node-specialist` | Node.js backends, APIs, CLIs |
-
-The last four are stack-specific (today's dominant web stack), unlike the rest of this list; if your project isn't on that stack, ignore them, Claude only delegates there when the task actually matches.
 
 Task to agent routing: table in `commands/work.md` (the copy that actually ships). License attribution: `docs/THIRD_PARTY_LICENSES.md`.
 
@@ -129,10 +129,10 @@ This repo's own docs (`README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`) don't ship
 
 | | Tokens | % of 200k context window |
 |---|---|---|
-| Every session, fixed | ~620 | 0.3% |
-| `/work` firing (priciest) | ~3.5k | 1.8% |
-| One VoltAgent agent | ~2.3k to 2.5k | ~1.2% |
-| `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k to 0.9k | under 0.5% |
+| Every session, fixed (12 agents installed) | ~1k | 0.5% |
+| `/work` firing (priciest command) | ~2.8k | 1.4% |
+| One VoltAgent agent invoked | ~1.4k to 2.7k | under 1.4% |
+| `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k to 0.7k | under 0.4% |
 
 Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/work` runs a week still stay under 1%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
 

@@ -33,6 +33,10 @@ if ! command -v uv >/dev/null 2>&1; then
   missing+=("uv (for spec-kit)")
 fi
 
+if ! command -v jq >/dev/null 2>&1; then
+  missing+=("jq (needed by the /work approval-gate hook itself)")
+fi
+
 if [ ${#missing[@]} -eq 0 ] && [ ${#notes[@]} -eq 0 ]; then
   exit 0
 fi

@@ -7,6 +7,14 @@
 set -uo pipefail
 
 input=$(cat)
+
+if ! command -v jq >/dev/null 2>&1; then
+  # Can't even check whether this is a /work prompt without jq, so this one
+  # case is fail-closed rather than silently not blocking.
+  printf '{"decision":"block","reason":"jq is not installed; /work is blocked until it is (the approval-gate hook itself needs it)."}'
+  exit 0
+fi
+
 prompt=$(printf '%s' "$input" | jq -r '.user_input // ""' 2>/dev/null || echo "")
 
 case "$prompt" in

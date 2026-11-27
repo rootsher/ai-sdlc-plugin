@@ -64,9 +64,9 @@ R8: Every `plugin.json` version bump is tagged automatically (`ai-sdlc--v<versio
 
 ## 5. Acceptance criteria (acceptance review)
 
-Repository `ai-sdlc-plugin` exists, private, `.claude-plugin/marketplace.json` validates correctly: done.
+Repository `ai-sdlc-plugin` exists (public since 2026-12-07), `.claude-plugin/marketplace.json` validates correctly: done.
 
-Plugin `ai-sdlc` installs locally without errors (`claude plugin install`: 6 agents and 5 skills detected): done.
+Plugin `ai-sdlc` installs locally without errors (`claude plugin install`: 12 agents and 5 skills detected): done.
 
 Demonstration: calling one selected VoltAgent agent through native delegation, with a link to its source definition: pending, at first real use.
 

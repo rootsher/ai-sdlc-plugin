@@ -72,7 +72,7 @@ Important: rules that must hold during real work in a consuming repository (the 
 {
   "extraKnownMarketplaces": {
     "ai-sdlc-plugin": {
-      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.3.4" }
+      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.5.0" }
     }
   },
   "enabledPlugins": {
