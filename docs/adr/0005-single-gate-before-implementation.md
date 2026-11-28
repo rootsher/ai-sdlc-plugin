@@ -1,6 +1,6 @@
 # ADR-0005: One gate, before implementation, not two
 
-Status: accepted (2026-12-07)
+Status: accepted (2026-07-03)
 
 ## Context
 

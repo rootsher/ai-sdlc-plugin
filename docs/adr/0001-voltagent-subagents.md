@@ -1,6 +1,6 @@
 # ADR-0001: Executor subagents from VoltAgent, not written from scratch
 
-Status: accepted (2026-12-06)
+Status: accepted (2026-06-10)
 
 ## Context
 

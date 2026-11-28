@@ -1,6 +1,6 @@
 # ADR-0003: spec-kit as a CLI in the consuming repository, not a vendored plugin
 
-Status: accepted (2026-12-06)
+Status: accepted (2026-06-09)
 
 ## Context
 

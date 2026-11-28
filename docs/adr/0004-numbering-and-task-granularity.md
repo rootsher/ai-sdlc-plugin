@@ -1,6 +1,6 @@
 # ADR-0004: Spec and ADR numbering resilient to parallel work, and tasks stay local
 
-Status: accepted (2026-12-06)
+Status: accepted (2026-07-02)
 
 ## Context
 

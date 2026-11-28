@@ -1,6 +1,6 @@
 # ADR-0002: We do not install BMAD-METHOD or claude-flow/Ruflo as packages
 
-Status: accepted (2026-12-06)
+Status: accepted (2026-06-09)
 
 ## Context
 

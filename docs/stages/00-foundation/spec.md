@@ -2,7 +2,7 @@
 
 Status: approved (spec review, plan review, acceptance review)
 Author: Claude Code (session), approved by: rootsher
-Date: 2026-12-06 through 2026-12-07
+Date: 2026-06-08 through 2026-12-07
 
 Note: "spec review"/"plan review"/"acceptance review" above are checkpoints in *building this plugin itself* through its own spec-kit stages. They are unrelated to the plugin's own runtime approval gate (`mode: manual`/`auto` in a consuming repo's `status.yaml`), which is a single gate, not three; see `README.md`, "The gate, in short".
 
@@ -64,7 +64,7 @@ R8: Every `plugin.json` version bump is tagged automatically (`ai-sdlc--v<versio
 
 ## 5. Acceptance criteria (acceptance review)
 
-Repository `ai-sdlc-plugin` exists (public since 2026-12-07), `.claude-plugin/marketplace.json` validates correctly: done.
+Repository `ai-sdlc-plugin` exists (public since 2026-11-20), `.claude-plugin/marketplace.json` validates correctly: done.
 
 Plugin `ai-sdlc` installs locally without errors (`claude plugin install`: 12 agents and 5 skills detected): done.
 
