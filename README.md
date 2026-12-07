@@ -24,7 +24,7 @@ $ specify init
 ```
 Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.5.1` above goes stale on its own).
 
-No separate setup step after this: the first `/work <issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; project name and language are optional extras in the same prompt). Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/work`.
+No separate setup step after this: the first `/work <issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/work`.
 
 ## `/work`: step by step
 

@@ -10,7 +10,7 @@ A hook was considered (checking for `.specify/memory/constitution.md` and hard-b
 
 ## Decision
 
-`/work` checks `.specify/memory/constitution.md` at the very start (before the fresh-vs-resume branch, so it applies either way). Missing: run `/speckit.constitution` itself, first, asking the user for principles; don't make the user run it separately beforehand. Present: read it for a stated communication language as before. README's install instructions drop the separate manual step, keeping it only as something you can still do ahead of time if you'd rather set principles before the first `/work`.
+`/work` checks `.specify/memory/constitution.md` at the very start (before the fresh-vs-resume branch, so it applies either way). Missing: run `/speckit.constitution` itself, first, asking the user for principles; don't make the user run it separately beforehand. The project name it also sets is the repo's own name, set automatically rather than asked, so it never introduces an unrelated name. Present: read it for a stated communication language as before. README's install instructions drop the separate manual step, keeping it only as something you can still do ahead of time if you'd rather set principles before the first `/work`.
 
 ## Consequences
 
