@@ -4,7 +4,7 @@
 [![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest)](https://github.com/rootsher/ai-sdlc-plugin/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-AI SDLC engine, installable as a Claude Code plugin in any repository. Install it in the repo you work in; don't develop features here.
+AI SDLC engine, installable as a Claude Code plugin in any repository.
 
 ## What it provides
 
