@@ -66,7 +66,7 @@ Write the real `mode` into `status.yaml` yourself (`/stage-init` at step 4 only 
 
 One gate in the whole flow, before implementation (step 7). Approve the approach before code exists. No second gate after: the user judges the real result in the PR diff, not another chat yes/no.
 
-`mode: manual`: tell the user why ("This touches `<category>`" or "This looks like a big change (<why>)") "run `/stage approve plan`." Then wait; don't implement, don't assume approval. Once `status.yaml` shows `approved`, continue straight through to the PR (step 11), no further stop.
+`mode: manual`: tell the user why ("This touches `<category>`" or "This looks like a big change (<why>)") "run `/stage approve plan`." Then wait; don't implement, don't assume approval. Once `status.yaml` shows `approved`, continue straight through to the PR (step 11), no further stop. Backed by a hook, not just this instruction: `scripts/gate-implementation.sh` blocks `Edit`/`Write`/`MultiEdit` outside `specs/<feature>/` while this is pending (ADR-0010), so waiting here isn't only a matter of discipline.
 
 `mode: auto`: don't stop, don't mention the gate, go straight to the PR.
 
@@ -92,5 +92,11 @@ Follow this table; no feel-based delegation.
 | generic application code (everything else) | yourself, no delegation |
 
 No clear match: check whether this repo defines its own agent under `.claude/agents/` for that kind of work (projects add these themselves, see `README.md`, "Agents"). A matching one exists: delegate to it. None exists: do it yourself, no specialist call.
+
+When a task's job is writing acceptance/test code for a requirement that also has its own separate implementation task, delegate the test-writing task on `spec.md`'s acceptance criteria for that requirement alone, not `plan.md`'s approach or the sibling implementation task's diff. A test written against the spec can fail against a buggy implementation; a test written after looking at the implementation tends to just describe what the code already does.
+
+## Parallel tasks within a layer
+
+`tasks.md` already groups tasks into phases/layers. Within one layer, if two or more tasks name non-overlapping files and neither depends on the other's output, delegate them as separate concurrent `Task` tool calls instead of one after another, then run the review step (step 9) once for the whole layer once every task in it is back, not once per task. Tasks touching the same file, or where one's output feeds the other, stay sequential; independence is read off `tasks.md`'s own stated file lists, never guessed from a task's prose description alone. Only the orchestrating session runs `git commit`: wait for every concurrent task in a batch to return, then commit each one in turn, never let two subagents run `git commit` against the same working tree at once. See ADR-0011.
 
 Parallel issues: the user opens another terminal, runs `claude` plus `/work <other number>` there. This command doesn't do that for them.
