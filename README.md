@@ -1,7 +1,7 @@
 # ai-sdlc-plugin
 
 [![Validate plugin](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
-[![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest)](https://github.com/rootsher/ai-sdlc-plugin/tags)
+[![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest&filter=ai-sdlc--v*)](https://github.com/rootsher/ai-sdlc-plugin/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 AI SDLC engine, installable as a Claude Code plugin in any repository.
