@@ -8,7 +8,7 @@ We need executors (devops, architect, security, QA, database, code review) calla
 
 ## Decision
 
-We start from `VoltAgent/awesome-claude-code-subagents` (MIT, 169 agents, 27k stars, actively maintained). Selected roles: `devops-engineer`, `architect-reviewer`, `security-auditor`, `qa-expert`, `postgres-pro`, `code-reviewer`. Content is reviewed and vendored, not linked or added as a submodule, into `plugins/ai-sdlc/agents/`, with MIT attribution.
+We start from `VoltAgent/awesome-claude-code-subagents` (MIT, 169 agents, 27k stars, actively maintained). First six roles: `devops-engineer`, `architect-reviewer`, `security-auditor`, `qa-expert`, `postgres-pro`, `code-reviewer`; the roster has grown since (see `README.md`, "Agents", for the current list). Content is reviewed and vendored, not linked or added as a submodule, into `plugins/ai-sdlc/agents/`, with MIT attribution.
 
 ## Consequences
 

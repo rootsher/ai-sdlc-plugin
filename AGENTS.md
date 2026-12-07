@@ -16,7 +16,7 @@ Where a proven, maintained standard exists, use it. Write something of our own o
 
 ## The approval gate: rules that must not be bypassed
 
-`infrastructure`/`security`/`data`/`payments` never get `mode: auto`. Don't relax this even if asked to "speed things up"; ask directly whether the user understands this removes the gate for that category before touching the validation logic. `mode: manual` also applies outside those four categories whenever the plan looks like a large change; `/work` (`commands/work.md`, "Gate") decides this once the plan exists, not at spec-folder creation.
+`infrastructure`/`security`/`data`/`payments` never get `mode: auto`. Don't relax this even if asked to "speed things up"; ask directly whether the user understands this removes the gate for that category before touching the validation logic. `mode: manual` also applies outside those four categories whenever the plan looks like a large change; `/work` (`commands/work.md`, "Gate") decides this once the plan exists, not at spec-folder creation (ADR-0009).
 
 `status.yaml` lives per feature/bug (`specs/NNN-name/status.yaml`), never as one global file, otherwise parallel work on several features blocks itself.
 
@@ -50,7 +50,7 @@ Never add a `Co-Authored-By: Claude` trailer or any AI-tool mention to a commit 
 
 Branching: a small, low-risk change (docs, wording, a one-line script fix) can go straight to `main`. Anything that changes behavior a consuming repo depends on (a command's logic, hooks, the agent list) goes through a branch and PR, even if the only reviewer is the repo owner; the point is a reviewable diff, not ceremony.
 
-Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repo compares this string, not file contents (confirmed directly: editing without bumping `version` left it reporting "already at latest" despite a real change). So bump `version` (semver: patch for a fix, minor for a new command/agent, major for a breaking change) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. `.github/workflows/tag-on-version-bump.yml` tags the commit `ai-sdlc--v<version>` automatically on push to `main` when the version changed, using the native `claude plugin tag --push` command rather than hand-rolled git commands, nothing else by hand.
+Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repo compares this string, not file contents (confirmed directly: editing without bumping `version` left it reporting "already at latest" despite a real change). So bump `version` (semver: patch for a fix, minor for a new command/agent, major for a breaking change) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. `.github/workflows/tag-on-version-bump.yml` tags the commit `ai-sdlc--v<version>` automatically on push to `main` when the version changed, using the native `claude plugin tag --push` command rather than hand-rolled git commands, nothing else by hand (ADR-0007).
 
 ## What was rejected, and why (full ADRs in `docs/adr/`)
 
