@@ -38,7 +38,7 @@ No separate setup step after this: the first `/work <issue>` runs `/speckit.cons
 
 ```mermaid
 flowchart TD
-    A("Issue") --> B("/work 42")
+    A("GitHub issue #42") --> B("/work 42")
     B --> C("spec + plan")
     C --> D{"critical or large?"}
     D -->|yes| E("/stage approve plan")

@@ -28,6 +28,8 @@ This is also enforced mechanically, not only by this instruction: `plugins/ai-sd
 
 One task (feature or bug) = one git worktree, its own branch, its own `claude` session in its own terminal. Don't edit the same migration, contract, or model from two parallel worktrees; the gate doesn't catch that, it's the user's responsibility.
 
+If `.specify/memory/constitution.md` doesn't exist yet, let the first `/work` finish bootstrapping it and commit that commit to `main` before branching a second worktree off it; `/work`'s missing-constitution check only looks at the file on disk, so a worktree branched before that commit lands will re-trigger the `/speckit.constitution` prompt instead of seeing it as already done.
+
 ## Roles (described here, not shipped as agent files unless actually needed)
 
 | Role | How it's done |

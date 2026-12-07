@@ -16,4 +16,4 @@ A hook was considered (checking for `.specify/memory/constitution.md` and hard-b
 
 The first `/work <issue>` in a freshly `specify init`'d repo now has one more stop than before (the constitution prompt), the same kind of stop `/speckit.clarify` already causes when something's unclear, not a new category of interruption.
 
-Every other command that reads the constitution (`handoff.md`, `stage-approve.md`, `status.md`, `stage-init.md`) still only reads it if present; none of them create it, `/work` is the one place that does, matching `AGENTS.md`'s "Roles" table listing `/work` as the entry point.
+Every other command that reads the constitution (`handoff.md`, `stage-approve.md`, `status.md`, `stage-init.md`) still only reads it if present; none of them create it, `/work` is the one place that does.
