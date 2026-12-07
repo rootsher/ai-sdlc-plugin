@@ -36,7 +36,7 @@ Sets the project's name (an existing project on GitHub) and principles (and opti
 
 1. **You**: GitHub Issue, title + description.
 2. **You**: `claude` then `/work 42`.
-3. **Claude**: pulls the issue, writes `spec.md`, picks a category (states it, doesn't ask unless genuinely unclear), writes `plan.md`. Only stops to ask if your description was ambiguous.
+3. **Claude**: pulls the issue, writes `spec.md`, picks a category (states it, doesn't ask unless genuinely unclear), writes `plan.md`. Only stops to ask if your description was ambiguous. What each of these files is: ["Spec folder contents"](#spec-folder-contents), below.
 4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security`, run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
 5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with `Closes #42` and a summary. No second gate, the PR is your checkpoint.
 6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
