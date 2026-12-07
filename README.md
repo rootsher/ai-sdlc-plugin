@@ -15,18 +15,6 @@ AI SDLC engine, installable as a Claude Code plugin in any repository. Install i
 | Issues, pull requests | `gh` CLI, authenticated | used by `/work` |
 | Approval gate, `/work`, `/status`, `/handoff` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
 
-## Prerequisites
-
-Checked automatically every session; see below.
-
-| | Debian/Ubuntu (`apt`) | Fedora (`dnf`) |
-|---|---|---|
-| `git` | `sudo apt install git` | `sudo dnf install git` |
-| `gh`, then `gh auth login` | `sudo apt install gh` (or GitHub's [repo setup](https://github.com/cli/cli/blob/trunk/docs/install_linux.md)) | `sudo dnf install gh` |
-| Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
-| `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
-| `jq` (needed by the `/work` approval-gate hook itself) | `sudo apt install jq` | `sudo dnf install jq` |
-
 ## Install (once per repo)
 
 ```bash
@@ -43,10 +31,6 @@ Then once, in a `claude` session, run:
 ```
 
 Sets the project's name (an existing project on GitHub) and principles (and optionally a communication language).
-
-## Prerequisite check
-
-Every session start: warns (doesn't block, Claude Code hooks can't block session start) if `git`/`gh`/`python3`/`uv`/`jq` are missing or `gh` isn't authenticated. Typing `/work` specifically: **hard-blocked** if any of those fail, checked fresh every time.
 
 ## Three ways to work
 
@@ -139,6 +123,18 @@ This repo's own docs (`README.md`, [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUD
 | `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k to 0.7k | under 0.4% |
 
 Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/work` runs a week still stay under 1%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
+
+## Prerequisites
+
+Checked automatically every session: warns at session start (doesn't block, Claude Code hooks can't block session start), **hard-blocks** `/work` specifically if any are missing or `gh` isn't authenticated, checked fresh every time.
+
+| | Debian/Ubuntu (`apt`) | Fedora (`dnf`) |
+|---|---|---|
+| `git` | `sudo apt install git` | `sudo dnf install git` |
+| `gh`, then `gh auth login` | `sudo apt install gh` (or GitHub's [repo setup](https://github.com/cli/cli/blob/trunk/docs/install_linux.md)) | `sudo dnf install gh` |
+| Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
+| `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
+| `jq` (needed by the `/work` approval-gate hook itself) | `sudo apt install jq` | `sudo dnf install jq` |
 
 ## License
 
