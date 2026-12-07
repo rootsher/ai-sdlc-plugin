@@ -57,7 +57,7 @@ flowchart TD
 
 ## Spec folder contents
 
-`specs/<id>-name/`: `spec.md` (what/why, spec-kit), `plan.md` (approach, spec-kit), `tasks.md` (steps, spec-kit, stays local), `status.yaml` (category/mode/stage/approval, ours), `handoff.md` (current state, ours). Raw spec-kit without `/stage-init` only has the first three.
+`specs/<id>-name/`: `spec.md` (what/why), `plan.md` (approach), `tasks.md` (steps, stays local), all three from [spec-kit](https://github.com/github/spec-kit); `status.yaml` (category/mode/stage/approval, schema in [`stage-init.md`](plugins/ai-sdlc/commands/stage-init.md)) and `handoff.md` (current state, template in [`handoff.md`](plugins/ai-sdlc/commands/handoff.md)), both ours. Raw spec-kit without `/stage-init` only has the first three.
 
 ## Agents
 
