@@ -73,25 +73,26 @@ No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on it
 
 ## Agents
 
-| File | `subagent_type` | Role |
-|---|---|---|
-| [`devops.md`](plugins/ai-sdlc/agents/devops.md) | `devops-engineer` | Terraform, Ansible, Docker, Coolify |
-| [`architect.md`](plugins/ai-sdlc/agents/architect.md) | `architect-reviewer` | module boundaries, contracts |
-| [`security-auditor.md`](plugins/ai-sdlc/agents/security-auditor.md) | `security-auditor` | security, permissions, IaC |
-| [`qa.md`](plugins/ai-sdlc/agents/qa.md) | `qa-expert` | tests, regressions |
-| [`database.md`](plugins/ai-sdlc/agents/database.md) | `postgres-pro` | PostgreSQL, migrations, concurrency |
-| [`code-reviewer.md`](plugins/ai-sdlc/agents/code-reviewer.md) | `code-reviewer` | diff review |
-| [`test-automator.md`](plugins/ai-sdlc/agents/test-automator.md) | `test-automator` | writing/maintaining automated test suites |
-| [`documentation-engineer.md`](plugins/ai-sdlc/agents/documentation-engineer.md) | `documentation-engineer` | API docs, guides, keeping docs in sync with code |
-
-**Language-specific** (today's dominant web stack; ignore if your project isn't on it):
-
-| File | `subagent_type` | Role |
-|---|---|---|
-| [`typescript-pro.md`](plugins/ai-sdlc/agents/typescript-pro.md) | `typescript-pro` | advanced TypeScript, type-level programming |
-| [`react-specialist.md`](plugins/ai-sdlc/agents/react-specialist.md) | `react-specialist` | React 18+, performance, state management |
-| [`nextjs-developer.md`](plugins/ai-sdlc/agents/nextjs-developer.md) | `nextjs-developer` | Next.js 14+, App Router, server components |
-| [`node-specialist.md`](plugins/ai-sdlc/agents/node-specialist.md) | `node-specialist` | Node.js backends, APIs, CLIs |
+<table>
+<thead>
+<tr><th>File</th><th><code>subagent_type</code></th><th>Role</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="plugins/ai-sdlc/agents/devops.md"><code>devops.md</code></a></td><td><code>devops-engineer</code></td><td>Terraform, Ansible, Docker, Coolify</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/architect.md"><code>architect.md</code></a></td><td><code>architect-reviewer</code></td><td>module boundaries, contracts</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security, permissions, IaC</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/qa.md"><code>qa.md</code></a></td><td><code>qa-expert</code></td><td>tests, regressions</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/database.md"><code>database.md</code></a></td><td><code>postgres-pro</code></td><td>PostgreSQL, migrations, concurrency</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/code-reviewer.md"><code>code-reviewer.md</code></a></td><td><code>code-reviewer</code></td><td>diff review</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/test-automator.md"><code>test-automator.md</code></a></td><td><code>test-automator</code></td><td>writing/maintaining automated test suites</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/documentation-engineer.md"><code>documentation-engineer.md</code></a></td><td><code>documentation-engineer</code></td><td>API docs, guides, keeping docs in sync with code</td></tr>
+<tr><td colspan="3" align="center"><strong>Language-specific</strong> (today's dominant web stack; ignore if your project isn't on it)</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/typescript-pro.md"><code>typescript-pro.md</code></a></td><td><code>typescript-pro</code></td><td>advanced TypeScript, type-level programming</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/react-specialist.md"><code>react-specialist.md</code></a></td><td><code>react-specialist</code></td><td>React 18+, performance, state management</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/nextjs-developer.md"><code>nextjs-developer.md</code></a></td><td><code>nextjs-developer</code></td><td>Next.js 14+, App Router, server components</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/node-specialist.md"><code>node-specialist.md</code></a></td><td><code>node-specialist</code></td><td>Node.js backends, APIs, CLIs</td></tr>
+</tbody>
+</table>
 
 Task to agent routing: table in [`commands/work.md`](plugins/ai-sdlc/commands/work.md) (the copy that actually ships). License attribution: [`docs/THIRD_PARTY_LICENSES.md`](docs/THIRD_PARTY_LICENSES.md).
 
