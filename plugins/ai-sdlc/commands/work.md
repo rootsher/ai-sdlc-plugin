@@ -6,7 +6,7 @@ allowed-tools: Read, Glob, Bash(gh issue view:*), Bash(git branch:*), Bash(git s
 
 Argument: `$ARGUMENTS` is the issue number. No number given: ask, do not guess.
 
-Check `.specify/memory/constitution.md` if it exists. If it states a communication language, use it for the rest of this command. Otherwise reply in the language the user is writing in.
+Check `.specify/memory/constitution.md`. Missing (first-ever `/work` in this repo): run `/speckit.constitution` yourself, first, before anything else in this command, asking the user for principles (project name and communication language are optional extras in the same prompt, not required); don't make the user run it separately ahead of time. Already there (every `/work` after that first one): don't run `/speckit.constitution` again, just read the file; if it states a communication language, use it for the rest of this command, otherwise reply in the language the user is writing in.
 
 File content follows different rules than chat:
 - `spec.md`/`plan.md`/`tasks.md`: in the constitution's language if it states one, otherwise English, regardless of chat language.
