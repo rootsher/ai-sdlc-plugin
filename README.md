@@ -30,7 +30,7 @@ Then once, in a `claude` session, run:
 > /speckit.constitution
 ```
 
-Sets the project's name (an existing project on GitHub) and principles (and optionally a communication language).
+Mostly about the principles (and optionally a communication language); the project name it also asks for is just this file's own heading, nothing downstream reads it.
 
 ## `/work`: step by step
 
