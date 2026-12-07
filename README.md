@@ -100,7 +100,7 @@ One gate, before implementation. Fires for: critical category (`infrastructure`/
 
 Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks editing files outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
-This repo's own docs (`README.md`, [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
+This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
 
 ## Token cost: negligible
 

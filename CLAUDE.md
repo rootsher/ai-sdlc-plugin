@@ -1,8 +1,66 @@
-# CLAUDE.md
+# CLAUDE.md: ai-sdlc-plugin
 
-Canonical rules for this repository and every repository that installs this plugin are in [`AGENTS.md`](./AGENTS.md). Read them before making any change. This file does not duplicate that content, it only points to it.
+Canonical rules for AI work in this repository.
 
-Claude Code specifics in this repository:
+## Philosophy
+
+Where a proven, maintained standard exists, use it. Write something of our own only where no standard gives the guarantee we actually need. Every file should be readable in one afternoon; if something gets hard to follow, that's a sign we're building too much ourselves.
+
+## Where things come from
+
+| | Source |
+|---|---|
+| Spec, plan, tasks, implement | spec-kit (CLI `specify-cli`, GitHub, MIT), we don't write our own commands for this |
+| Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), a reviewed subset, see README "Agents" |
+| Approval gate, `/status`, `/handoff` | ours, nothing off the shelf gives explicit, enforced human approval per risk category |
+
+## The approval gate: rules that must not be bypassed
+
+`infrastructure`/`security`/`data`/`payments` never get `mode: auto`. Don't relax this even if asked to "speed things up"; ask directly whether the user understands this removes the gate for that category before touching the validation logic. `mode: manual` also applies outside those four categories whenever the plan looks like a large change; `/work` (`commands/work.md`, "Gate") decides this once the plan exists, not at spec-folder creation (ADR-0009).
+
+`status.yaml` lives per feature/bug (`specs/NNN-name/status.yaml`), never as one global file, otherwise parallel work on several features blocks itself.
+
+Never write `approved` without an explicit human answer in the same conversation. That's the entire point of the gate, not a formality.
+
+This is also enforced mechanically, not only by this instruction: `plugins/ai-sdlc/scripts/gate-implementation.sh`, a `PreToolUse` hook, blocks `Edit`/`Write`/`MultiEdit` outside a pending feature's own `specs/<feature>/` folder until `approvals.plan` is `approved` (ADR-0010). It does not (yet) enforce which subagent touches which file, only which feature's files are off-limits while its gate is pending; see ADR-0010 for why per-subagent enforcement was considered and rejected for now.
+
+## Working in parallel
+
+One task (feature or bug) = one git worktree, its own branch, its own `claude` session in its own terminal. Don't edit the same migration, contract, or model from two parallel worktrees; the gate doesn't catch that, it's the user's responsibility.
+
+If `.specify/memory/constitution.md` doesn't exist yet, let the first `/work` finish bootstrapping it and commit that commit to `main` before branching a second worktree off it; `/work`'s missing-constitution check only looks at the file on disk, so a worktree branched before that commit lands will re-trigger the `/speckit.constitution` prompt instead of seeing it as already done.
+
+## Roles (described here, not shipped as agent files unless actually needed)
+
+| Role | How it's done |
+|---|---|
+| Spec writer, decision architect | the user plus `/speckit.specify`, `/speckit.clarify`, `/speckit.plan` |
+| Executor | VoltAgent subagents via the native `Task` tool, see README "Agents" for the current list |
+| Gatekeeper | `commands/stage-approve.md` |
+
+Don't create extra `.claude/agents/*.md` files "just in case"; add a role only when a specific task needs it.
+
+## Delegation during `/speckit.implement`
+
+This file never reaches a session in a repo that installs this plugin, only `plugins/ai-sdlc/` ships. The one authoritative copy of the delegation rule lives in `plugins/ai-sdlc/commands/work.md` ("Delegation during `/speckit.implement`"). Don't duplicate it here; two copies would drift.
+
+## Developing this repository itself: commits, branches, versioning
+
+About changes to `ai-sdlc-plugin` itself, not the Conventional Commits/branch-naming guidance `commands/work.md` gives to a repo that *installs* this plugin; two separate conventions for two different repos.
+
+Commits here follow Conventional Commits too (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `revert:`), same standard, no need for a second format. Commit messages, ADR filenames, and ADR content are always English, here and anywhere this plugin is installed; this repo has no constitution mechanism, so there's no override to consider.
+
+Never add a `Co-Authored-By: Claude` trailer or any AI-tool mention to a commit here. Hard rule, not a default to skip only when asked.
+
+Branching: a small, low-risk change (docs, wording, a one-line script fix) can go straight to `main`. Anything that changes behavior a consuming repo depends on (a command's logic, hooks, the agent list) goes through a branch and PR, even if the only reviewer is the repo owner; the point is a reviewable diff, not ceremony.
+
+Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repo compares this string, not file contents (confirmed directly: editing without bumping `version` left it reporting "already at latest" despite a real change). So bump `version` (semver: patch for a fix, minor for a new command/agent, major for a breaking change) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. `.github/workflows/tag-on-version-bump.yml` tags the commit `ai-sdlc--v<version>` automatically on push to `main` when the version changed, using the native `claude plugin tag --push` command rather than hand-rolled git commands, nothing else by hand (ADR-0007).
+
+## What was rejected, and why (full ADRs in `docs/adr/`)
+
+BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. Depending on VoltAgent's own marketplace for an agent outside the bundled set: ADR-0006. Path-scoped rules in `.claude/rules/` (glob-matched, loads only when a matching file is touched): this repo is small enough that a single `CLAUDE.md` covers it, no scattered path pattern needs its own rule file yet. A separate `AGENTS.md` pointed to by this file: dropped, this repo is developed exclusively through Claude Code, so the cross-tool indirection added nothing.
+
+## Claude Code specifics in this repository
 
 The `ai-sdlc` plugin, published from this marketplace, provides the subagents and gate commands. Install it in the repository you are actually working in, following its README, before you start.
 
