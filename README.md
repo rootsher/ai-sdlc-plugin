@@ -55,20 +55,6 @@ flowchart TD
     H -.->|fix needed| B
 ```
 
-## Three ways to work
-
-| | ⭐ **`/work <issue>`** | Raw spec-kit | Plain conversation |
-|---|---|---|---|
-| Files | **`specs/<issue>-name/{spec,plan,tasks,status.yaml,handoff}.md`** | `specs/NNN-name/{spec,plan,tasks}.md` | none |
-| Gate | **yes, critical category or large change** | only if you run `/stage-init` | no |
-| `/status` | **full** | yes, "no gate set up" | no |
-| `/handoff` | **automatic** | manual, works | manual, no folder to anchor to |
-| Opens PR | **Claude, automatically** | you, or ask Claude | you, or ask Claude |
-| Delegation | **automatic** | by name only | by name only |
-| Fits | **tracked, reviewed, gated work, default when unsure** | want the paper trail, no issue/gate/PR needed | typo fix, one-off question, exploring |
-
-Branch names and commit format are the same convention in all three paths (not just `/work`), see [`commands/work.md`](plugins/ai-sdlc/commands/work.md), "Branch name and commit messages".
-
 ## Spec folder contents
 
 `specs/<id>-name/`: `spec.md` (what/why, spec-kit), `plan.md` (approach, spec-kit), `tasks.md` (steps, spec-kit, stays local), `status.yaml` (category/mode/stage/approval, ours), `handoff.md` (current state, ours). Raw spec-kit without `/stage-init` only has the first three.
@@ -110,6 +96,20 @@ No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on it
 Task to agent routing: table in [`commands/work.md`](plugins/ai-sdlc/commands/work.md) (the copy that actually ships). License attribution: [`docs/THIRD_PARTY_LICENSES.md`](docs/THIRD_PARTY_LICENSES.md).
 
 Need a specialist outside these (the [full VoltAgent catalog](https://github.com/VoltAgent/awesome-claude-code-subagents) has about 169, across 10 categories)? Don't ask this plugin for it. Copy that one agent's `.md` file into your own repo's `.claude/agents/`, keeping its MIT attribution header; Claude Code picks up project-level agents the same way it picks up this plugin's.
+
+## Three ways to work
+
+| | ⭐ **`/work <issue>`** | Raw spec-kit | Plain conversation |
+|---|---|---|---|
+| Files | **`specs/<issue>-name/{spec,plan,tasks,status.yaml,handoff}.md`** | `specs/NNN-name/{spec,plan,tasks}.md` | none |
+| Gate | **yes, critical category or large change** | only if you run `/stage-init` | no |
+| `/status` | **full** | yes, "no gate set up" | no |
+| `/handoff` | **automatic** | manual, works | manual, no folder to anchor to |
+| Opens PR | **Claude, automatically** | you, or ask Claude | you, or ask Claude |
+| Delegation | **automatic** | by name only | by name only |
+| Fits | **tracked, reviewed, gated work, default when unsure** | want the paper trail, no issue/gate/PR needed | typo fix, one-off question, exploring |
+
+Branch names and commit format are the same convention in all three paths (not just `/work`), see [`commands/work.md`](plugins/ai-sdlc/commands/work.md), "Branch name and commit messages".
 
 ## The gate, in short
 
