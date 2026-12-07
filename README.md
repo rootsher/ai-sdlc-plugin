@@ -24,13 +24,7 @@ $ specify init
 ```
 Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.5.1` above goes stale on its own).
 
-Then once, in a `claude` session, run:
-
-```bash
-> /speckit.constitution
-```
-
-Mostly about the principles (and optionally a communication language); the project name it also asks for is just this file's own heading, nothing downstream reads it.
+No separate setup step after this: the first `/work <issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; project name and language are optional extras in the same prompt). Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/work`.
 
 ## `/work`: step by step
 
