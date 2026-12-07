@@ -32,20 +32,6 @@ Then once, in a `claude` session, run:
 
 Sets the project's name (an existing project on GitHub) and principles (and optionally a communication language).
 
-## Three ways to work
-
-| | `/work <issue>`, default | Raw spec-kit | Plain conversation |
-|---|---|---|---|
-| Files | `specs/<issue>-name/{spec,plan,tasks,status.yaml,handoff}.md` | `specs/NNN-name/{spec,plan,tasks}.md` | none |
-| Gate | yes, critical category or large change | only if you run `/stage-init` | no |
-| `/status` | full | yes, "no gate set up" | no |
-| `/handoff` | automatic | manual, works | manual, no folder to anchor to |
-| Opens PR | Claude, automatically | you, or ask Claude | you, or ask Claude |
-| Delegation | automatic | by name only | by name only |
-| Fits | tracked, reviewed, gated work, default when unsure | want the paper trail, no issue/gate/PR needed | typo fix, one-off question, exploring |
-
-Branch names and commit format are the same convention in all three paths (not just `/work`), see [`commands/work.md`](plugins/ai-sdlc/commands/work.md), "Branch name and commit messages".
-
 ## `/work`: step by step
 
 1. **You**: GitHub Issue, title + description.
@@ -68,6 +54,20 @@ flowchart TD
     G --> H("you review the PR")
     H -.->|fix needed| B
 ```
+
+## Three ways to work
+
+| | ⭐ **`/work <issue>`** | Raw spec-kit | Plain conversation |
+|---|---|---|---|
+| Files | **`specs/<issue>-name/{spec,plan,tasks,status.yaml,handoff}.md`** | `specs/NNN-name/{spec,plan,tasks}.md` | none |
+| Gate | **yes, critical category or large change** | only if you run `/stage-init` | no |
+| `/status` | **full** | yes, "no gate set up" | no |
+| `/handoff` | **automatic** | manual, works | manual, no folder to anchor to |
+| Opens PR | **Claude, automatically** | you, or ask Claude | you, or ask Claude |
+| Delegation | **automatic** | by name only | by name only |
+| Fits | **tracked, reviewed, gated work, default when unsure** | want the paper trail, no issue/gate/PR needed | typo fix, one-off question, exploring |
+
+Branch names and commit format are the same convention in all three paths (not just `/work`), see [`commands/work.md`](plugins/ai-sdlc/commands/work.md), "Branch name and commit messages".
 
 ## Spec folder contents
 
