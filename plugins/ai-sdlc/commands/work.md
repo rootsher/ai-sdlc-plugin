@@ -26,7 +26,7 @@ Check whether `specs/$ARGUMENTS-*/` exists.
 
 1. `gh issue view $ARGUMENTS` for title/body. Auth error: tell the user to run `gh auth login` and stop, don't retry blindly.
 2. Check `git status`/`git branch`. Clean tree on main: ask before switching to `issue-$ARGUMENTS`. Already on a working branch: stay.
-3. Run `/speckit.specify` from the issue content (don't make the user retype it). Spec folder number must equal the issue number (`specs/$ARGUMENTS-name`), never a local counter, so parallel sessions on different issues never collide.
+3. Run `/speckit.specify` from the issue content (don't make the user retype it); this is what writes `spec.md` (see [README.md, "Spec folder contents"](../../../README.md#spec-folder-contents) for what it and the rest of the spec folder actually hold). Spec folder number must equal the issue number (`specs/$ARGUMENTS-name`), never a local counter, so parallel sessions on different issues never collide.
 4. Decide the category (`infrastructure`/`security`/`data`/`payments`/`feature`/`chore`, or a new one if none fit, say so). State it and why in one sentence; this isn't a question unless genuinely unclear. Run `/stage-init <category>`, this is what actually creates `status.yaml`.
 5. Run `/speckit.clarify`. Nothing unclear: move on. Something unclear: ask in chat and wait.
 6. Run `/speckit.plan`. Set `stage: planned`.
