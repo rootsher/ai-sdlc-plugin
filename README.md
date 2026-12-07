@@ -107,11 +107,11 @@ This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) d
 | | Tokens | % of 200k context window |
 |---|---|---|
 | Every session, fixed (12 agents installed) | ~1k | 0.5% |
-| `/work` firing (priciest command) | ~2.8k | 1.4% |
+| `/work` firing (priciest command) | ~3.7k | 1.9% |
 | One VoltAgent agent invoked | ~1.4k to 2.7k | under 1.4% |
-| `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k to 0.7k | under 0.4% |
+| `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k to 0.9k | under 0.5% |
 
-Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/work` runs a week still stay under 1%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
+Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/work` runs a week still stay under 2%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
 
 ## Prerequisites
 
