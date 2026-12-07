@@ -36,7 +36,7 @@ Sets the project's name (an existing project on GitHub) and principles (and opti
 
 1. **You**: GitHub Issue, title + description.
 2. **You**: `claude` then `/work 42`.
-3. **Claude**: pulls the issue, writes `spec.md` and `plan.md` ([what's in each](#spec-folder-contents)), picks a category. Only stops to ask if your description was ambiguous.
+3. **Claude**: pulls the issue, creates `specs/<issue>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md`, picks a category. Stops only if `/speckit.clarify` finds something genuinely unclear in the issue, and waits for your answer.
 4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security`, run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
 5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with `Closes #42` and a summary. No second gate, the PR is your checkpoint.
 6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
