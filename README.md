@@ -84,7 +84,7 @@ flowchart TD
 
 Task to agent routing: table in [`commands/work.md`](plugins/ai-sdlc/commands/work.md) (the copy that actually ships). License attribution: [`docs/THIRD_PARTY_LICENSES.md`](docs/THIRD_PARTY_LICENSES.md).
 
-Need a specialist outside these (the [full VoltAgent catalog](https://github.com/VoltAgent/awesome-claude-code-subagents) has about 169, across 10 categories)? Don't ask this plugin for it. Copy that one agent's `.md` file into your own repo's `.claude/agents/`, keeping its MIT attribution header; Claude Code picks up project-level agents the same way it picks up this plugin's.
+Need a specialist outside these (the [full VoltAgent catalog](https://github.com/VoltAgent/awesome-claude-code-subagents) has about 169, across 10 categories)? Don't ask this plugin for it. Use VoltAgent's own [`install-agents.sh`](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/install-agents.sh) (`curl -sO .../install-agents.sh`, no clone needed) to pick individual agents into your own repo's `.claude/agents/`, keeping the MIT attribution header it adds; Claude Code picks up project-level agents the same way it picks up this plugin's. Their own marketplace bundles whole categories only (15 to 30 agents each), not single ones, so it doesn't fit this use case.
 
 ## Three ways to work
 
