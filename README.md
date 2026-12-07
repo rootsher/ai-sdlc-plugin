@@ -59,18 +59,6 @@ flowchart TD
 
 `specs/<id>-name/`: `spec.md` (what/why, spec-kit), `plan.md` (approach, spec-kit), `tasks.md` (steps, spec-kit, stays local), `status.yaml` (category/mode/stage/approval, ours), `handoff.md` (current state, ours). Raw spec-kit without `/stage-init` only has the first three.
 
-## Versioning
-
-Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` automatically ([`.github/workflows/tag-on-version-bump.yml`](.github/workflows/tag-on-version-bump.yml), using the native `claude plugin tag` command). Consumers pin a tag explicitly:
-
-```json
-{ "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.5.1" }
-}}}
-```
-
-No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on its own; `claude plugin marketplace update` just reconfirms the same tag. To upgrade: check the tags, edit `ref` yourself, `marketplace update` + `plugin update`, restart the session.
-
 ## Agents
 
 <table>
@@ -140,6 +128,18 @@ Checked automatically every session: warns at session start (doesn't block, Clau
 | Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
 | `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
 | `jq` (needed by the `/work` approval-gate hook itself) | `sudo apt install jq` | `sudo dnf install jq` |
+
+## Versioning
+
+Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` automatically ([`.github/workflows/tag-on-version-bump.yml`](.github/workflows/tag-on-version-bump.yml), using the native `claude plugin tag` command). Consumers pin a tag explicitly:
+
+```json
+{ "extraKnownMarketplaces": { "ai-sdlc-plugin": {
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.5.1" }
+}}}
+```
+
+No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on its own; `claude plugin marketplace update` just reconfirms the same tag. To upgrade: check the tags, edit `ref` yourself, `marketplace update` + `plugin update`, restart the session.
 
 ## License
 
