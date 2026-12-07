@@ -56,6 +56,10 @@ Branching: a small, low-risk change (docs, wording, a one-line script fix) can g
 
 Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repo compares this string, not file contents (confirmed directly: editing without bumping `version` left it reporting "already at latest" despite a real change). So bump `version` (semver: patch for a fix, minor for a new command/agent, major for a breaking change) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. `.github/workflows/tag-on-version-bump.yml` tags the commit `ai-sdlc--v<version>` automatically on push to `main` when the version changed, using the native `claude plugin tag --push` command rather than hand-rolled git commands, nothing else by hand (ADR-0007).
 
+## Ideas not yet decided
+
+`docs/ideas/`: directions explored but not built or committed to, kept for later instead of lost when the conversation that produced them ends. Not ADRs: no decision was made. Check here before re-exploring something from scratch.
+
 ## What was rejected, and why (full ADRs in `docs/adr/`)
 
 BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. Depending on VoltAgent's own marketplace for an agent outside the bundled set: ADR-0006. Path-scoped rules in `.claude/rules/` (glob-matched, loads only when a matching file is touched): this repo is small enough that a single `CLAUDE.md` covers it, no scattered path pattern needs its own rule file yet. A separate `AGENTS.md` pointed to by this file: dropped, this repo is developed exclusively through Claude Code, so the cross-tool indirection added nothing. Converting `/work` into a Claude Code dynamic workflow for guaranteed step ordering: ADR-0013, workflows can't hold a mid-run conversation, and `/work` needs exactly that (the plan gate, `/speckit.clarify`).
