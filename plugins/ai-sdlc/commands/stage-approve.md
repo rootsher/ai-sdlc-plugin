@@ -22,6 +22,6 @@ Steps, in order, none skipped:
    plan_approved_commit: <git rev-parse HEAD>
    ```
 5. Commit this one change: `approve(plan): <feature name>`, English regardless of chat language, never a `Co-Authored-By: Claude` trailer or AI mention. Nothing else in this commit.
-6. Confirm in one line what was written and where. Remind the user Claude now continues implementation on its own up to the PR, no further gate to approve.
+6. Confirm in one line what was written and where. Remind the user Claude now continues implementation on its own up to the PR, no further gate to approve; also remind them `scripts/gate-implementation.sh` (ADR-0010) still enforces this mechanically on every `Edit`/`Write`/`MultiEdit` outside `specs/<feature>/` until this step writes `approved`.
 
 Never write `approved` without an explicit human answer in this conversation. Never approve on the user's behalf.

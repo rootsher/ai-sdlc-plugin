@@ -66,7 +66,7 @@ Write the real `mode` into `status.yaml` yourself (`/stage-init` at step 4 only 
 
 One gate in the whole flow, before implementation (step 7). Approve the approach before code exists. No second gate after: the user judges the real result in the PR diff, not another chat yes/no.
 
-`mode: manual`: tell the user why ("This touches `<category>`" or "This looks like a big change (<why>)") "run `/stage approve plan`." Then wait; don't implement, don't assume approval. Once `status.yaml` shows `approved`, continue straight through to the PR (step 11), no further stop.
+`mode: manual`: tell the user why ("This touches `<category>`" or "This looks like a big change (<why>)") "run `/stage approve plan`." Then wait; don't implement, don't assume approval. Once `status.yaml` shows `approved`, continue straight through to the PR (step 11), no further stop. Backed by a hook, not just this instruction: `scripts/gate-implementation.sh` blocks `Edit`/`Write`/`MultiEdit` outside `specs/<feature>/` while this is pending (ADR-0010), so waiting here isn't only a matter of discipline.
 
 `mode: auto`: don't stop, don't mention the gate, go straight to the PR.
 

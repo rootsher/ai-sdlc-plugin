@@ -22,6 +22,8 @@ Where a proven, maintained standard exists, use it. Write something of our own o
 
 Never write `approved` without an explicit human answer in the same conversation. That's the entire point of the gate, not a formality.
 
+This is also enforced mechanically, not only by this instruction: `plugins/ai-sdlc/scripts/gate-implementation.sh`, a `PreToolUse` hook, blocks `Edit`/`Write`/`MultiEdit` outside a pending feature's own `specs/<feature>/` folder until `approvals.plan` is `approved` (ADR-0010). It does not (yet) enforce which subagent touches which file, only which feature's files are off-limits while its gate is pending; see ADR-0010 for why per-subagent enforcement was considered and rejected for now.
+
 ## Working in parallel
 
 One task (feature or bug) = one git worktree, its own branch, its own `claude` session in its own terminal. Don't edit the same migration, contract, or model from two parallel worktrees; the gate doesn't catch that, it's the user's responsibility.
