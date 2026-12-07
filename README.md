@@ -97,7 +97,11 @@ No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on it
 | [`code-reviewer.md`](plugins/ai-sdlc/agents/code-reviewer.md) | `code-reviewer` | diff review |
 | [`test-automator.md`](plugins/ai-sdlc/agents/test-automator.md) | `test-automator` | writing/maintaining automated test suites |
 | [`documentation-engineer.md`](plugins/ai-sdlc/agents/documentation-engineer.md) | `documentation-engineer` | API docs, guides, keeping docs in sync with code |
-| **Language-specific** (today's dominant web stack; ignore if your project isn't on it) | | |
+
+**Language-specific** (today's dominant web stack; ignore if your project isn't on it):
+
+| File | `subagent_type` | Role |
+|---|---|---|
 | [`typescript-pro.md`](plugins/ai-sdlc/agents/typescript-pro.md) | `typescript-pro` | advanced TypeScript, type-level programming |
 | [`react-specialist.md`](plugins/ai-sdlc/agents/react-specialist.md) | `react-specialist` | React 18+, performance, state management |
 | [`nextjs-developer.md`](plugins/ai-sdlc/agents/nextjs-developer.md) | `nextjs-developer` | Next.js 14+, App Router, server components |
