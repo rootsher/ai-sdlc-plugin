@@ -54,4 +54,4 @@ Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. 
 
 ## What was rejected, and why (full ADRs in `docs/adr/`)
 
-BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. A `.claude/rules/` directory: doesn't exist in current Claude Code, lasting rules live in `AGENTS.md`/`CLAUDE.md` instead.
+BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. A `.claude/rules/` directory: doesn't exist in current Claude Code, lasting rules live in `AGENTS.md`/`CLAUDE.md` instead. Depending on VoltAgent's own marketplace for an agent outside the bundled set: ADR-0006.
