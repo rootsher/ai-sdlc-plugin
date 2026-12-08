@@ -31,16 +31,16 @@ No separate setup step after this: the first `/work #<issue>` runs `/speckit.con
 Two ways in: `/work #<issue-number>` against a GitHub issue, or `/work <description>` (no `#`, no issue at all, a local spec). Same flow either way from "creates `specs/...`" on; the only difference is there's no issue to pull at the start or close at the end for the second one.
 
 1. **You**: a GitHub Issue (title + description), or just know what needs doing, no issue required.
-2. **You**: `claude` then `/work #42` (issue), or `/work fix the 500 on checkout when the cart is empty` (no issue).
+2. **You**: `claude` then `/work #<issue-number>` (issue), or `/work <description>` (no issue).
 3. **Claude**: issue mode pulls the issue; the other mode uses your typed text as-is. Either way, creates `specs/<id>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md` (folder numbered after the issue, or after spec-kit's own counter with no issue). Stops only if `/speckit.clarify` finds something genuinely unclear, and waits for your answer.
 4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security`, run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
-5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary (plus `Closes #42` for the issue). No second gate, the PR is your checkpoint.
+5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary (plus `Closes #<issue-number>` for the issue). No second gate, the PR is your checkpoint.
 6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
-7. **You, later**: same command to resume, `/work #42` (issue) or `/work 7` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
+7. **You, later**: same command to resume, `/work #<issue-number>` (issue) or `/work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
 ```mermaid
 flowchart TD
-    A1("GitHub issue #42") --> W["/work #42 or /work &lt;description&gt;"]
+    A1("GitHub issue #&lt;number&gt;") --> W["/work #&lt;number&gt; or /work &lt;description&gt;"]
     A2("just describe it, no issue") --> W
     W --> C("spec + plan")
     C --> D{"critical or large?"}
