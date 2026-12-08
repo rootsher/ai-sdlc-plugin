@@ -18,11 +18,11 @@ AI SDLC engine, installable as a Claude Code plugin in any repository.
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.8.4 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.8.5 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.8.4` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.8.5` above goes stale on its own).
 
 No separate setup step after this: the first `/ai-sdlc:work #<issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/ai-sdlc:work`.
 
@@ -32,7 +32,7 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 
 1. **You**: a GitHub Issue (title + description), or just know what needs doing, no issue required.
 2. **You**: `claude` then `/ai-sdlc:work #<issue-number>` (issue), or `/ai-sdlc:work <description>` (no issue).
-3. **Claude**: issue mode pulls the issue; the other mode uses your typed text as-is. Either way, creates `specs/<id>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md` (folder numbered after the issue, or after spec-kit's own counter with no issue). Stops only if `/speckit.clarify` finds something genuinely unclear, and waits for your answer.
+3. **Claude**: issue mode pulls the issue; the other mode uses your typed text as-is. Either way, creates `specs/<id>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md` (folder numbered after the issue, or after spec-kit's own counter with no issue), committing each as it's written so nothing sits unsaved while a gate waits on you. Stops only if `/speckit.clarify` finds something genuinely unclear, and waits for your answer.
 4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly, in your language, and shows you the actual `plan.md` file (not a paraphrase): *"This change touches `security`, run `/ai-sdlc:stage-approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
 5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary (plus `Closes #<issue-number>` for the issue). No second gate, the PR is your checkpoint. Quiet in between: one line at each checkpoint (start, gate, handoff, PR), not a line per sub-step.
 6. **Claude**: runs `/ai-sdlc:handoff` automatically, commits and pushes it into the PR.
@@ -122,7 +122,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.8.4" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.8.5" }
 }}}
 ```
 
