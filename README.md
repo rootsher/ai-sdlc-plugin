@@ -40,16 +40,21 @@ Two ways in: `/work #<issue-number>` against a GitHub issue, or `/work <descript
 
 ```mermaid
 flowchart TD
-    A1("GitHub issue #&lt;number&gt;") --> W["/work #&lt;number&gt; or /work &lt;description&gt;"]
-    A2("just a &lt;description&gt;, no issue") --> W
-    W --> C("spec + plan")
+    A1("GitHub issue ##60;number#62;") --> W1
+    A2("#60;description#62;, no issue") --> W2
+    subgraph S["/work"]
+        W1["/work ##60;number#62;"]
+        W2["/work #60;description#62;"]
+    end
+    W1 --> C("spec + plan")
+    W2 --> C
     C --> D{"critical or large?"}
     D -->|yes| E("/stage approve plan")
     D -->|no| F("implement, review, PR")
     E --> F
     F --> G("/handoff, automatic")
     G --> H("you review the PR")
-    H -.->|fix needed| W
+    H -.->|fix needed| S
 ```
 
 ## Spec folder contents
