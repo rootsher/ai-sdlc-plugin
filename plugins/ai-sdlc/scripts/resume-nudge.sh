@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SessionStart hook: surfaces a /ai-sdlc:work feature left mid-flight by a previous
-# session (stage planned/implementing, not yet pr-open), so the user doesn't
+# session (stage planned/implementing, not yet handed-off), so the user doesn't
 # have to run /ai-sdlc:status to know a resume is possible. Also notes a missing
 # constitution.md, informationally, alongside work.md's own prose check
 # (ADR-0012: /ai-sdlc:work bootstraps it on first use, this hook doesn't enforce
