@@ -40,6 +40,11 @@ ai-sdlc-plugin/
         stage-approve.md  # /stage approve plan
         status.md          # /status
         handoff.md          # /handoff
+      scripts/
+        check-prerequisites.sh  # SessionStart, warns on missing git/gh/python3/uv/jq
+        gate-work.sh            # UserPromptSubmit, hard-blocks /work on a failed prerequisite check
+        gate-implementation.sh  # PreToolUse, blocks Edit/Write/MultiEdit outside a pending feature's spec folder
+        resume-nudge.sh         # SessionStart, lists specs stuck at planned/implementing
   docs/
     stages/00-foundation/{spec.md, plan.md, tasks.md, acceptance.md, decisions.md}
     adr/0001-voltagent-subagents.md
@@ -47,9 +52,16 @@ ai-sdlc-plugin/
     adr/0003-speckit-cli-not-plugin.md
     adr/0004-numbering-and-task-granularity.md
     adr/0005-single-gate-before-implementation.md
+    adr/0006-agents-beyond-the-bundle.md
+    adr/0007-versioning-and-native-tooling.md
+    adr/0008-prerequisite-enforcement.md
+    adr/0009-gate-mode-decided-at-plan-time.md
+    adr/0010-hook-enforced-plan-gate.md
+    adr/0011-parallel-task-batches.md
+    adr/0012-work-bootstraps-constitution.md
+    adr/0013-work-stays-prose-not-workflow.md
     THIRD_PARTY_LICENSES.md
   README.md
-  AGENTS.md
   CLAUDE.md
 ```
 

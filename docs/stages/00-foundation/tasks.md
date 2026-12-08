@@ -1,6 +1,6 @@
 # Stage 00: tasks (implementing the plan from `plan.md`)
 
-Vendor the six VoltAgent roles (devops-engineer, architect-reviewer, security-auditor, qa-expert, postgres-pro, code-reviewer) with attribution: done.
+Vendor the original six VoltAgent roles (devops-engineer, architect-reviewer, security-auditor, qa-expert, postgres-pro, code-reviewer) with attribution: done. Later extended to twelve total (test-automator, documentation-engineer, typescript-pro, react-specialist, nextjs-developer, node-specialist added 2026-11-25/26): done.
 
 `.claude-plugin/marketplace.json` plus `plugins/ai-sdlc/.claude-plugin/plugin.json`: done.
 
@@ -8,9 +8,11 @@ Commands: `work.md`, `stage-init.md`, `stage-approve.md`, `status.md`, `handoff.
 
 `README.md` with a full description of who does what and when, plus a diagram: done.
 
-`AGENTS.md`, `CLAUDE.md`, generic, not tied to any specific product: done.
+`AGENTS.md`, `CLAUDE.md`, generic, not tied to any specific product: done. `AGENTS.md` later merged into `CLAUDE.md` and dropped (2026-12-07): done.
 
-ADR-0001 through ADR-0005: done.
+ADR-0001 through ADR-0013: done.
+
+Prerequisite and gate enforcement scripts (`check-prerequisites.sh`, `gate-work.sh`, `gate-implementation.sh`, `resume-nudge.sh`) backing the hard rules in `work.md`/`stage-approve.md`: done.
 
 `docs/THIRD_PARTY_LICENSES.md`: done.
 

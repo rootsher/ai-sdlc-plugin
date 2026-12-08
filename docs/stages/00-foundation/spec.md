@@ -58,7 +58,7 @@ R5: A consuming repository, once the plugin is installed, needs only `specify in
 
 R6: Every skill or agent file is short and readable; the owner must be able to read and understand the whole plugin in one afternoon.
 
-R7: Any rule that must hold during real work in a consuming repository (for example, the delegation table, gate rules) lives in `plugins/ai-sdlc/`, not in root level documentation (`README.md`, `AGENTS.md`, `docs/`), since that does not reach an installation.
+R7: Any rule that must hold during real work in a consuming repository (for example, the delegation table, gate rules) lives in `plugins/ai-sdlc/`, not in root level documentation (`README.md`, `CLAUDE.md`, `docs/`), since that does not reach an installation.
 
 R8: Every `plugin.json` version bump is tagged automatically (`ai-sdlc--v<version>`, via the native `claude plugin tag` command), and a consuming repository pins that tag explicitly via `ref` rather than silently tracking `main`.
 
