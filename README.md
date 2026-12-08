@@ -55,7 +55,8 @@ flowchart TD
     E --> F
     F --> G("/handoff, automatic")
     G --> H("you review the PR")
-    H -.->|fix needed| S
+    H -.->|/work ##60;issue-number#62;| W1
+    H -.->|/work #60;folder-number#62;| W2
 ```
 
 ## Spec folder contents
