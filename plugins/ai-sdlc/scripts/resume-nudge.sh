@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# SessionStart hook: surfaces a /work feature left mid-flight by a previous
+# SessionStart hook: surfaces a /ai-sdlc:work feature left mid-flight by a previous
 # session (stage planned/implementing, not yet pr-open), so the user doesn't
-# have to run /status to know a resume is possible. Also notes a missing
+# have to run /ai-sdlc:status to know a resume is possible. Also notes a missing
 # constitution.md, informationally, alongside work.md's own prose check
-# (ADR-0012: /work bootstraps it on first use, this hook doesn't enforce
+# (ADR-0012: /ai-sdlc:work bootstraps it on first use, this hook doesn't enforce
 # that, it only surfaces the same fact one check earlier). Warn-only, like
 # check-prerequisites.sh: SessionStart cannot block regardless of exit code
 # (ADR-0008), plain-text stdout becomes session context, keep it short.
 set -uo pipefail
 
 if [ -d .specify ] && [ ! -f .specify/memory/constitution.md ]; then
-  echo "ai-sdlc-plugin: .specify/memory/constitution.md doesn't exist yet; the first '/work <issue>' will run /speckit.constitution itself before anything else (ADR-0012)."
+  echo "ai-sdlc-plugin: .specify/memory/constitution.md doesn't exist yet; the first '/ai-sdlc:work <issue>' will run /speckit.constitution itself before anything else (ADR-0012)."
 fi
 
 [ -d specs ] || exit 0
@@ -32,7 +32,7 @@ for status_file in specs/*/status.yaml; do
     echo "ai-sdlc-plugin: work in progress from a previous session:"
     found=1
   fi
-  echo "- $feature (stage: $stage). Resume with '/work $issue'."
+  echo "- $feature (stage: $stage). Resume with '/ai-sdlc:work $issue'."
 done
 
 exit 0

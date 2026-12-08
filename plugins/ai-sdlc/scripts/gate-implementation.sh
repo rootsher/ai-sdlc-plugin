@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse hook (Edit|Write|MultiEdit): blocks implementation-looking file
-# writes while a /work-managed feature's plan gate is pending (mode: manual,
+# writes while a /ai-sdlc:work-managed feature's plan gate is pending (mode: manual,
 # approvals.plan not yet approved). Mechanical backing for ADR-0005/0009's
 # prose ("don't implement, don't assume approval") and for spec.md's R3
 # ("physically blocks"), which until now was enforced only by Claude's own
@@ -15,10 +15,10 @@ set -uo pipefail
 input=$(cat)
 
 # Fails OPEN (not closed) if jq is missing, unlike gate-work.sh: that hook
-# only matches /work prompts, a narrow surface where jq is already a hard
+# only matches /ai-sdlc:work prompts, a narrow surface where jq is already a hard
 # prerequisite. This hook matches every Edit/Write/MultiEdit in every
 # session; fail-closed here would block all editing in any repo without jq,
-# including sessions that never touch /work.
+# including sessions that never touch /ai-sdlc:work.
 command -v jq >/dev/null 2>&1 || exit 0
 
 tool_name=$(printf '%s' "$input" | jq -r '.tool_name // ""' 2>/dev/null || echo "")
@@ -74,5 +74,5 @@ case "$file_path" in
   "$pending_feature"/*|"$cwd"/.specify/*) exit 0 ;;
 esac
 
-reason="'$feature_name' has a plan pending approval (mode: manual). Run '/stage approve plan' before editing files outside specs/$feature_name/. (ADR-0005, ADR-0010)"
+reason="'$feature_name' has a plan pending approval (mode: manual). Run '/ai-sdlc:stage-approve plan' before editing files outside specs/$feature_name/. (ADR-0005, ADR-0010)"
 jq -n --arg reason "$reason" '{decision: "block", reason: $reason}'
