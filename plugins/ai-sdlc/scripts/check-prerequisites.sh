@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks the tools /work and spec-kit need. Plain-text stdout becomes
+# Checks the tools /ai-sdlc:work and spec-kit need. Plain-text stdout becomes
 # session context (SessionStart hook), so keep output short and factual.
 set -uo pipefail
 
@@ -34,7 +34,7 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 if ! command -v jq >/dev/null 2>&1; then
-  missing+=("jq (needed by the /work approval-gate hook itself)")
+  missing+=("jq (needed by the /ai-sdlc:work approval-gate hook itself)")
 fi
 
 if [ ${#missing[@]} -eq 0 ] && [ ${#notes[@]} -eq 0 ]; then
@@ -52,4 +52,4 @@ if [ ${#notes[@]} -gt 0 ]; then
     echo "- $n"
   done
 fi
-echo "Mention this plainly to the user before relying on /work; do not try to install or fix these yourself without asking."
+echo "Mention this plainly to the user before relying on /ai-sdlc:work; do not try to install or fix these yourself without asking."

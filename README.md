@@ -18,11 +18,11 @@ AI SDLC engine, installable as a Claude Code plugin in any repository.
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.8.2 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.8.3 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.8.2` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.8.3` above goes stale on its own).
 
 No separate setup step after this: the first `/ai-sdlc:work #<issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/ai-sdlc:work`.
 
@@ -38,7 +38,7 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 6. **Claude**: runs `/ai-sdlc:handoff` automatically, commits and pushes it into the PR.
 7. **You, later**: same command to resume, `/ai-sdlc:work #<issue-number>` (issue) or `/ai-sdlc:work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
-![/work flow: issue or description in, spec+plan, gate, implement/review/PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=5)
+![/ai-sdlc:work flow: issue or description in, spec+plan, gate, implement/review/PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=6)
 
 ## Spec folder contents
 
@@ -122,7 +122,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.8.2" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.8.3" }
 }}}
 ```
 

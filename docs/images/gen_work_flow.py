@@ -131,11 +131,11 @@ svg += [
 # /work group box
 svg += [
     f'<rect x="20" y="{Y_WORKBOX}" width="{W - 40}" height="{H_WORKBOX}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
-    text(W / 2, Y_WORKBOX + 20, "/work", size=13, fill="#555"),
+    text(W / 2, Y_WORKBOX + 20, "/ai-sdlc:work", size=13, fill="#555"),
     rect(X_ISSUE - 140, Y_WORKNODE, 280, H_WORKNODE, fill="white"),
-    command_text(X_ISSUE, Y_WORKNODE + H_WORKNODE / 2 + 5, "/work #&lt;issue-number&gt;"),
+    command_text(X_ISSUE, Y_WORKNODE + H_WORKNODE / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;"),
     rect(X_DESC - 140, Y_WORKNODE, 280, H_WORKNODE, fill="white"),
-    command_text(X_DESC, Y_WORKNODE + H_WORKNODE / 2 + 5, "/work &lt;description&gt;"),
+    command_text(X_DESC, Y_WORKNODE + H_WORKNODE / 2 + 5, "/ai-sdlc:work &lt;description&gt;"),
     edge(straight(X_ISSUE, Y_ENTRY + H_ENTRY, X_ISSUE, Y_WORKNODE)),
     edge(straight(X_DESC, Y_ENTRY + H_ENTRY, X_DESC, Y_WORKNODE)),
 ]
@@ -168,8 +168,8 @@ svg += [
     label_chip(X_YES, BRANCH_BEND_Y, ["yes"]),
     edge(elbow_v_then_h(no_x0, no_y0, X_NO, Y_IMPL, bend_y=BRANCH_BEND_Y)),
     label_chip(X_NO, BRANCH_BEND_Y, ["no"]),
-    rect(X_YES - 90, Y_GATE, 180, H_GATE),
-    command_text(X_YES, Y_GATE + H_GATE / 2 + 5, "/stage approve plan"),
+    rect(X_YES - 135, Y_GATE, 270, H_GATE),
+    command_text(X_YES, Y_GATE + H_GATE / 2 + 5, "/ai-sdlc:stage-approve plan"),
     rect(X_SPEC - 90, Y_IMPL, 180, H_IMPL),
     text(X_SPEC, Y_IMPL + H_IMPL / 2 + 5, "implement, review, PR"),
     edge(elbow_v_then_h(X_YES, Y_GATE + H_GATE, X_SPEC - 25, Y_IMPL)),
@@ -177,8 +177,8 @@ svg += [
 
 # handoff, PR review
 svg += [
-    rect(X_SPEC - 90, Y_HANDOFF, 180, H_HANDOFF),
-    command_text(X_SPEC, Y_HANDOFF + H_HANDOFF / 2 + 5, "/handoff, automatic"),
+    rect(X_SPEC - 135, Y_HANDOFF, 270, H_HANDOFF),
+    command_text(X_SPEC, Y_HANDOFF + H_HANDOFF / 2 + 5, "/ai-sdlc:handoff, automatic"),
     edge(straight(X_SPEC, Y_IMPL + H_IMPL, X_SPEC, Y_HANDOFF)),
     rect(X_SPEC - 90, Y_PR, 180, H_PR),
     text(X_SPEC, Y_PR + H_PR / 2 + 5, "you review the PR"),
@@ -218,8 +218,8 @@ d_desc = (
 svg += [
     edge(d_issue, dashed=True),
     edge(d_desc, dashed=True),
-    label_chip((PR_LEFT + LEFT_X) / 2, PR_MIDY, ["fix needed:", "/work #&lt;issue-number&gt;"], bold_last=True),
-    label_chip((PR_RIGHT + RIGHT_X) / 2, PR_MIDY, ["fix needed:", "/work &lt;folder-number&gt;"], bold_last=True),
+    label_chip((PR_LEFT + LEFT_X) / 2, PR_MIDY, ["fix needed:", "/ai-sdlc:work #&lt;issue-number&gt;"], bold_last=True),
+    label_chip((PR_RIGHT + RIGHT_X) / 2, PR_MIDY, ["fix needed:", "/ai-sdlc:work &lt;folder-number&gt;"], bold_last=True),
 ]
 
 svg.append("</svg>")

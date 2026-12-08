@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# UserPromptSubmit hook: hard-blocks /work (not just a warning) if a
+# UserPromptSubmit hook: hard-blocks /ai-sdlc:work (not just a warning) if a
 # prerequisite is missing or gh is not authenticated. SessionStart cannot
 # block by design, so this is the actual enforcement point. Uses jq, not
 # python3, to read/write JSON here, since python3 itself is one of the
@@ -9,16 +9,16 @@ set -uo pipefail
 input=$(cat)
 
 if ! command -v jq >/dev/null 2>&1; then
-  # Can't even check whether this is a /work prompt without jq, so this one
+  # Can't even check whether this is a /ai-sdlc:work prompt without jq, so this one
   # case is fail-closed rather than silently not blocking.
-  printf '{"decision":"block","reason":"jq is not installed; /work is blocked until it is (the approval-gate hook itself needs it)."}'
+  printf '{"decision":"block","reason":"jq is not installed; /ai-sdlc:work is blocked until it is (the approval-gate hook itself needs it)."}'
   exit 0
 fi
 
-prompt=$(printf '%s' "$input" | jq -r '.user_input // ""' 2>/dev/null || echo "")
+prompt=$(printf '%s' "$input" | jq -r '.prompt // ""' 2>/dev/null || echo "")
 
 case "$prompt" in
-  /work*) ;;
+  /ai-sdlc:work*) ;;
   *) exit 0 ;;
 esac
 
@@ -49,7 +49,7 @@ if [ ${#problems[@]} -eq 0 ]; then
   exit 0
 fi
 
-reason="/work is blocked until these are fixed:"
+reason="/ai-sdlc:work is blocked until these are fixed:"
 for p in "${problems[@]}"; do
   reason="$reason"$'\n'"- $p"
 done
