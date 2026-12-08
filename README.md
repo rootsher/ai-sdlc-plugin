@@ -28,27 +28,30 @@ No separate setup step after this: the first `/work #<issue>` runs `/speckit.con
 
 ## `/work`: step by step
 
-`/work` takes either a GitHub issue (`#<number>`, pulled with `gh issue view`) or a task description typed straight into chat (no GitHub issue at all — a local spec, numbered the same way a raw spec-kit spec without an issue already is). The walkthrough below uses the issue path; swap step 1-2 for `/work fix the 500 on checkout when the cart is empty` and everything from "creates `specs/...`" on is the same, just without an issue to close at the end.
+`/work` takes either a GitHub issue (`#<number>`, pulled with `gh issue view`) or a task description typed straight into chat (no GitHub issue at all — a local spec, numbered the same way a raw spec-kit spec without an issue already is). Both paths run the exact same flow from spec onward; the only differences are called out below.
 
-1. **You**: GitHub Issue, title + description.
-2. **You**: `claude` then `/work #42`.
-3. **Claude**: pulls the issue, creates `specs/<issue>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md`. Stops only if `/speckit.clarify` finds something genuinely unclear in the issue, and waits for your answer.
+1. **You**: either a GitHub Issue (title + description), or just a description of the task in your head — no issue needed for the second path.
+2. **You**: `claude` then `/work #42` (issue mode) **or** `/work fix the 500 on checkout when the cart is empty` (local mode, no `#`).
+3. **Claude**: issue mode pulls the issue; local mode uses your typed text as-is. Either way, creates `specs/<id>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md` — issue mode numbers the folder after the issue, local mode after spec-kit's own counter. Stops only if `/speckit.clarify` finds something genuinely unclear, and waits for your answer.
 4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security`, run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
-5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with `Closes #42` and a summary. No second gate, the PR is your checkpoint.
+5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary — issue mode adds `Closes #42`, local mode has no issue to close. No second gate, the PR is your checkpoint.
 6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
-7. **You, later**: same command, `/work #42`. Reads `handoff.md`, resumes, doesn't restart.
+7. **You, later**: same command to resume — `/work #42` (issue mode) or `/work <its folder number>`, e.g. `/work 7` (local mode; the bare number alone resumes it, you don't retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
 ```mermaid
 flowchart TD
-    A("GitHub issue #42") --> B("/work #42")
-    B --> C("spec + plan")
+    A1("GitHub issue #42") --> B1("/work #42")
+    A2("task description\n(no issue)") --> B2("/work <description>")
+    B1 --> C("spec + plan")
+    B2 --> C
     C --> D{"critical or large?"}
     D -->|yes| E("/stage approve plan")
     D -->|no| F("implement, review, PR")
     E --> F
     F --> G("/handoff, automatic")
     G --> H("you review the PR")
-    H -.->|fix needed| B
+    H -.->|fix needed| B1
+    H -.->|fix needed| B2
 ```
 
 ## Spec folder contents
