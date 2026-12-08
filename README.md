@@ -12,37 +12,37 @@ AI SDLC engine, installable as a Claude Code plugin in any repository.
 |---|---|---|
 | Spec, plan, tasks, implement | [spec-kit](https://github.com/github/spec-kit) (CLI, MIT) | installed in the consuming repo |
 | Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 12 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
-| Issues, pull requests | `gh` CLI, authenticated | used by `/work` |
-| Approval gate, `/work`, `/status`, `/handoff` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
+| Issues, pull requests | `gh` CLI, authenticated | used by `/ai-sdlc:work` |
+| Approval gate, `/ai-sdlc:work`, `/ai-sdlc:status`, `/ai-sdlc:handoff` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
 
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.8.1 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.8.2 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.8.1` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.8.2` above goes stale on its own).
 
-No separate setup step after this: the first `/work #<issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/work`.
+No separate setup step after this: the first `/ai-sdlc:work #<issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/ai-sdlc:work`.
 
-## `/work`: step by step
+## `/ai-sdlc:work`: step by step
 
-Two ways in: `/work #<issue-number>` against a GitHub issue, or `/work <description>` (no `#`, no issue at all, a local spec). Same flow either way from "creates `specs/...`" on; the only difference is there's no issue to pull at the start or close at the end for the second one.
+Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdlc:work <description>` (no `#`, no issue at all, a local spec). Same flow either way from "creates `specs/...`" on; the only difference is there's no issue to pull at the start or close at the end for the second one.
 
 1. **You**: a GitHub Issue (title + description), or just know what needs doing, no issue required.
-2. **You**: `claude` then `/work #<issue-number>` (issue), or `/work <description>` (no issue).
+2. **You**: `claude` then `/ai-sdlc:work #<issue-number>` (issue), or `/ai-sdlc:work <description>` (no issue).
 3. **Claude**: issue mode pulls the issue; the other mode uses your typed text as-is. Either way, creates `specs/<id>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md` (folder numbered after the issue, or after spec-kit's own counter with no issue). Stops only if `/speckit.clarify` finds something genuinely unclear, and waits for your answer.
-4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security`, run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
-5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary (plus `Closes #<issue-number>` for the issue). No second gate, the PR is your checkpoint.
-6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
-7. **You, later**: same command to resume, `/work #<issue-number>` (issue) or `/work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
+4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly, in your language, and shows you the actual `plan.md` file (not a paraphrase): *"This change touches `security`, run `/ai-sdlc:stage-approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
+5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary (plus `Closes #<issue-number>` for the issue). No second gate, the PR is your checkpoint. Quiet in between: one line at each checkpoint (start, gate, handoff, PR), not a line per sub-step.
+6. **Claude**: runs `/ai-sdlc:handoff` automatically, commits and pushes it into the PR.
+7. **You, later**: same command to resume, `/ai-sdlc:work #<issue-number>` (issue) or `/ai-sdlc:work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
 ![/work flow: issue or description in, spec+plan, gate, implement/review/PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=5)
 
 ## Spec folder contents
 
-`specs/<id>-name/`: `spec.md` (what/why, [template](https://github.com/github/spec-kit/blob/main/templates/spec-template.md)), `plan.md` (approach, [template](https://github.com/github/spec-kit/blob/main/templates/plan-template.md)), `tasks.md` (steps, stays local, [template](https://github.com/github/spec-kit/blob/main/templates/tasks-template.md)), all three from [spec-kit](https://github.com/github/spec-kit); `status.yaml` (category/mode/stage/approval, schema in [`stage-init.md`](plugins/ai-sdlc/commands/stage-init.md)) and `handoff.md` (current state, template in [`handoff.md`](plugins/ai-sdlc/commands/handoff.md)), both ours. Raw spec-kit without `/stage-init` only has the first three.
+`specs/<id>-name/`: `spec.md` (what/why, [template](https://github.com/github/spec-kit/blob/main/templates/spec-template.md)), `plan.md` (approach, [template](https://github.com/github/spec-kit/blob/main/templates/plan-template.md)), `tasks.md` (steps, stays local, [template](https://github.com/github/spec-kit/blob/main/templates/tasks-template.md)), all three from [spec-kit](https://github.com/github/spec-kit); `status.yaml` (category/mode/stage/approval, schema in [`stage-init.md`](plugins/ai-sdlc/commands/stage-init.md)) and `handoff.md` (current state, template in [`handoff.md`](plugins/ai-sdlc/commands/handoff.md)), both ours. Raw spec-kit without `/ai-sdlc:stage-init` only has the first three.
 
 ## Agents
 
@@ -73,21 +73,21 @@ Need a specialist outside these (the [full VoltAgent catalog](https://github.com
 
 ## Three ways to work
 
-| | ⭐ **`/work #<issue>` or `/work <description>`** | Raw spec-kit | Plain conversation |
+| | ⭐ **`/ai-sdlc:work #<issue>` or `/ai-sdlc:work <description>`** | Raw spec-kit | Plain conversation |
 |---|---|---|---|
 | Files | **`specs/<issue>-name/{spec,plan,tasks,status.yaml,handoff}.md`** | `specs/NNN-name/{spec,plan,tasks}.md` | none |
-| Gate | **yes, critical category or large change** | only if you run `/stage-init` | no |
-| `/status` | **full** | yes, "no gate set up" | no |
-| `/handoff` | **automatic** | manual, works | manual, no folder to anchor to |
+| Gate | **yes, critical category or large change** | only if you run `/ai-sdlc:stage-init` | no |
+| `/ai-sdlc:status` | **full** | yes, "no gate set up" | no |
+| `/ai-sdlc:handoff` | **automatic** | manual, works | manual, no folder to anchor to |
 | Opens PR | **Claude, automatically** | you, or ask Claude | you, or ask Claude |
 | Delegation | **automatic** | by name only | by name only |
 | Fits | **tracked, reviewed, gated work, default when unsure** | want the paper trail, no issue/gate/PR needed | typo fix, one-off question, exploring |
 
-Branch names and commit format are the same convention in all three paths (not just `/work`), see [`commands/work.md`](plugins/ai-sdlc/commands/work.md), "Branch name and commit messages".
+Branch names and commit format are the same convention in all three paths (not just `/ai-sdlc:work`), see [`commands/work.md`](plugins/ai-sdlc/commands/work.md), "Branch name and commit messages".
 
 ## The gate, in short
 
-One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires `/stage approve plan`, recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation, the PR is the check. Reasoning: [ADR-0005](docs/adr/0005-single-gate-before-implementation.md).
+One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires `/ai-sdlc:stage-approve plan`, recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation, the PR is the check. Reasoning: [ADR-0005](docs/adr/0005-single-gate-before-implementation.md).
 
 Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks editing files outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
@@ -98,15 +98,15 @@ This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) d
 | | Tokens | % of 200k context window |
 |---|---|---|
 | Every session, fixed (12 agents installed) | ~1k | 0.5% |
-| `/work` firing (priciest command) | ~3.7k | 1.9% |
+| `/ai-sdlc:work` firing (priciest command) | ~3.7k | 1.9% |
 | One VoltAgent agent invoked | ~1.4k to 2.7k | under 1.4% |
-| `/handoff`/`/stage-approve`/`/status`/`/stage-init` | ~0.5k to 0.9k | under 0.5% |
+| `/ai-sdlc:handoff`/`/ai-sdlc:stage-approve`/`/ai-sdlc:status`/`/ai-sdlc:stage-init` | ~0.5k to 0.9k | under 0.5% |
 
-Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/work` runs a week still stay under 2%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
+Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/ai-sdlc:work` runs a week still stay under 2%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
 
 ## Prerequisites
 
-Checked automatically every session: warns at session start (doesn't block, Claude Code hooks can't block session start), **hard-blocks** `/work` specifically if any are missing or `gh` isn't authenticated, checked fresh every time.
+Checked automatically every session: warns at session start (doesn't block, Claude Code hooks can't block session start), **hard-blocks** `/ai-sdlc:work` specifically if any are missing or `gh` isn't authenticated, checked fresh every time.
 
 | | Debian/Ubuntu (`apt`) | Fedora (`dnf`) |
 |---|---|---|
@@ -114,7 +114,7 @@ Checked automatically every session: warns at session start (doesn't block, Clau
 | `gh`, then `gh auth login` | `sudo apt install gh` (or GitHub's [repo setup](https://github.com/cli/cli/blob/trunk/docs/install_linux.md)) | `sudo dnf install gh` |
 | Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
 | `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
-| `jq` (needed by the `/work` approval-gate hook itself) | `sudo apt install jq` | `sudo dnf install jq` |
+| `jq` (needed by the `/ai-sdlc:work` approval-gate hook itself) | `sudo apt install jq` | `sudo dnf install jq` |
 
 ## Versioning
 
@@ -122,7 +122,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.8.1" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.8.2" }
 }}}
 ```
 

@@ -12,11 +12,11 @@ Where a proven, maintained standard exists, use it. Write something of our own o
 |---|---|
 | Spec, plan, tasks, implement | spec-kit (CLI `specify-cli`, GitHub, MIT), we don't write our own commands for this |
 | Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), a reviewed subset, see README "Agents" |
-| Approval gate, `/status`, `/handoff` | ours, nothing off the shelf gives explicit, enforced human approval per risk category |
+| Approval gate, `/ai-sdlc:status`, `/ai-sdlc:handoff` | ours, nothing off the shelf gives explicit, enforced human approval per risk category |
 
 ## The approval gate: rules that must not be bypassed
 
-`infrastructure`/`security`/`data`/`payments` never get `mode: auto`. Don't relax this even if asked to "speed things up"; ask directly whether the user understands this removes the gate for that category before touching the validation logic. `mode: manual` also applies outside those four categories whenever the plan looks like a large change; `/work` (`commands/work.md`, "Gate") decides this once the plan exists, not at spec-folder creation (ADR-0009).
+`infrastructure`/`security`/`data`/`payments` never get `mode: auto`. Don't relax this even if asked to "speed things up"; ask directly whether the user understands this removes the gate for that category before touching the validation logic. `mode: manual` also applies outside those four categories whenever the plan looks like a large change; `/ai-sdlc:work` (`commands/work.md`, "Gate") decides this once the plan exists, not at spec-folder creation (ADR-0009).
 
 `status.yaml` lives per feature/bug (`specs/NNN-name/status.yaml`), never as one global file, otherwise parallel work on several features blocks itself.
 
@@ -28,7 +28,7 @@ This is also enforced mechanically, not only by this instruction: `plugins/ai-sd
 
 One task (feature or bug) = one git worktree, its own branch, its own `claude` session in its own terminal. Don't edit the same migration, contract, or model from two parallel worktrees; the gate doesn't catch that, it's the user's responsibility.
 
-If `.specify/memory/constitution.md` doesn't exist yet, let the first `/work` finish bootstrapping it and commit that commit to `main` before branching a second worktree off it; `/work`'s missing-constitution check only looks at the file on disk, so a worktree branched before that commit lands will re-trigger the `/speckit.constitution` prompt instead of seeing it as already done.
+If `.specify/memory/constitution.md` doesn't exist yet, let the first `/ai-sdlc:work` finish bootstrapping it and commit that commit to `main` before branching a second worktree off it; `/ai-sdlc:work`'s missing-constitution check only looks at the file on disk, so a worktree branched before that commit lands will re-trigger the `/speckit.constitution` prompt instead of seeing it as already done.
 
 ## Roles (described here, not shipped as agent files unless actually needed)
 
@@ -62,7 +62,7 @@ Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. 
 
 ## What was rejected, and why (full ADRs in `docs/adr/`)
 
-BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. Depending on VoltAgent's own marketplace for an agent outside the bundled set: ADR-0006. Path-scoped rules in `.claude/rules/` (glob-matched, loads only when a matching file is touched): this repo is small enough that a single `CLAUDE.md` covers it, no scattered path pattern needs its own rule file yet. A separate `AGENTS.md` pointed to by this file: dropped, this repo is developed exclusively through Claude Code, so the cross-tool indirection added nothing. Converting `/work` into a Claude Code dynamic workflow for guaranteed step ordering: ADR-0013, workflows can't hold a mid-run conversation, and `/work` needs exactly that (the plan gate, `/speckit.clarify`).
+BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendored plugin (CLI only, not packaged): ADR-0003. Depending on VoltAgent's own marketplace for an agent outside the bundled set: ADR-0006. Path-scoped rules in `.claude/rules/` (glob-matched, loads only when a matching file is touched): this repo is small enough that a single `CLAUDE.md` covers it, no scattered path pattern needs its own rule file yet. A separate `AGENTS.md` pointed to by this file: dropped, this repo is developed exclusively through Claude Code, so the cross-tool indirection added nothing. Converting `/ai-sdlc:work` into a Claude Code dynamic workflow for guaranteed step ordering: ADR-0013, workflows can't hold a mid-run conversation, and `/ai-sdlc:work` needs exactly that (the plan gate, `/speckit.clarify`).
 
 ## Claude Code specifics in this repository
 

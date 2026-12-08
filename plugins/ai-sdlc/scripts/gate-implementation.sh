@@ -33,6 +33,17 @@ file_path=$(printf '%s' "$input" | jq -r '.tool_input.file_path // ""' 2>/dev/nu
 cwd=$(printf '%s' "$input" | jq -r '.cwd // ""' 2>/dev/null || echo "")
 [ -n "$cwd" ] || cwd=$(pwd)
 
+# A path outside this session's own working tree can never be "implementing
+# the gated feature" -- it belongs to a different repository entirely (e.g.
+# editing a plugin's own source while a feature in *this* repo is pending
+# approval). Scope the gate to $cwd before anything else, or every
+# out-of-tree edit in the whole session gets blocked by a gate that has
+# nothing to do with it.
+case "$file_path" in
+  "$cwd"/*) ;;
+  *) exit 0 ;;
+esac
+
 [ -d "$cwd/specs" ] || exit 0
 
 pending_feature=""
