@@ -43,10 +43,10 @@
 <path d="M 410.0 930 L 410.0 970" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 320.0 995.0 L 60 995.0 Q 50 995.0 50 985.0 L 50 240 Q 50 230 60 230 L 95 230 Q 105 230 105 220 L 105 200" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
 <path d="M 500.0 995.0 L 760 995.0 Q 770 995.0 770 985.0 L 770 240 Q 770 230 760 230 L 700 230 Q 690 230 690 220 L 690 200" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
-<rect x="46.8" y="976.0" width="276.4" height="38.0" fill="#d9d9d9"/>
+<rect x="69.1" y="976.0" width="231.8" height="38.0" fill="#d9d9d9"/>
 <text x="185.0" y="991.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">fix needed:</text>
 <text x="185.0" y="1006.7" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work #&lt;issue-number&gt;</text>
-<rect x="496.8" y="976.0" width="276.4" height="38.0" fill="#d9d9d9"/>
+<rect x="519.1" y="976.0" width="231.8" height="38.0" fill="#d9d9d9"/>
 <text x="635.0" y="991.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">fix needed:</text>
 <text x="635.0" y="1006.7" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work &lt;folder-number&gt;</text>
 </svg>

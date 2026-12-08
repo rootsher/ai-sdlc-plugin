@@ -11,6 +11,12 @@
 R = 10  # corner radius for every elbow
 
 
+def visible_len(s):
+    """Character count as rendered, not as written: XML entities like &lt;
+    count as one visible character, not four, for width calculations."""
+    return len(s.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
+
+
 def elbow_v_then_h(x1, y1, x2, y2, r=R, bend_y=None):
     """Vertical from (x1,y1), bend at bend_y (default: midway to y2), horizontal into (x2,y2)."""
     my = bend_y if bend_y is not None else (y1 + y2) / 2
@@ -73,7 +79,7 @@ def diamond(cx, cy, hw, hh, fill="white", stroke="#1a1a2e", sw=1.5):
 
 
 def label_chip(cx, cy, lines, size=12, pad_x=8, pad_y=4, lh=15, bold_last=False):
-    w = max(len(l) for l in lines) * (size * 0.62) + pad_x * 2
+    w = max(visible_len(l) for l in lines) * (size * 0.62) + pad_x * 2
     h = len(lines) * lh + pad_y * 2
     x, y = cx - w / 2, cy - h / 2
     body = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#d9d9d9"/>\n'
