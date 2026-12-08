@@ -40,10 +40,10 @@ Two ways in: `/work #<issue-number>` against a GitHub issue, or `/work <descript
 
 ```mermaid
 flowchart TD
-    A1("GitHub issue ##60;number#62;") --> W1
+    A1("GitHub issue ##60;issue-number#62;") --> W1
     A2("#60;description#62;, no issue") --> W2
     subgraph S["/work"]
-        W1["/work ##60;number#62;"]
+        W1["/work ##60;issue-number#62;"]
         W2["/work #60;description#62;"]
     end
     W1 --> C("spec + plan")
