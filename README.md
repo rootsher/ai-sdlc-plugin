@@ -38,29 +38,7 @@ Two ways in: `/work #<issue-number>` against a GitHub issue, or `/work <descript
 6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
 7. **You, later**: same command to resume, `/work #<issue-number>` (issue) or `/work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
-```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TD
-    A1("GitHub issue ##60;issue-number#62;") --> W1
-    A2("#60;description#62;, no issue") --> W2
-    subgraph S["/work"]
-        W1["/work ##60;issue-number#62;"]
-        W2["/work #60;description#62;"]
-    end
-    W1 --> C("spec + plan")
-    W2 --> C
-    C --> D{"critical or large?"}
-    D -->|yes| E("/stage approve plan")
-    D -->|no| F("implement, review, PR")
-    E --> F
-    F --> G("/handoff, automatic")
-    G --> H("you review the PR")
-    P1(" "):::hidden
-    H -.->|/work ##60;issue-number#62;, fix needed| P1
-    P1 -.-> W1
-    H -.->|/work #60;folder-number#62;| W2
-    classDef hidden fill:transparent,stroke:transparent,color:transparent;
-```
+![/work flow: issue or description in, spec+plan, gate, implement/review/PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=5)
 
 ## Spec folder contents
 
