@@ -55,8 +55,11 @@ flowchart TD
     E --> F
     F --> G("/handoff, automatic")
     G --> H("you review the PR")
-    H -.->|/work ##60;issue-number#62;| W1
+    P1(" "):::hidden
+    H -.->|/work ##60;issue-number#62;, fix needed| P1
+    P1 -.-> W1
     H -.->|/work #60;folder-number#62;| W2
+    classDef hidden fill:transparent,stroke:transparent,color:transparent;
 ```
 
 ## Spec folder contents
