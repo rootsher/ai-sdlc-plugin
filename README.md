@@ -39,6 +39,7 @@ Two ways in: `/work #<issue-number>` against a GitHub issue, or `/work <descript
 7. **You, later**: same command to resume, `/work #<issue-number>` (issue) or `/work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     A1("GitHub issue ##60;issue-number#62;") --> W1
     A2("#60;description#62;, no issue") --> W2
