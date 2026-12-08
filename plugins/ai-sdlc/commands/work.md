@@ -16,9 +16,7 @@ File content follows different rules than chat:
 ## Which mode?
 
 - `$ARGUMENTS` starts with `#` followed by digits (e.g. `#42`): **issue mode**. Issue number = the digits after `#`.
-- `$ARGUMENTS` is bare digits, no `#` (e.g. `42`): check whether `specs/<digits>-*/` already exists.
-  - Exists: resume it, whichever mode it turns out to be (see "Starting fresh or resuming?").
-  - Doesn't exist: ambiguous, could be a typo for `#<digits>` or the start of a local spec that happens to be all digits. Ask which one, don't guess.
+- `$ARGUMENTS` is bare digits, no `#` (e.g. `42`): a resume attempt, nothing else. See "Starting fresh or resuming?" for how the match count on disk decides what happens next.
 - Anything else (free text): **local mode**, always a new spec, never a resume. No GitHub issue anywhere in this run; the text the user typed after `/work` is the spec content itself, used directly in step 3 of "New start." The folder number comes from `/speckit.specify`'s own sequential counter, exactly like any raw spec-kit spec with no issue (see "Branch name and commit messages"). That path already carries a known cross-worktree numbering collision risk (ADR-0004), accepted today for raw spec-kit and inherited here unchanged, not a new risk this adds.
 
 From here on, "the spec number" means: the issue number in issue mode, or whatever number `/speckit.specify` assigns in local mode (only known after step 3 of "New start"). Every folder/branch/handoff reference below means this, not the raw `$ARGUMENTS` text.
@@ -29,10 +27,11 @@ From here on, "the spec number" means: the issue number in issue mode, or whatev
 
 Local mode (free text, see "Which mode?"): always a new spec, skip resume detection entirely, go straight to "New start."
 
-Issue mode or a bare-digit resume: check whether `specs/<digits>-*/` exists.
+Issue mode or a bare-digit resume: Glob `specs/<digits>-*/`.
 
-- **No**: new start, go to "New start".
-- **Yes**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` means resume at step 5, `planned` means step 7, `implementing` means step 8/9, `pr-open` means check the PR and ask what needs fixing). `status.yaml` carrying an `issue` field means this is issue mode for the rest of this run; no `issue` field means local mode. Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
+- **No match**: issue mode, new start, go to "New start". Bare-digit resume instead: ambiguous, could be a typo for `#<digits>` or the start of a local spec that happens to be all digits; ask which one, don't guess.
+- **More than one match**: local mode's own counter and an issue number can coincide across two parallel, not-yet-merged worktrees (the cross-worktree collision risk noted in "Which mode?" and ADR-0014); rare, but don't guess which folder is meant. List them (each folder's `status.yaml` says issue or local, see below) and ask.
+- **Exactly one match**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` means resume at step 5, `planned` means step 7, `implementing` means step 8/9, `pr-open` means check the PR and ask what needs fixing). `status.yaml` carrying an `issue` field means this is issue mode for the rest of this run; no `issue` field means local mode. No `status.yaml` yet (interrupted between step 3 and step 4 of "New start"): run `gh issue view <digits>` to decide instead; it succeeding means issue mode (the folder number is only ever the issue number by construction, see step 3, so this is conclusive, not a guess), a 404 means local mode; then continue at step 4. Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
 
 ## New start
 
