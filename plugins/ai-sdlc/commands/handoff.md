@@ -9,7 +9,7 @@ Check `.specify/memory/constitution.md` if it exists. If it states a communicati
 No file records "this is the spec being worked on"; work it out fresh, in order:
 
 1. `$ARGUMENTS` given (issue number or folder name): use `specs/$ARGUMENTS*/` directly.
-2. Otherwise, if this conversation clearly worked on one `specs/NNN-*/` folder (e.g. `/work` started it this session): use that one.
+2. Otherwise, if this conversation clearly worked on one `specs/NNN-*/` folder (e.g. `/ai-sdlc:work` started it this session): use that one.
 3. Otherwise, Glob `specs/*/`, look for a folder with uncommitted or recent changes. Exactly one stands out: use it, but say which and why so the user can correct you.
 4. Otherwise: list candidates and ask. Don't guess silently, a wrong guess overwrites the wrong `handoff.md`.
 
@@ -36,4 +36,4 @@ State goes into `specs/<feature>/handoff.md` (overwrite the previous one, this i
 
 Before writing: check `git status`/`git diff`. Uncommitted changes unrelated to this handoff: ask before committing them, don't do it automatically.
 
-Once written: commit it yourself (`git add specs/<feature>/handoff.md && git commit -m "docs: session handoff for <feature>"`, English, never a `Co-Authored-By: Claude` trailer or AI mention) and push to the current branch. PR already open (the normal case, `/work` calls this after opening it): the push lands there automatically. No PR yet (manual mid-session `/handoff`): still commit and push, so the file isn't left stranded locally.
+Once written: commit it yourself (`git add specs/<feature>/handoff.md && git commit -m "docs: session handoff for <feature>"`, English, never a `Co-Authored-By: Claude` trailer or AI mention) and push to the current branch. PR already open (the normal case, `/ai-sdlc:work` calls this after opening it): the push lands there automatically. No PR yet (manual mid-session `/ai-sdlc:handoff`): still commit and push, so the file isn't left stranded locally.
