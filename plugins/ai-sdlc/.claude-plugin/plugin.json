@@ -1,8 +1,8 @@
 {
   "name": "ai-sdlc",
   "displayName": "AI SDLC",
-  "description": "Executor subagents from VoltAgent plus /work (start or resume an issue), /stage-init, /stage approve, /status, /handoff.",
-  "version": "0.7.3",
+  "description": "Executor subagents from VoltAgent plus /work (start or resume a GitHub issue with #<number>, or a local spec from a chat description), /stage-init, /stage approve, /status, /handoff.",
+  "version": "0.8.0",
   "author": {
     "name": "Konrad Kowalski (rootsher)"
   },

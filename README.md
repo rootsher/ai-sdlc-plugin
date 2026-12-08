@@ -24,21 +24,23 @@ $ specify init
 ```
 Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.7.3` above goes stale on its own).
 
-No separate setup step after this: the first `/work <issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/work`.
+No separate setup step after this: the first `/work #<issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/work`.
 
 ## `/work`: step by step
 
+`/work` takes either a GitHub issue (`#<number>`, pulled with `gh issue view`) or a task description typed straight into chat (no GitHub issue at all — a local spec, numbered the same way a raw spec-kit spec without an issue already is). The walkthrough below uses the issue path; swap step 1-2 for `/work fix the 500 on checkout when the cart is empty` and everything from "creates `specs/...`" on is the same, just without an issue to close at the end.
+
 1. **You**: GitHub Issue, title + description.
-2. **You**: `claude` then `/work 42`.
+2. **You**: `claude` then `/work #42`.
 3. **Claude**: pulls the issue, creates `specs/<issue>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md`. Stops only if `/speckit.clarify` finds something genuinely unclear in the issue, and waits for your answer.
 4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly: *"This change touches `security`, run `/stage approve plan`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
 5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with `Closes #42` and a summary. No second gate, the PR is your checkpoint.
 6. **Claude**: runs `/handoff` automatically, commits and pushes it into the PR.
-7. **You, later**: same command, `/work 42`. Reads `handoff.md`, resumes, doesn't restart.
+7. **You, later**: same command, `/work #42`. Reads `handoff.md`, resumes, doesn't restart.
 
 ```mermaid
 flowchart TD
-    A("GitHub issue #42") --> B("/work 42")
+    A("GitHub issue #42") --> B("/work #42")
     B --> C("spec + plan")
     C --> D{"critical or large?"}
     D -->|yes| E("/stage approve plan")
@@ -82,7 +84,7 @@ Need a specialist outside these (the [full VoltAgent catalog](https://github.com
 
 ## Three ways to work
 
-| | ⭐ **`/work <issue>`** | Raw spec-kit | Plain conversation |
+| | ⭐ **`/work #<issue>` or `/work <description>`** | Raw spec-kit | Plain conversation |
 |---|---|---|---|
 | Files | **`specs/<issue>-name/{spec,plan,tasks,status.yaml,handoff}.md`** | `specs/NNN-name/{spec,plan,tasks}.md` | none |
 | Gate | **yes, critical category or large change** | only if you run `/stage-init` | no |

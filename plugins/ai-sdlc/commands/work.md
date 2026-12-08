@@ -1,10 +1,10 @@
 ---
-description: Start work on one GitHub issue. Pulls the content, drives the whole spec-kit flow on its own, stops only for real human decisions.
-argument-hint: <issue-number>
+description: Start work on one GitHub issue, or on a local spec written straight in chat. Pulls the content, drives the whole spec-kit flow on its own, stops only for real human decisions.
+argument-hint: "#<issue-number> | <task description>"
 allowed-tools: Read, Glob, Bash(gh issue view:*), Bash(git branch:*), Bash(git status:*), Bash(git checkout:*), Bash(git push:*), Bash(gh pr create:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rebase:*), Bash(git reset:*)
 ---
 
-Argument: `$ARGUMENTS` is the issue number. No number given: ask, do not guess.
+Argument: `$ARGUMENTS` is either a GitHub issue reference or a local task description typed straight into chat, with no GitHub issue at all. See "Which mode?" to tell them apart. Nothing given: ask, do not guess.
 
 Check `.specify/memory/constitution.md`. Missing (first-ever `/work` in this repo): run `/speckit.constitution` yourself, first, before anything else in this command, asking the user for principles (communication language is an optional extra in the same prompt, not required); don't make the user run it separately ahead of time. Set the project name yourself to the repo's own name (e.g. the directory name or `git remote`'s repo name) instead of asking for one, so it never drifts from an unrelated name the user happens to type. Then read the file it just wrote the same way the "already there" case does below, so this first run honors a stated language too, not just every run after it. Already there (every `/work` after that first one): don't run `/speckit.constitution` again, just read the file; if it states a communication language, use it for the rest of this command, otherwise reply in the language the user is writing in.
 
@@ -13,44 +13,58 @@ File content follows different rules than chat:
 - ADRs: always English, no exception, even if the constitution states another language.
 - Commit messages: always English.
 
+## Which mode?
+
+- `$ARGUMENTS` starts with `#` followed by digits (e.g. `#42`): **issue mode**. Issue number = the digits after `#`.
+- `$ARGUMENTS` is bare digits, no `#` (e.g. `42`): check whether `specs/<digits>-*/` already exists.
+  - Exists: resume it, whichever mode it turns out to be (see "Starting fresh or resuming?").
+  - Doesn't exist: ambiguous, could be a typo for `#<digits>` or the start of a local spec that happens to be all digits. Ask which one, don't guess.
+- Anything else (free text): **local mode**, always a new spec, never a resume. No GitHub issue anywhere in this run; the text the user typed after `/work` is the spec content itself, used directly in step 3 of "New start." The folder number comes from `/speckit.specify`'s own sequential counter, exactly like any raw spec-kit spec with no issue (see "Branch name and commit messages"). That path already carries a known cross-worktree numbering collision risk (ADR-0004) — accepted today for raw spec-kit, and inherited here unchanged, not a new risk this adds.
+
+From here on, "the spec number" means: the issue number in issue mode, or whatever number `/speckit.specify` assigns in local mode (only known after step 3 of "New start"). Every folder/branch/handoff reference below means this, not the raw `$ARGUMENTS` text.
+
 ## Starting fresh or resuming?
 
 ("Step N" below refers to the numbered list under "New start".)
 
-Check whether `specs/$ARGUMENTS-*/` exists.
+Local mode (free text, see "Which mode?"): always a new spec, skip resume detection entirely, go straight to "New start."
+
+Issue mode or a bare-digit resume: check whether `specs/<digits>-*/` exists.
 
 - **No**: new start, go to "New start".
-- **Yes**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` means resume at step 5, `planned` means step 7, `implementing` means step 8/9, `pr-open` means check the PR and ask what needs fixing). Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
+- **Yes**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` means resume at step 5, `planned` means step 7, `implementing` means step 8/9, `pr-open` means check the PR and ask what needs fixing). `status.yaml` carrying an `issue` field means this is issue mode for the rest of this run; no `issue` field means local mode. Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
 
 ## New start
 
-1. `gh issue view $ARGUMENTS` for title/body. Auth error: tell the user to run `gh auth login` and stop, don't retry blindly.
-2. Check `git status`/`git branch`. Clean tree on main: ask before switching to `issue-$ARGUMENTS`. Already on a working branch: stay.
-3. Run `/speckit.specify` from the issue content (don't make the user retype it); this is what writes `spec.md`, the what-and-why requirement text spec-kit works from for every step after this one. Spec folder number must equal the issue number (`specs/$ARGUMENTS-name`), never a local counter, so parallel sessions on different issues never collide.
-4. Decide the category (`infrastructure`/`security`/`data`/`payments`/`feature`/`chore`, or a new one if none fit, say so). State it and why in one sentence; this isn't a question unless genuinely unclear. Run `/stage-init <category>`, this is what actually creates `status.yaml`.
+1. Issue mode: `gh issue view <issue number>` for title/body. Auth error: tell the user to run `gh auth login` and stop, don't retry blindly. Local mode: nothing to fetch, the typed text is the content step 3 uses directly.
+2. Check `git status`/`git branch`. Clean tree on main: issue mode asks before switching to `issue-<issue number>`. Local mode: the branch name depends on the spec number step 3 assigns, so just confirm the tree is clean here and create `spec/<NNN>-<name>` right after step 3 instead. Already on a working branch: stay, either mode.
+3. Run `/speckit.specify` from the issue content (issue mode) or the typed task description (local mode) — don't make the user retype it; this is what writes `spec.md`, the what-and-why requirement text spec-kit works from for every step after this one.
+   - Issue mode: spec folder number must equal the issue number (`specs/<issue number>-name`), never a local counter, so parallel sessions on different issues never collide.
+   - Local mode: let `/speckit.specify` assign the folder number itself (its own sequential counter). Now that it's known, create the `spec/<NNN>-<name>` branch deferred from step 2.
+4. Decide the category (`infrastructure`/`security`/`data`/`payments`/`feature`/`chore`, or a new one if none fit, say so). State it and why in one sentence; this isn't a question unless genuinely unclear. Run `/stage-init <category>`, this is what actually creates `status.yaml`. Issue mode only: also add one field `/stage-init` doesn't know about, `issue: <issue number>`, into `status.yaml` yourself. Local mode: nothing extra to add; the absence of an `issue` field is itself how later steps, `/status`, and resume tell the two modes apart.
 5. Run `/speckit.clarify`. Nothing unclear: move on. Something unclear: ask in chat and wait.
 6. Run `/speckit.plan`. Set `stage: planned`.
 7. **STOP** and decide the gate (see "Gate" below), the only stop in the flow. Critical category: do not continue until `status.yaml` shows `approved`.
-8. Once approved (or immediately if not required): `stage: implementing`, then `/speckit.tasks` and `/speckit.implement`. Delegate per the table below. Commit after each completed task (message naming that task), not one commit at the end. After every few tasks, or at a natural pause, run `commands/handoff.md` with `$ARGUMENTS`, without being asked, so a session interruption never loses more than a few tasks of state.
+8. Once approved (or immediately if not required): `stage: implementing`, then `/speckit.tasks` and `/speckit.implement`. Delegate per the table below. Commit after each completed task (message naming that task), not one commit at the end. After every few tasks, or at a natural pause, run `commands/handoff.md` with the spec number, without being asked, so a session interruption never loses more than a few tasks of state.
 9. Review: `code-reviewer` always, `security-auditor` too if category is `security` or the change touches auth/data. Automatic quality step, not a gate, just fix what it finds. Also: if any touched directory already has a nested `CLAUDE.md`, or by its size/complexity would benefit from one, update it (or write it) to reflect what changed. Keeping it current is the point, not creating it once and forgetting it — a later feature touching the same module should read a short, up-to-date file instead of re-exploring the whole module from scratch, which burns real tokens every time it's skipped.
 10. Before the PR, look at the commit history from step 8. Clean and readable: leave it. Messy/WIP: squash into logical commits first, only on the feature branch, before review, never rewriting history others have already reviewed or built on.
-11. No unresolved questions: open the PR yourself (`gh pr create`), describing the change, `Closes #$ARGUMENTS`. Set `stage: pr-open`. The PR is the user's point of control, not another chat stop. Something unresolved: ask first.
-12. Automatically: run `commands/handoff.md` again with `$ARGUMENTS` (writes `handoff.md`, commits, pushes, lands in the now-open PR). Always do this at the end so a later resume has something current. The user can still call `/handoff` manually earlier; no conflict.
+11. No unresolved questions: open the PR yourself (`gh pr create`), describing the change. Issue mode: add `Closes #<issue number>`. Local mode: no issue to close, just describe the change. Set `stage: pr-open`. The PR is the user's point of control, not another chat stop. Something unresolved: ask first.
+12. Automatically: run `commands/handoff.md` again with the spec number (writes `handoff.md`, commits, pushes, lands in the now-open PR). Always do this at the end so a later resume has something current. The user can still call `/handoff` manually earlier; no conflict.
 
-Do not run `/speckit.github.taskstoissues`; `tasks.md` stays local, the only GitHub card is issue `$ARGUMENTS`.
+Do not run `/speckit.github.taskstoissues`; `tasks.md` stays local. Issue mode: the only GitHub card is the issue itself. Local mode: no GitHub card at all until the PR.
 
 ## Branch name and commit messages
 
 Repository-wide convention, applies to plain conversation and raw spec-kit too, not only `/work`.
 
 Branch name, by path (see README for the three paths):
-- `/work`: `issue-$ARGUMENTS`.
-- Raw spec-kit, no issue: `spec/<NNN>-<name>`, matching the spec folder.
+- `/work`, issue mode: `issue-<issue number>`.
+- `/work`, local mode, or raw spec-kit with no issue: `spec/<NNN>-<name>`, matching the spec folder.
 - Plain conversation, no spec folder: `<type>/<short-description>` (Conventional Commits type prefix), e.g. `fix/readme-typo`.
 
-Never invent a fake issue number outside `/work`.
+Never invent a fake issue number. Local mode and raw spec-kit both stay issue-less on purpose; that's the point of `spec/<NNN>-<name>` existing as its own branch shape.
 
-Commits: Conventional Commits (https://www.conventionalcommits.org), `<type>(<scope>): <description>`, e.g. `feat(booking): add 24h cancellation window`. Common types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`. `Closes #$ARGUMENTS` goes in the PR description once, not in every commit.
+Commits: Conventional Commits (https://www.conventionalcommits.org), `<type>(<scope>): <description>`, e.g. `feat(booking): add 24h cancellation window`. Common types: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`. Issue mode: `Closes #<issue number>` goes in the PR description once, not in every commit. Local mode: nothing to close, omit it.
 
 Never add a `Co-Authored-By: Claude` trailer or any other AI-tool mention to a commit. Hard rule, every commit this command makes.
 
@@ -99,4 +113,4 @@ When a task's job is writing acceptance/test code for a requirement that also ha
 
 `tasks.md` already groups tasks into phases/layers. Within one layer, if two or more tasks name non-overlapping files and neither depends on the other's output, delegate them as separate concurrent `Task` tool calls instead of one after another, then run the review step (step 9) once for the whole layer once every task in it is back, not once per task. Tasks touching the same file, or where one's output feeds the other, stay sequential; independence is read off `tasks.md`'s own stated file lists, never guessed from a task's prose description alone. Only the orchestrating session runs `git commit`: wait for every concurrent task in a batch to return, then commit each one in turn, never let two subagents run `git commit` against the same working tree at once. See ADR-0011.
 
-Parallel issues: the user opens another terminal, runs `claude` plus `/work <other number>` there. This command doesn't do that for them.
+Parallel issues: the user opens another terminal, runs `claude` plus `/work #<other number>` there (or a different task description, for a parallel local spec). This command doesn't do that for them.
