@@ -41,7 +41,7 @@ Two ways in: `/work #<issue-number>` against a GitHub issue, or `/work <descript
 ```mermaid
 flowchart TD
     A1("GitHub issue #&lt;number&gt;") --> W["/work #&lt;number&gt; or /work &lt;description&gt;"]
-    A2("just describe it, no issue") --> W
+    A2("just a &lt;description&gt;, no issue") --> W
     W --> C("spec + plan")
     C --> D{"critical or large?"}
     D -->|yes| E("/stage approve plan")
