@@ -24,4 +24,4 @@ Check `.specify/memory/constitution.md` if it exists. If it states a communicati
    `/ai-sdlc:work` in issue mode adds one more field after this, `issue: <number>`, that this command doesn't know about (see `work.md`, "Which mode?"); local mode (no GitHub issue) leaves it out. Don't add it yourself here.
 
    `stage` is what `/ai-sdlc:work` updates at every transition (`specified` to `planned` to `implementing` to `handed-off`), so `/ai-sdlc:status` shows real progress. `handed-off` is terminal and deliberately doesn't track what happens to the PR afterward (merged, closed, more commits pushed) — see `work.md` step 11. Don't update `stage` here beyond its starting value.
-6. Don't commit automatically, tell the user the file is ready for review.
+6. Don't commit automatically, tell the user the file is ready for review. This is this command's own default when run standalone; `/ai-sdlc:work` calling it commits this file itself right after, as part of its own per-phase commit policy (see `work.md`, "Commit at every phase, not only implementation") — that's `/ai-sdlc:work`'s choice, not a change to this default.
