@@ -13,18 +13,18 @@ A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, review
 | Spec, plan, tasks, implement | [spec-kit](https://github.com/github/spec-kit) (CLI, MIT) | installed in the consuming repo |
 | Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 12 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
 | Issues, pull requests | `gh` CLI, authenticated | used by `/ai-sdlc:work` |
-| Approval gate, `/ai-sdlc:work`, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
+| Approval gate, `/ai-sdlc:configure`, `/ai-sdlc:work`, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
 
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.10.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.11.0 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.10.0` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.11.0` above goes stale on its own).
 
-No separate setup step after this: the first `/ai-sdlc:work #<issue>` runs `/speckit.constitution` itself if `.specify/memory/constitution.md` doesn't exist yet, asking for principles (the actual point of that step; language is an optional extra in the same prompt). The project name it also sets is the repo's own name, not asked for. Run `/speckit.constitution` yourself beforehand only if you'd rather set principles before the first `/ai-sdlc:work`.
+One required step after this, inside a `claude` session: `/ai-sdlc:configure`, once. It asks for the language you want Claude to use (chat and generated files; commit messages, ADRs, branch names, and code always stay English regardless, see `work.md`) and writes `.specify/memory/constitution.md` itself - you never need to know `/speckit.constitution` exists underneath. Every other `/ai-sdlc:` command, `/ai-sdlc:work` included, is hard-blocked until `/ai-sdlc:configure` has run once; run it again anytime to change the language. Reasoning: [ADR-0017](docs/adr/0017-configure-owns-constitution-hard-block.md).
 
 ## `/ai-sdlc:breakdown`: step by step
 
@@ -121,7 +121,7 @@ Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). 
 
 ## Prerequisites
 
-Checked automatically every session: warns at session start (doesn't block, Claude Code hooks can't block session start), **hard-blocks** `/ai-sdlc:work` specifically if any are missing or `gh` isn't authenticated, checked fresh every time.
+Checked automatically every session: warns at session start (doesn't block, Claude Code hooks can't block session start), **hard-blocks** `/ai-sdlc:work` specifically if any are missing or `gh` isn't authenticated, checked fresh every time. Separately, every `/ai-sdlc:` command (not just `/ai-sdlc:work`) is also hard-blocked until `/ai-sdlc:configure` has run once in the repo - see "Install" above.
 
 | | Debian/Ubuntu (`apt`) | Fedora (`dnf`) |
 |---|---|---|
@@ -137,7 +137,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.10.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.11.0" }
 }}}
 ```
 

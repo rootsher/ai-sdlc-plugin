@@ -12,7 +12,7 @@ Where a proven, maintained standard exists, use it. Write something of our own o
 |---|---|
 | Spec, plan, tasks, implement | spec-kit (CLI `specify-cli`, GitHub, MIT), we don't write our own commands for this |
 | Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), a reviewed subset, see README "Agents" |
-| Approval gate, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf gives explicit, enforced human approval per risk category, or epic-to-issues breakdown fitted to it |
+| Approval gate, `/ai-sdlc:configure`, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf gives explicit, enforced human approval per risk category, epic-to-issues breakdown fitted to it, or a single place to configure this plugin's own settings on top of spec-kit's own commands |
 
 ## The approval gate: rules that must not be bypassed
 
@@ -24,11 +24,15 @@ Never write `approved` without an explicit human answer in the same conversation
 
 This is also enforced mechanically, not only by this instruction: `plugins/ai-sdlc/scripts/gate-implementation.sh`, a `PreToolUse` hook, blocks `Edit`/`Write`/`MultiEdit` outside a pending feature's own `specs/<feature>/` folder until `approvals.plan` is `approved` (ADR-0010). It does not (yet) enforce which subagent touches which file, only which feature's files are off-limits while its gate is pending; see ADR-0010 for why per-subagent enforcement was considered and rejected for now.
 
+## The configure gate: nothing else starts before it
+
+`/ai-sdlc:configure` is the only command that writes `.specify/memory/constitution.md` (it runs spec-kit's own `/speckit.constitution` itself; the user never runs that directly). Every other `/ai-sdlc:` command, `/ai-sdlc:work` included, is hard-blocked until it exists - mechanically, via `plugins/ai-sdlc/scripts/gate-configure.sh`, a `UserPromptSubmit` hook that matches any `/ai-sdlc:*` prompt except `/ai-sdlc:configure` and blocks it (ADR-0017, supersedes ADR-0012's "`/work` bootstraps it" approach). Its scope today is deliberately just the communication language; add a new setting to it only when something actually needs one, not speculatively.
+
 ## Working in parallel
 
 One task (feature or bug) = one git worktree, its own branch, its own `claude` session in its own terminal. Don't edit the same migration, contract, or model from two parallel worktrees; the gate doesn't catch that, it's the user's responsibility.
 
-If `.specify/memory/constitution.md` doesn't exist yet, let the first `/ai-sdlc:work` finish bootstrapping it and commit that commit to `main` before branching a second worktree off it; `/ai-sdlc:work`'s missing-constitution check only looks at the file on disk, so a worktree branched before that commit lands will re-trigger the `/speckit.constitution` prompt instead of seeing it as already done.
+If `.specify/memory/constitution.md` doesn't exist yet, run `/ai-sdlc:configure` once and commit that commit to `main` before branching a second worktree off it; the missing-constitution check every `/ai-sdlc:` command's gate runs only looks at the file on disk, so a worktree branched before that commit lands will still be blocked until it runs `/ai-sdlc:configure` itself.
 
 ## Roles (described here, not shipped as agent files unless actually needed)
 

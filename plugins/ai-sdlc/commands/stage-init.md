@@ -4,7 +4,7 @@ argument-hint: "<category: infrastructure|security|data|payments|feature|chore> 
 allowed-tools: Read, Write, Glob
 ---
 
-Check `.specify/memory/constitution.md` if it exists. If it states a communication language, use it. Otherwise reply in the language the user is writing in.
+`.specify/memory/constitution.md` exists by now - every `/ai-sdlc:` command is hard-blocked until `/ai-sdlc:configure` has run once (see `configure.md`, ADR-0017). Read it: if it states a communication language, use it. Otherwise reply in the language the user is writing in.
 
 1. Find the newest `specs/NNN-*/` without a `status.yaml` (Glob). More than one candidate, or none: ask the user which feature this is for, don't guess.
 2. Category from `$ARGUMENTS`. Not given: ask. The category list is open; something outside the usual set is fine, add it after asking the user.

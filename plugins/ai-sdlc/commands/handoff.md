@@ -4,7 +4,7 @@ argument-hint: "[issue-number-or-spec-folder]"
 allowed-tools: Read, Write, Glob, Bash(git log:*), Bash(git diff:*), Bash(git status:*), Bash(git add:*), Bash(git commit:*), Bash(git push:*)
 ---
 
-Check `.specify/memory/constitution.md` if it exists. If it states a communication language, use it for chat and for the handoff file itself; otherwise English for the file.
+`.specify/memory/constitution.md` exists by now - every `/ai-sdlc:` command is hard-blocked until `/ai-sdlc:configure` has run once (see `configure.md`, ADR-0017). Read it: if it states a communication language, use it for chat and for the handoff file itself; otherwise English for the file.
 
 No file records "this is the spec being worked on"; work it out fresh, in order:
 

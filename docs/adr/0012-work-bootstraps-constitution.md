@@ -1,6 +1,6 @@
 # ADR-0012: `/work` bootstraps the constitution itself, not a separate manual step
 
-Status: accepted (2026-12-07)
+Status: superseded by ADR-0017 (2026-12-11)
 
 ## Context
 

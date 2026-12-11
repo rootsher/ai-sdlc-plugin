@@ -3,7 +3,7 @@ description: Records explicit human approval of the plan gate for the active spe
 allowed-tools: Read, Edit, Write, Bash(git rev-parse:*), Bash(git config:*), Bash(date:*)
 ---
 
-Check `.specify/memory/constitution.md` if it exists. If it states a communication language, use it. Otherwise reply in the language the user is writing in.
+`.specify/memory/constitution.md` exists by now - every `/ai-sdlc:` command is hard-blocked until `/ai-sdlc:configure` has run once (see `configure.md`, ADR-0017). Read it: if it states a communication language, use it. Otherwise reply in the language the user is writing in.
 
 No argument: there is exactly one gate, the plan (see `commands/work.md`), so there is nothing to name. A leftover `plan` argument (from the older form of this command) is ignored; any other argument: ask what's being approved and stop.
 
