@@ -163,7 +163,7 @@ svg += [
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
     *row(X, Y_PROPOSED + H_PROPOSED / 2, [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
-        {"text": "× candidates", "size": 14},
+        {"text": "× candidate issues", "size": 14},
     ]),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]
