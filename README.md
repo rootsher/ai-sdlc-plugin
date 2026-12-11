@@ -4,7 +4,7 @@
 [![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest&filter=ai-sdlc--v*)](https://github.com/rootsher/ai-sdlc-plugin/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-AI SDLC engine, installable as a Claude Code plugin in any repository.
+A Claude Code plugin that turns a GitHub issue — or a bigger epic, split first with `/ai-sdlc:breakdown` — into a spec-driven, gated, reviewed PR. Installable in any repository, nothing extra to set up.
 
 ## What it provides
 
