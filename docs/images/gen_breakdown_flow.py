@@ -17,10 +17,13 @@ def visible_len(s):
 
 def approx_width(s, size, mono=False, bold=False):
     """Rough rendered width for centering a mixed-style line; not exact,
-    just good enough to balance one hand-tuned diagram line. Bold glyphs
-    render wider than the plain-weight factor accounts for -- matters most
-    for a single large bold character like "N", where underestimating its
-    width visibly crowds whatever comes right after it."""
+    just good enough to balance one hand-tuned diagram line. A single large
+    bold character (the big "N") renders noticeably wider, proportionally,
+    than the per-character factor below holds for a normal string -- even
+    the bold factor still undershot it enough to visibly crowd whatever
+    sits right next to it, so that case gets its own, larger factor."""
+    if visible_len(s) == 1 and size >= 20:
+        return size * 0.8
     factor = 0.6 if mono else (0.62 if bold else 0.52)
     return visible_len(s) * size * factor
 
@@ -29,17 +32,24 @@ def row(cx, cy, parts, gap=8):
     """Render `parts` (each a dict: text, size, weight, mono, fill) left to
     right as one line, centered as a whole on cx, each part's own baseline
     set so its vertical center lands on cy even when parts mix font sizes
-    (same cy + size*0.35 convention `multiline` uses)."""
+    (same cy + size*0.35 convention `multiline` uses). `gap` is either one
+    number applied between every pair, or a list of len(parts)-1 numbers
+    for when a particular glyph's own left/right bearing (a symbol like
+    "x" renders with visible padding baked into the glyph itself, unlike a
+    letter) makes the equal-number gaps look uneven -- width estimates
+    only get the box right, not the whitespace the eye actually perceives
+    inside it, so that residual has to be tuned by hand per gap."""
     widths = [approx_width(p["text"], p["size"], p.get("mono", False), p.get("weight") == "bold") for p in parts]
-    total = sum(widths) + gap * (len(parts) - 1)
+    gaps = gap if isinstance(gap, list) else [gap] * (len(parts) - 1)
+    total = sum(widths) + sum(gaps)
     x = cx - total / 2
     out = []
-    for p, w in zip(parts, widths):
+    for i, (p, w) in enumerate(zip(parts, widths)):
         out.append(text(
             x + w / 2, cy + p["size"] * 0.35, p["text"], size=p["size"], weight=p.get("weight", "normal"),
             family=MONO if p.get("mono") else None, fill=p.get("fill", "#1a1a2e"), anchor="middle",
         ))
-        x += w + gap
+        x += w + (gaps[i] if i < len(gaps) else 0)
     return out
 
 
@@ -169,7 +179,7 @@ svg += [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
         {"text": "×", "size": 14, "weight": "bold"},
         {"text": "candidate issues", "size": 14, "weight": "bold"},
-    ]),
+    ], gap=[13, 4]),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]
 
