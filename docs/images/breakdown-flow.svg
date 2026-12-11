@@ -11,7 +11,7 @@
 <text x="450.0" y="140.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:breakdown</text>
 <path d="M 450.0 70 L 450.0 110" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="40" y="170" width="820" height="235" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
-<text x="55" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">proposed issues</text>
+<text x="55" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#555">proposed issues</text>
 <rect x="280.0" y="205" width="340" height="46" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
 <text x="380.48" y="237.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#6B5CA5">N</text>
 <text x="460.76" y="232.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">× candidate issues</text>
@@ -39,7 +39,7 @@
 <text x="439.24" y="624.9" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">gh issue create ×</text>
 <text x="525.4" y="629.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#6B5CA5">N</text>
 <rect x="40" y="690" width="820" height="106" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
-<text x="55" y="710" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">created issues</text>
+<text x="55" y="710" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#555">created issues</text>
 <path d="M 450.0 645 L 450.0 660 Q 450.0 670 440.0 670 L 230.0 670 Q 220.0 670 220.0 680 L 220.0 725" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="130.0" y="725" width="180" height="56" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
 <text x="220.0" y="747" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">#101</text>

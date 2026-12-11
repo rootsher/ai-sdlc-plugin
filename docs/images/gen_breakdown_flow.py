@@ -159,7 +159,7 @@ svg += [
 # proposed group box, labelled top-left, corner-to-corner with the content
 svg += [
     f'<rect x="40" y="{Y_PROPBOX_TOP}" width="{W - 80}" height="{Y_PROPBOX_BOTTOM - Y_PROPBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
-    text(55, Y_PROPBOX_TOP + 20, "proposed issues", size=13, fill="#555", anchor="start"),
+    text(55, Y_PROPBOX_TOP + 20, "proposed issues", size=13, fill="#555", weight="bold", anchor="start"),
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
     *row(X, Y_PROPOSED + H_PROPOSED / 2, [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
@@ -232,7 +232,7 @@ Y_CREATED = Y_CREATEDBOX_TOP + 35
 Y_CREATEDBOX_BOTTOM = Y_CREATED + H_CREATED + 15
 FAN_BEND2 = Y_CREATEDBOX_TOP - GAP_OUTSIDE
 svg.append(f'<rect x="40" y="{Y_CREATEDBOX_TOP}" width="{W - 80}" height="{Y_CREATEDBOX_BOTTOM - Y_CREATEDBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>')
-svg.append(text(55, Y_CREATEDBOX_TOP + 20, "created issues", size=13, fill="#555", anchor="start"))
+svg.append(text(55, Y_CREATEDBOX_TOP + 20, "created issues", size=13, fill="#555", weight="bold", anchor="start"))
 for i, label in enumerate(CREATED):
     cx = X + (i - 1) * 230
     off = (i - 1)
