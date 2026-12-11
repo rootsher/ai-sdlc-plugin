@@ -142,7 +142,7 @@ svg += [
 # /work group box
 svg += [
     f'<rect x="20" y="{Y_WORKBOX}" width="{W - 40}" height="{H_WORKBOX}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
-    text(W / 2, Y_WORKBOX + 20, "/ai-sdlc:work", size=13, fill="#555"),
+    command_text(W / 2, Y_WORKBOX + 20, "/ai-sdlc:work", size=13, fill="#555"),
     rect(X_ISSUE - 140, Y_WORKNODE, 280, H_WORKNODE, fill="white"),
     command_text(X_ISSUE, Y_WORKNODE + H_WORKNODE / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;"),
     rect(X_DESC - 140, Y_WORKNODE, 280, H_WORKNODE, fill="white"),
