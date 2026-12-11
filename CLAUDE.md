@@ -12,7 +12,7 @@ Where a proven, maintained standard exists, use it. Write something of our own o
 |---|---|
 | Spec, plan, tasks, implement | spec-kit (CLI `specify-cli`, GitHub, MIT), we don't write our own commands for this |
 | Executor subagents | VoltAgent/awesome-claude-code-subagents (MIT), a reviewed subset, see README "Agents" |
-| Approval gate, `/ai-sdlc:status`, `/ai-sdlc:handoff` | ours, nothing off the shelf gives explicit, enforced human approval per risk category |
+| Approval gate, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf gives explicit, enforced human approval per risk category, or epic-to-issues breakdown fitted to it |
 
 ## The approval gate: rules that must not be bypassed
 

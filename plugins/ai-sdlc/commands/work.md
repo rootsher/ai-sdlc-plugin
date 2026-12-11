@@ -14,6 +14,9 @@ File content follows different rules than chat:
 - `spec.md`/`plan.md`/`tasks.md`: in the constitution's language if it states one, otherwise English, regardless of chat language.
 - ADRs: always English, no exception, even if the constitution states another language.
 - Commit messages: always English.
+- Code (implementation files, identifiers, comments): always English, same as commit messages.
+- Branch names: always English (the `<name>` slug in "Branch name and commit messages" below is never translated, regardless of the constitution's stated language).
+- PR title: always English. PR description/body: in the constitution's language if it states one, otherwise English — same rule as `spec.md`/`plan.md`/`tasks.md`, not the branch-name/commit-message rule above it.
 
 ## Keep the thread quiet
 
@@ -73,6 +76,8 @@ Branch name, by path (see README for the three paths):
 - `/ai-sdlc:work`, issue mode: `issue-<issue-number>`.
 - `/ai-sdlc:work`, local mode, or raw spec-kit with no issue: `spec/<NNN>-<name>`, matching the spec folder.
 - Plain conversation, no spec folder: `<type>/<short-description>` (Conventional Commits type prefix), e.g. `fix/readme-typo`.
+
+The `<name>`/`<short-description>` slug above (branch and matching spec folder alike) is always an English slug, regardless of the constitution's stated language — never translated, same as commit messages and ADR filenames.
 
 Never invent a fake issue number. Local mode and raw spec-kit both stay issue-less on purpose; that's the point of `spec/<NNN>-<name>` existing as its own branch shape.
 
