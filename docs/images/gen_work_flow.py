@@ -102,7 +102,7 @@ def edge(d, dashed=False):
     return f'<path d="{d}" fill="none" stroke="#1a1a2e" stroke-width="1.5"{dash} marker-end="url(#arrow)"/>'
 
 
-W, H = 820, 1290
+W, H = 820, 1150
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
@@ -117,16 +117,16 @@ Y_ENTRY, H_ENTRY = 20, 50
 Y_WORKBOX, H_WORKBOX = 110, 160
 Y_WORKNODE, H_WORKNODE = 150, 50
 Y_SPEC, H_SPEC = 320, 50
-Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = 510, 130, 110
-Y_GATE, H_GATE = 700, 50
+Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = 445, 95, 45
+Y_GATE, H_GATE = 560, 50
 # implementation group: tasks.md fans out into tasks, each delegated to an agent
-Y_IMPLBOX = 785
-Y_IMPL, H_IMPL = 820, 46          # tasks.md node (both gate branches enter here)
-Y_TASK, H_TASK = 925, 56          # one box per task, agent named inside
-Y_REVIEW, H_REVIEW = 1035, 56     # review + PR
+Y_IMPLBOX = 645
+Y_IMPL, H_IMPL = 680, 46          # tasks.md node (both gate branches enter here)
+Y_TASK, H_TASK = 785, 56          # one box per task, agent named inside
+Y_REVIEW, H_REVIEW = 895, 56     # review + PR
 H_IMPLBOX = Y_REVIEW + H_REVIEW + 22 - Y_IMPLBOX
-Y_HANDOFF, H_HANDOFF = 1125, 50
-Y_PR, H_PR = 1215, 50
+Y_HANDOFF, H_HANDOFF = 985, 50
+Y_PR, H_PR = 1075, 50
 
 X_ISSUE, X_DESC = 195, 600
 X_SPEC = W / 2
@@ -162,7 +162,7 @@ svg += [
 # diamond
 svg += [
     diamond(X_SPEC, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND),
-    text(X_SPEC, Y_DIAMOND_C + 6, "critical or large?", size=18, weight="bold"),
+    text(X_SPEC, Y_DIAMOND_C + 5, "critical or large?", size=13, weight="bold"),
     edge(straight(X_SPEC, Y_SPEC + H_SPEC, X_SPEC, Y_DIAMOND_C - HH_DIAMOND)),
 ]
 
@@ -192,7 +192,7 @@ svg += [
 TASKS = [
     (X_SPEC - 225, "T001: migration", "postgres-pro", True),
     (X_SPEC, "T002: React component", "react-specialist", True),
-    (X_SPEC + 225, "T003: generic code", "yourself, no delegation", False),
+    (X_SPEC + 225, "T003: e2e tests (Playwright)", "test-automator", True),
 ]
 W_TASK = 200
 svg += [

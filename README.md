@@ -38,7 +38,7 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 6. **Claude**: runs `/ai-sdlc:handoff` automatically, commits and pushes it into the PR.
 7. **You, later**: same command to resume, `/ai-sdlc:work #<issue-number>` (issue) or `/ai-sdlc:work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
-![/ai-sdlc:work flow: issue or description in, spec+plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=8)
+![/ai-sdlc:work flow: issue or description in, spec+plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=9)
 
 ## Spec folder contents
 
