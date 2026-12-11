@@ -7,7 +7,7 @@
 # discipline, not by anything outside it. See ADR-0010.
 #
 # status.yaml is parsed with grep/sed, not a YAML library: the format is
-# ours, written only by stage-init.md/stage-approve.md, always flat
+# ours, written only by stage-init.md/approve.md, always flat
 # `key: value` with `approvals:` immediately followed by `  plan: <value>`
 # on the next line.
 set -uo pipefail
@@ -74,5 +74,5 @@ case "$file_path" in
   "$pending_feature"/*|"$cwd"/.specify/*) exit 0 ;;
 esac
 
-reason="'$feature_name' has a plan pending approval (mode: manual). Run '/ai-sdlc:stage-approve plan' before editing files outside specs/$feature_name/. (ADR-0005, ADR-0010)"
+reason="'$feature_name' has a plan pending approval (mode: manual). Run '/ai-sdlc:approve' before editing files outside specs/$feature_name/. (ADR-0005, ADR-0010)"
 jq -n --arg reason "$reason" '{decision: "block", reason: $reason}'

@@ -1,12 +1,11 @@
 ---
 description: Records explicit human approval of the plan gate for the active specification.
-argument-hint: plan
 allowed-tools: Read, Edit, Write, Bash(git rev-parse:*), Bash(git config:*), Bash(date:*)
 ---
 
 Check `.specify/memory/constitution.md` if it exists. If it states a communication language, use it. Otherwise reply in the language the user is writing in.
 
-Argument: `$ARGUMENTS` must be `plan` (the only gate, see `commands/work.md`). Anything else or missing: ask what's being approved and stop.
+No argument: there is exactly one gate, the plan (see `commands/work.md`), so there is nothing to name. A leftover `plan` argument (from the older form of this command) is ignored; any other argument: ask what's being approved and stop.
 
 Steps, in order, none skipped:
 
@@ -14,7 +13,7 @@ Steps, in order, none skipped:
 2. Read that `status.yaml`. Check `category` and `mode`.
 3. Before asking anything: grep that feature's `spec.md` and `plan.md` for an unresolved `NEEDS CLARIFICATION` marker (case-insensitive; `/speckit.clarify`'s own convention, exact bracket text can vary by template version). Found one: refuse outright, name the file and the line, tell the user `/speckit.clarify` (or a direct edit) must resolve it first, and stop, don't ask yes/no at all in that case.
 4. Hard rule: this always requires an explicit, conscious human act in this same conversation — but what counts as that act depends on what already happened here. `mode: manual` is what put this feature here (set by `/ai-sdlc:work`, either because `category` is critical, or the plan looked big).
-   - `work.md`'s Gate step already printed `plan.md`'s real content earlier in this same conversation and told the user to run this exact command: the user typing `/ai-sdlc:stage-approve plan` right after reading it already is the explicit answer (they read the real plan, then deliberately named this gate) — proceed straight to step 5, don't ask yes/no on top of that, it only repeats a decision already made the moment they ran this.
+   - `work.md`'s Gate step already printed `plan.md`'s real content earlier in this same conversation and told the user to run this exact command: the user typing `/ai-sdlc:approve` right after reading it already is the explicit answer (they read the real plan, then deliberately named this gate) — proceed straight to step 5, don't ask yes/no on top of that, it only repeats a decision already made the moment they ran this.
    - Otherwise (this command run on its own, a fresh session, or `plan.md` was never actually shown in this conversation before now): print `plan.md`'s real content yourself first, then ask directly, "Do you approve the plan for `<feature>` (category `<category>`)? (yes/no)", and stop for the answer — approving something nobody has actually seen in this conversation isn't an informed decision.
 
    Don't skip either path because `category` is mundane like `feature`; `mode` already decided this needs a human, not `category` alone — the only question is whether that human already saw the plan and answered by running this, or still needs to.

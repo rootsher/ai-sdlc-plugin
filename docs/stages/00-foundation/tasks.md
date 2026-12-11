@@ -4,7 +4,7 @@ Vendor the original six VoltAgent roles (devops-engineer, architect-reviewer, se
 
 `.claude-plugin/marketplace.json` plus `plugins/ai-sdlc/.claude-plugin/plugin.json`: done.
 
-Commands: `work.md`, `stage-init.md`, `stage-approve.md`, `status.md`, `handoff.md`: done.
+Commands: `work.md`, `stage-init.md`, `approve.md`, `status.md`, `handoff.md`: done.
 
 `README.md` with a full description of who does what and when, plus a diagram: done.
 
@@ -12,7 +12,7 @@ Commands: `work.md`, `stage-init.md`, `stage-approve.md`, `status.md`, `handoff.
 
 ADR-0001 through ADR-0013: done.
 
-Prerequisite and gate enforcement scripts (`check-prerequisites.sh`, `gate-work.sh`, `gate-implementation.sh`, `resume-nudge.sh`) backing the hard rules in `work.md`/`stage-approve.md`: done.
+Prerequisite and gate enforcement scripts (`check-prerequisites.sh`, `gate-work.sh`, `gate-implementation.sh`, `resume-nudge.sh`) backing the hard rules in `work.md`/`approve.md`: done.
 
 `docs/THIRD_PARTY_LICENSES.md`: done.
 

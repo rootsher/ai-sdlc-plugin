@@ -36,7 +36,7 @@ If `.specify/memory/constitution.md` doesn't exist yet, let the first `/ai-sdlc:
 |---|---|
 | Spec writer, decision architect | the user plus `/speckit.specify`, `/speckit.clarify`, `/speckit.plan` |
 | Executor | VoltAgent subagents via the native `Task` tool, see README "Agents" for the current list |
-| Gatekeeper | `commands/stage-approve.md` |
+| Gatekeeper | `commands/approve.md` |
 
 Don't create extra `.claude/agents/*.md` files "just in case"; add a role only when a specific task needs it.
 
