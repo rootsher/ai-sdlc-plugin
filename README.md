@@ -32,7 +32,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 1. **You**: talk through the epic in chat, or paste a description.
 2. **You**: `/ai-sdlc:breakdown`, with or without an argument (argument = the description, if you didn't just discuss it in chat).
-3. **Claude**: proposes N candidate issues - real titles and bodies (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
+3. **Claude**: proposes N candidate issues - real titles and bodies following [`templates/issue-template.md`](plugins/ai-sdlc/templates/issue-template.md) (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
 4. **You**: confirm, edit, merge, split, add, or drop items.
 5. **Claude**: creates each approved issue with `gh issue create`, reports back every issue number and URL. Nothing is created before step 4's confirmation.
 6. **You, later**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as below, each in its own worktree (see [`CLAUDE.md`, "Working in parallel"](CLAUDE.md#working-in-parallel)).
