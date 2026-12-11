@@ -154,7 +154,7 @@ for y, label in zip(Y_CAND, CANDIDATES):
     ]
 
 # diamond: a yes/no question
-DIAMOND_QUESTION = "approved?"
+DIAMOND_QUESTION = "confirmed?"
 svg += [
     diamond(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND),
     text(X, Y_DIAMOND_C + 5, DIAMOND_QUESTION, size=13, weight="bold"),
