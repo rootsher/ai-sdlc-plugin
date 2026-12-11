@@ -21,16 +21,18 @@ def approx_width(s, size, mono=False):
     return visible_len(s) * size * (0.6 if mono else 0.52)
 
 
-def row(cx, y, parts, gap=8):
+def row(cx, cy, parts, gap=8):
     """Render `parts` (each a dict: text, size, weight, mono, fill) left to
-    right as one line, centered as a whole on cx at baseline y."""
+    right as one line, centered as a whole on cx, each part's own baseline
+    set so its vertical center lands on cy even when parts mix font sizes
+    (same cy + size*0.35 convention `multiline` uses)."""
     widths = [approx_width(p["text"], p["size"], p.get("mono", False)) for p in parts]
     total = sum(widths) + gap * (len(parts) - 1)
     x = cx - total / 2
     out = []
     for p, w in zip(parts, widths):
         out.append(text(
-            x + w / 2, y, p["text"], size=p["size"], weight=p.get("weight", "normal"),
+            x + w / 2, cy + p["size"] * 0.35, p["text"], size=p["size"], weight=p.get("weight", "normal"),
             family=MONO if p.get("mono") else None, fill=p.get("fill", "#1a1a2e"), anchor="middle",
         ))
         x += w + gap
@@ -134,7 +136,7 @@ Y_CHAT, H_CHAT = 20, 50
 Y_CMD, H_CMD = 110, 50
 Y_PROPBOX_TOP = 170
 Y_PROPOSED, H_PROPOSED = 205, 46
-GAP_STACK, H_STACK, W_STACK = 10, 50, 300
+GAP_STACK, H_STACK, W_STACK = 8, 36, 260
 Y_CAND = [266, 266 + (H_STACK + GAP_STACK), 266 + 2 * (H_STACK + GAP_STACK)]
 Y_PROPBOX_BOTTOM = Y_CAND[-1] + H_STACK + 15
 Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = Y_PROPBOX_BOTTOM + 85, 110, 45
@@ -159,7 +161,7 @@ svg += [
     f'<rect x="40" y="{Y_PROPBOX_TOP}" width="{W - 80}" height="{Y_PROPBOX_BOTTOM - Y_PROPBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
     text(55, Y_PROPBOX_TOP + 20, "proposed tasks", size=13, fill="#555", anchor="start"),
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
-    *row(X, Y_PROPOSED + H_PROPOSED / 2 + 7, [
+    *row(X, Y_PROPOSED + H_PROPOSED / 2, [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
         {"text": "issues proposed in chat", "size": 14},
     ]),
@@ -175,8 +177,8 @@ svg.append(edge(straight(X, Y_PROPOSED + H_PROPOSED, X, Y_CAND[0])))
 for y, label in zip(Y_CAND, CANDIDATES):
     svg += [
         rect(X - W_STACK / 2, y, W_STACK, H_STACK, fill="white"),
-        text(X - W_STACK / 2 + 16, y + H_STACK / 2 + 5, label, size=13, anchor="start"),
-        text(X + W_STACK / 2 - 16, y + H_STACK / 2 + 5, "Problem / Scope / AC", size=11, fill="#6B5CA5", anchor="end"),
+        text(X - W_STACK / 2 + 14, y + H_STACK / 2 + 13 * 0.35, label, size=13, anchor="start"),
+        text(X + W_STACK / 2 - 14, y + H_STACK / 2 + 11 * 0.35, "Problem / Scope / AC", size=11, fill="#6B5CA5", anchor="end"),
     ]
 
 # diamond: a yes/no question
@@ -202,12 +204,16 @@ svg += [
     label_chip(LOOP_X, (edit_y0 + Y_PROPOSED + H_PROPOSED / 2) / 2, ["no"]),
 ]
 
-# "yes": create issues — label sits directly on the line, not beside it
+# "yes": create issues — label sits directly on the line, not beside it.
+# True midpoint of the path would look closer to the arrowhead (the marker
+# itself eats a few px right at the Y_CREATE end), so nudge the chip up to
+# sit on the visual middle of the shaft instead of the full path length.
+ARROWHEAD = 8
 svg += [
     edge(straight(X, Y_DIAMOND_C + HH_DIAMOND, X, Y_CREATE)),
-    label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE) / 2, ["yes"]),
+    label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE - ARROWHEAD) / 2, ["yes"]),
     rect(X - 160, Y_CREATE, 320, H_CREATE, fill="white"),
-    *row(X, Y_CREATE + H_CREATE / 2 + 7, [
+    *row(X, Y_CREATE + H_CREATE / 2, [
         {"text": "gh issue create ×", "size": 14, "weight": "bold", "mono": True},
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
     ]),
@@ -215,11 +221,16 @@ svg += [
 
 # created issues: same yellow-group treatment as the proposed tasks above,
 # labelled top-left too, now that they're real instead of only proposed.
+# GAP_OUTSIDE is deliberately the same on both sides: the fan-out bend sits
+# GAP_OUTSIDE above the box's top edge, the join-back bend sits GAP_OUTSIDE
+# below its bottom edge -- set explicitly, not derived as a path midpoint,
+# so the two stay equal regardless of any other spacing change above/below.
 CREATED = ["#101", "#102", "#103"]
+GAP_OUTSIDE = 20
 Y_CREATEDBOX_TOP = Y_CREATE + H_CREATE + 45
 Y_CREATED = Y_CREATEDBOX_TOP + 35
 Y_CREATEDBOX_BOTTOM = Y_CREATED + H_CREATED + 15
-FAN_BEND2 = (Y_CREATE + H_CREATE + Y_CREATED) / 2
+FAN_BEND2 = Y_CREATEDBOX_TOP - GAP_OUTSIDE
 svg.append(f'<rect x="40" y="{Y_CREATEDBOX_TOP}" width="{W - 80}" height="{Y_CREATEDBOX_BOTTOM - Y_CREATEDBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>')
 svg.append(text(55, Y_CREATEDBOX_TOP + 20, "created issues", size=13, fill="#555", anchor="start"))
 for i, label in enumerate(CREATED):
@@ -235,7 +246,7 @@ for i, label in enumerate(CREATED):
 Y_WORK, H_WORK = Y_CREATEDBOX_BOTTOM + 55, 50
 
 # fan back in, into the existing /ai-sdlc:work entry point (not repeated here)
-JOIN_BEND = (Y_CREATED + H_CREATED + Y_WORK) / 2
+JOIN_BEND = Y_CREATEDBOX_BOTTOM + GAP_OUTSIDE
 for i in range(3):
     cx = X + (i - 1) * 230
     off = (i - 1)
