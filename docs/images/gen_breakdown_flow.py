@@ -219,6 +219,16 @@ svg += [
     label_chip(LOOP_X, (edit_y0 + Y_PROPOSED + H_PROPOSED / 2) / 2, ["no"]),
 ]
 
+# the loop isn't just "rejected, try again" -- it's the same editing this
+# diagram would otherwise leave unlabelled: confirm/edit/merge/split/add/drop
+# (breakdown.md step 3, README step 4), repeated until the N issues are in
+# their actual final shape, not the first draft.
+svg.append(multiline(
+    190, (Y_PROPBOX_TOP + Y_PROPBOX_BOTTOM) / 2,
+    ["edit, merge, split,", "add, or drop,", "then re-propose"],
+    size=11, fill="#6B5CA5",
+))
+
 # "yes": create issues — label sits directly on the line, not beside it.
 # True midpoint of the path would look closer to the arrowhead (the marker
 # itself eats a few px right at the Y_CREATE end), so nudge the chip up to
