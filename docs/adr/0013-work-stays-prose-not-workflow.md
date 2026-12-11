@@ -20,7 +20,7 @@ This is the same shape of rejection as ADR-0012's: a hook "can only block or war
 
 ## Decision
 
-Do not convert `/work`, or any other prose command in this plugin, into a dynamic workflow. `work.md` keeps driving its own sequence through Claude reading and following the markdown, the same as every other multi-step command here. The only two places this is backed by something stronger than prose stay exactly what they are today: `gate-work.sh` (`UserPromptSubmit`, ADR-0008) and `gate-implementation.sh` (`PreToolUse`, ADR-0010) — both single, narrow, binary checks, not step-sequencing engines.
+Do not convert `/work`, or any other prose command in this plugin, into a dynamic workflow. `work.md` keeps driving its own sequence through Claude reading and following the markdown, the same as every other multi-step command here. The only two places this is backed by something stronger than prose stay exactly what they are today: `gate-work.sh` (`UserPromptSubmit`, ADR-0008) and `gate-implementation.sh` (`PreToolUse`, ADR-0010) - both single, narrow, binary checks, not step-sequencing engines.
 
 ## Consequences
 

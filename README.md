@@ -4,7 +4,7 @@
 [![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest&filter=ai-sdlc--v*)](https://github.com/rootsher/ai-sdlc-plugin/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A Claude Code plugin that turns a GitHub issue — or a bigger epic, split first with `/ai-sdlc:breakdown` — into a spec-driven, gated, reviewed PR. Installable in any repository, nothing extra to set up.
+A Claude Code plugin that turns a GitHub issue - or a bigger epic, split first with `/ai-sdlc:breakdown` - into a spec-driven, gated, reviewed PR. Installable in any repository, nothing extra to set up.
 
 ## What it provides
 
@@ -32,7 +32,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 1. **You**: talk through the epic in chat, or paste a description.
 2. **You**: `/ai-sdlc:breakdown`, with or without an argument (argument = the description, if you didn't just discuss it in chat).
-3. **Claude**: proposes N candidate issues — real titles and bodies (Problem/Goal, Scope, Acceptance criteria), not a one-line summary — and **stops**.
+3. **Claude**: proposes N candidate issues - real titles and bodies (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
 4. **You**: confirm, edit, merge, split, add, or drop items.
 5. **Claude**: creates each approved issue with `gh issue create`, reports back every issue number and URL. Nothing is created before step 4's confirmation.
 6. **You, later, one at a time**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as below, each in its own worktree ([`CLAUDE.md`](CLAUDE.md), "Working in parallel").
