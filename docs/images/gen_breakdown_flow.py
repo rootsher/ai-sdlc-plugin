@@ -72,11 +72,11 @@ def diamond(cx, cy, hw, hh, fill="white", stroke="#1a1a2e", sw=1.5):
     return f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
 
 
-def label_chip(cx, cy, lines, size=12, pad_x=8, pad_y=4, lh=15, bold_last=False):
+def label_chip(cx, cy, lines, size=12, pad_x=8, pad_y=4, lh=15, bold_last=False, bg="#d9d9d9"):
     w = max(visible_len(l) for l in lines) * (size * 0.62) + pad_x * 2
     h = len(lines) * lh + pad_y * 2
     x, y = cx - w / 2, cy - h / 2
-    body = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#d9d9d9"/>\n'
+    body = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{bg}"/>\n'
     if bold_last:
         n = len(lines)
         start = cy - (n - 1) * lh / 2
@@ -96,7 +96,7 @@ def edge(d, dashed=False):
     return f'<path d="{d}" fill="none" stroke="#1a1a2e" stroke-width="1.5"{dash} marker-end="url(#arrow)"/>'
 
 
-W, H = 900, 810
+W, H = 900, 975
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
@@ -110,12 +110,15 @@ svg = [
 X = W / 2
 Y_CHAT, H_CHAT = 20, 50
 Y_CMD, H_CMD = 110, 50
-Y_PROPOSED, H_PROPOSED = 200, 46
-Y_CAND, H_CAND = 300, 56
-Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = 430, 110, 45
-Y_CREATE, H_CREATE = 550, 50
-Y_CREATED, H_CREATED = 650, 56
-Y_WORK, H_WORK = 740, 50
+Y_PROPBOX_TOP = 170
+Y_PROPOSED, H_PROPOSED = 205, 46
+GAP_STACK, H_STACK, W_STACK = 10, 50, 300
+Y_CAND = [266, 266 + (H_STACK + GAP_STACK), 266 + 2 * (H_STACK + GAP_STACK)]
+Y_PROPBOX_BOTTOM = Y_CAND[-1] + H_STACK + 15
+Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = Y_PROPBOX_BOTTOM + 85, 110, 45
+Y_CREATE, H_CREATE = Y_DIAMOND_C + HH_DIAMOND + 60, 50
+Y_CREATED, H_CREATED = Y_CREATE + H_CREATE + 100, 56
+Y_WORK, H_WORK = Y_CREATED + H_CREATED + 55, 50
 
 # entry: the epic, talked through or pasted
 svg += [
@@ -130,35 +133,32 @@ svg += [
     edge(straight(X, Y_CHAT + H_CHAT, X, Y_CMD)),
 ]
 
-# proposed group box (no caption: the yes/no confirm step below already
-# makes "not yet created" obvious, and a label here only restated that)
-Y_PROPBOX, H_PROPBOX = 180, 215
+# proposed group box, labelled top-left, corner-to-corner with the content
 svg += [
-    f'<rect x="40" y="{Y_PROPBOX}" width="{W - 80}" height="{H_PROPBOX}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
+    f'<rect x="40" y="{Y_PROPBOX_TOP}" width="{W - 80}" height="{Y_PROPBOX_BOTTOM - Y_PROPBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
+    text(55, Y_PROPBOX_TOP + 20, "proposed tasks", size=13, fill="#555", anchor="start"),
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
     text(X - 60, Y_PROPOSED + H_PROPOSED / 2 + 9, "N", size=26, weight="bold", fill="#6B5CA5"),
     text(X + 5, Y_PROPOSED + H_PROPOSED / 2 + 5, "issues proposed in chat", anchor="start"),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]
 
-CANDIDATES = ["title + body #1", "title + body #2", "title + body #3"]
-FAN_BEND = (Y_PROPOSED + H_PROPOSED + Y_CAND) / 2
-W_CAND = 200
-for i, label in enumerate(CANDIDATES):
-    cx = X + (i - 1) * 230
-    off = (i - 1)
+# candidate issues: stacked vertically, one under another, not a row
+CANDIDATES = ["1. title + body", "2. title + body", "3. title + body"]
+svg.append(edge(straight(X, Y_PROPOSED + H_PROPOSED, X, Y_CAND[0])))
+for y, label in zip(Y_CAND, CANDIDATES):
     svg += [
-        edge(elbow_v_then_h(X, Y_PROPOSED + H_PROPOSED, cx, Y_CAND, bend_y=FAN_BEND) if off else straight(X, Y_PROPOSED + H_PROPOSED, X, Y_CAND)),
-        rect(cx - W_CAND / 2, Y_CAND, W_CAND, H_CAND, fill="white"),
-        text(cx, Y_CAND + 22, label, size=13),
-        text(cx, Y_CAND + 42, "Problem / Scope / AC", size=11, fill="#6B5CA5"),
+        rect(X - W_STACK / 2, y, W_STACK, H_STACK, fill="white"),
+        text(X - 70, y + H_STACK / 2 + 5, label, size=13, anchor="start"),
+        text(X + 70, y + H_STACK / 2 + 5, "Problem / Scope / AC", size=11, fill="#6B5CA5", anchor="start"),
     ]
 
-# diamond: a real yes/no question, matching work-flow.svg's diamond style
+# diamond: a yes/no question
+DIAMOND_QUESTION = "approved?"
 svg += [
     diamond(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND),
-    text(X, Y_DIAMOND_C + 5, "ready to create?", size=13, weight="bold"),
-    edge(straight(X, Y_CAND + H_CAND, X, Y_DIAMOND_C - HH_DIAMOND)),
+    text(X, Y_DIAMOND_C + 5, DIAMOND_QUESTION, size=13, weight="bold"),
+    edge(straight(X, Y_CAND[-1] + H_STACK, X, Y_DIAMOND_C - HH_DIAMOND)),
 ]
 
 # "no": left side, back up into the candidate list for editing
@@ -176,11 +176,10 @@ svg += [
     label_chip(LOOP_X, (edit_y0 + Y_PROPOSED + H_PROPOSED / 2) / 2, ["no"]),
 ]
 
-# "yes": create issues
-yes_x0, yes_y0 = diamond_edge_point(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND, "bottom-right", 0.5)
+# "yes": create issues — label sits directly on the line, not beside it
 svg += [
     edge(straight(X, Y_DIAMOND_C + HH_DIAMOND, X, Y_CREATE)),
-    label_chip(X + 60, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE) / 2, ["yes"]),
+    label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE) / 2, ["yes"], bg="white"),
     rect(X - 160, Y_CREATE, 320, H_CREATE, fill="white"),
     command_text(X, Y_CREATE + H_CREATE / 2 + 5, "gh issue create × N"),
 ]
