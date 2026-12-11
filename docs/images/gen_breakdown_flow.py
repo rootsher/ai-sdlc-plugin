@@ -179,7 +179,7 @@ svg += [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
         {"text": "×", "size": 14, "weight": "bold"},
         {"text": "candidate issues", "size": 14, "weight": "bold"},
-    ], gap=[13, 4]),
+    ], gap=[8, 7]),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]
 
