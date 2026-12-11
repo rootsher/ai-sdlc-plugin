@@ -5,7 +5,7 @@ allowed-tools: Read, Edit, Write, Bash(git rev-parse:*), Bash(git config:*), Bas
 
 Check `.specify/memory/constitution.md` if it exists. If it states a communication language, use it. Otherwise reply in the language the user is writing in.
 
-No argument: there is exactly one gate, the plan (see `commands/work.md`), so there is nothing to name. A leftover `plan` argument (the old `/ai-sdlc:stage-approve plan` form) is ignored; any other argument: ask what's being approved and stop.
+No argument: there is exactly one gate, the plan (see `commands/work.md`), so there is nothing to name. A leftover `plan` argument (from the older form of this command) is ignored; any other argument: ask what's being approved and stop.
 
 Steps, in order, none skipped:
 
