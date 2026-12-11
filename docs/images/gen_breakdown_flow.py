@@ -15,6 +15,28 @@ def visible_len(s):
     return len(s.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
 
 
+def approx_width(s, size, mono=False):
+    """Rough rendered width for centering a mixed-style line; not exact,
+    just good enough to balance one hand-tuned diagram line."""
+    return visible_len(s) * size * (0.6 if mono else 0.52)
+
+
+def row(cx, y, parts, gap=8):
+    """Render `parts` (each a dict: text, size, weight, mono, fill) left to
+    right as one line, centered as a whole on cx at baseline y."""
+    widths = [approx_width(p["text"], p["size"], p.get("mono", False)) for p in parts]
+    total = sum(widths) + gap * (len(parts) - 1)
+    x = cx - total / 2
+    out = []
+    for p, w in zip(parts, widths):
+        out.append(text(
+            x + w / 2, y, p["text"], size=p["size"], weight=p.get("weight", "normal"),
+            family=MONO if p.get("mono") else None, fill=p.get("fill", "#1a1a2e"), anchor="middle",
+        ))
+        x += w + gap
+    return out
+
+
 def elbow_v_then_h(x1, y1, x2, y2, r=R, bend_y=None):
     my = bend_y if bend_y is not None else (y1 + y2) / 2
     dy = r if y2 > y1 else -r
@@ -117,8 +139,7 @@ Y_CAND = [266, 266 + (H_STACK + GAP_STACK), 266 + 2 * (H_STACK + GAP_STACK)]
 Y_PROPBOX_BOTTOM = Y_CAND[-1] + H_STACK + 15
 Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = Y_PROPBOX_BOTTOM + 85, 110, 45
 Y_CREATE, H_CREATE = Y_DIAMOND_C + HH_DIAMOND + 60, 50
-Y_CREATED, H_CREATED = Y_CREATE + H_CREATE + 100, 56
-Y_WORK, H_WORK = Y_CREATED + H_CREATED + 55, 50
+H_CREATED = 56  # Y_CREATED itself, and Y_WORK/H_WORK, are derived further down
 
 # entry: the epic, talked through or pasted
 svg += [
@@ -138,19 +159,24 @@ svg += [
     f'<rect x="40" y="{Y_PROPBOX_TOP}" width="{W - 80}" height="{Y_PROPBOX_BOTTOM - Y_PROPBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
     text(55, Y_PROPBOX_TOP + 20, "proposed tasks", size=13, fill="#555", anchor="start"),
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
-    text(X - 60, Y_PROPOSED + H_PROPOSED / 2 + 9, "N", size=26, weight="bold", fill="#6B5CA5"),
-    text(X + 5, Y_PROPOSED + H_PROPOSED / 2 + 5, "issues proposed in chat", anchor="start"),
+    *row(X, Y_PROPOSED + H_PROPOSED / 2 + 7, [
+        {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
+        {"text": "issues proposed in chat", "size": 14},
+    ]),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]
 
-# candidate issues: stacked vertically, one under another, not a row
+# candidate issues: stacked vertically, one under another, not a row.
+# Title pinned to the left edge, Problem/Scope/AC meta pinned to the right
+# edge, same left-label/right-meta pattern as the created-issue boxes below
+# -- not floating in the middle with the box's extra width going unused.
 CANDIDATES = ["1. title + body", "2. title + body", "3. title + body"]
 svg.append(edge(straight(X, Y_PROPOSED + H_PROPOSED, X, Y_CAND[0])))
 for y, label in zip(Y_CAND, CANDIDATES):
     svg += [
         rect(X - W_STACK / 2, y, W_STACK, H_STACK, fill="white"),
-        text(X - 70, y + H_STACK / 2 + 5, label, size=13, anchor="start"),
-        text(X + 70, y + H_STACK / 2 + 5, "Problem / Scope / AC", size=11, fill="#6B5CA5", anchor="start"),
+        text(X - W_STACK / 2 + 16, y + H_STACK / 2 + 5, label, size=13, anchor="start"),
+        text(X + W_STACK / 2 - 16, y + H_STACK / 2 + 5, "Problem / Scope / AC", size=11, fill="#6B5CA5", anchor="end"),
     ]
 
 # diamond: a yes/no question
@@ -179,13 +205,23 @@ svg += [
 # "yes": create issues — label sits directly on the line, not beside it
 svg += [
     edge(straight(X, Y_DIAMOND_C + HH_DIAMOND, X, Y_CREATE)),
-    label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE) / 2, ["yes"], bg="white"),
+    label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE) / 2, ["yes"]),
     rect(X - 160, Y_CREATE, 320, H_CREATE, fill="white"),
-    command_text(X, Y_CREATE + H_CREATE / 2 + 5, "gh issue create × N"),
+    *row(X, Y_CREATE + H_CREATE / 2 + 7, [
+        {"text": "gh issue create ×", "size": 14, "weight": "bold", "mono": True},
+        {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
+    ]),
 ]
 
+# created issues: same yellow-group treatment as the proposed tasks above,
+# labelled top-left too, now that they're real instead of only proposed.
 CREATED = ["#101", "#102", "#103"]
+Y_CREATEDBOX_TOP = Y_CREATE + H_CREATE + 45
+Y_CREATED = Y_CREATEDBOX_TOP + 35
+Y_CREATEDBOX_BOTTOM = Y_CREATED + H_CREATED + 15
 FAN_BEND2 = (Y_CREATE + H_CREATE + Y_CREATED) / 2
+svg.append(f'<rect x="40" y="{Y_CREATEDBOX_TOP}" width="{W - 80}" height="{Y_CREATEDBOX_BOTTOM - Y_CREATEDBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>')
+svg.append(text(55, Y_CREATEDBOX_TOP + 20, "created issues", size=13, fill="#555", anchor="start"))
 for i, label in enumerate(CREATED):
     cx = X + (i - 1) * 230
     off = (i - 1)
@@ -196,6 +232,8 @@ for i, label in enumerate(CREATED):
         text(cx, Y_CREATED + 42, "new GitHub issue", size=11, fill="#6B5CA5"),
     ]
 
+Y_WORK, H_WORK = Y_CREATEDBOX_BOTTOM + 55, 50
+
 # fan back in, into the existing /ai-sdlc:work entry point (not repeated here)
 JOIN_BEND = (Y_CREATED + H_CREATED + Y_WORK) / 2
 for i in range(3):
@@ -205,7 +243,7 @@ for i in range(3):
 
 svg += [
     rect(X - 220, Y_WORK, 440, H_WORK),
-    command_text(X, Y_WORK + H_WORK / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;, one at a time"),
+    command_text(X, Y_WORK + H_WORK / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;"),
 ]
 
 svg.append("</svg>")
