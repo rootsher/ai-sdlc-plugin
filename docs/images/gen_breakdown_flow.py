@@ -134,7 +134,7 @@ def edge(d, dashed=False):
     return f'<path d="{d}" fill="none" stroke="#1a1a2e" stroke-width="1.5"{dash} marker-end="url(#arrow)"/>'
 
 
-W, H = 900, 975
+W, H = 900, 925
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
