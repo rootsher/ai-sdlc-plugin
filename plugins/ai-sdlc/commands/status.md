@@ -3,7 +3,7 @@ description: Shows the state of every feature or bug under specs/, whether it wa
 allowed-tools: Read, Glob
 ---
 
-Check `.specify/memory/constitution.md` if it exists. If it states a communication language for this project, use it. Otherwise, reply in the language the user is writing in.
+`.specify/memory/constitution.md` exists by now - every `/ai-sdlc:` command is hard-blocked until `/ai-sdlc:configure` has run once (see `configure.md`, ADR-0017). Read it: if it states a communication language for this project, use it. Otherwise, reply in the language the user is writing in.
 
 1. Find every folder under `specs/*/` (Glob), not only ones with a `status.yaml`.
 2. For each folder, report its stage:
