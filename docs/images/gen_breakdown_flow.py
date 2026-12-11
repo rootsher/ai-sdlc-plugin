@@ -159,11 +159,11 @@ svg += [
 # proposed group box, labelled top-left, corner-to-corner with the content
 svg += [
     f'<rect x="40" y="{Y_PROPBOX_TOP}" width="{W - 80}" height="{Y_PROPBOX_BOTTOM - Y_PROPBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
-    text(55, Y_PROPBOX_TOP + 20, "proposed tasks", size=13, fill="#555", anchor="start"),
+    text(55, Y_PROPBOX_TOP + 20, "proposed issues", size=13, fill="#555", anchor="start"),
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
     *row(X, Y_PROPOSED + H_PROPOSED / 2, [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
-        {"text": "issues proposed in chat", "size": 14},
+        {"text": "candidates, listed below", "size": 14},
     ]),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]

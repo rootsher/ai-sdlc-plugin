@@ -11,10 +11,10 @@
 <text x="450.0" y="140.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:breakdown</text>
 <path d="M 450.0 70 L 450.0 110" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="40" y="170" width="820" height="235" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
-<text x="55" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">proposed tasks</text>
+<text x="55" y="190" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">proposed issues</text>
 <rect x="280.0" y="205" width="340" height="46" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="362.28" y="237.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#6B5CA5">N</text>
-<text x="460.76" y="232.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">issues proposed in chat</text>
+<text x="358.64" y="237.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#6B5CA5">N</text>
+<text x="460.76" y="232.9" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">candidates, listed below</text>
 <path d="M 450.0 160 L 450.0 205" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 450.0 251 L 450.0 266" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="320.0" y="266" width="260" height="36" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
