@@ -18,11 +18,11 @@ A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, review
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.11.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.11.1 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.11.0` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.11.1` above goes stale on its own).
 
 One required step after this, inside a `claude` session: `/ai-sdlc:configure`, once. It asks for the language you want Claude to use (chat and generated files; commit messages, ADRs, branch names, and code always stay English regardless, see `work.md`) and writes `.specify/memory/constitution.md` itself - you never need to know `/speckit.constitution` exists underneath. Every other `/ai-sdlc:` command, `/ai-sdlc:work` included, is hard-blocked until `/ai-sdlc:configure` has run once; run it again anytime to change the language. Reasoning: [ADR-0017](docs/adr/0017-configure-owns-constitution-hard-block.md).
 
@@ -137,7 +137,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.11.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.11.1" }
 }}}
 ```
 
