@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 840" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="0" y="0" width="900" height="840" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 810" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="900" height="810" fill="white"/>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
     <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a2e"/>
@@ -10,10 +10,10 @@
 <rect x="300.0" y="110" width="300" height="50" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
 <text x="450.0" y="140.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:breakdown</text>
 <path d="M 450.0 70 L 450.0 110" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="40" y="165" width="820" height="230" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
-<text x="450.0" y="185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#555">proposed, not yet created</text>
-<rect x="290.0" y="200" width="320" height="46" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="450.0" y="228.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">N candidate issues printed in chat</text>
+<rect x="40" y="180" width="820" height="215" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
+<rect x="280.0" y="200" width="340" height="46" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
+<text x="390.0" y="232.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#6B5CA5">N</text>
+<text x="455.0" y="228.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#1a1a2e">issues proposed in chat</text>
 <path d="M 450.0 160 L 450.0 200" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 450.0 246 L 450.0 263.0 Q 450.0 273.0 440.0 273.0 L 230.0 273.0 Q 220.0 273.0 220.0 283.0 L 220.0 300" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="120.0" y="300" width="200" height="56" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
@@ -28,15 +28,14 @@
 <text x="680.0" y="322" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">title + body #3</text>
 <text x="680.0" y="342" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#6B5CA5">Problem / Scope / AC</text>
 <polygon points="450.0,385 560.0,430 450.0,475 340.0,430" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
-<text x="450.0" y="435" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a2e">you confirm</text>
+<text x="450.0" y="435" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a2e">ready to create?</text>
 <path d="M 450.0 356 L 450.0 385" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 395.0 407.5 L 70 407.5 Q 60 407.5 60 397.5 L 60 233.0 Q 60 223.0 70 223.0 L 290.0 223.0" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
-<rect x="7.4" y="296.2" width="105.3" height="38.0" fill="#d9d9d9"/>
-<text x="60" y="311.95" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">edit, merge,</text>
-<text x="60" y="326.95" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">split, drop</text>
+<path d="M 395.0 407.5 L 70 407.5 Q 60 407.5 60 397.5 L 60 233.0 Q 60 223.0 70 223.0 L 280.0 223.0" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<rect x="44.6" y="303.8" width="30.9" height="23.0" fill="#d9d9d9"/>
+<text x="60" y="319.45" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">no</text>
 <path d="M 450.0 475 L 450.0 550" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="468.5" y="501.0" width="83.0" height="23.0" fill="#d9d9d9"/>
-<text x="510.0" y="516.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">confirmed</text>
+<rect x="490.8" y="501.0" width="38.3" height="23.0" fill="#d9d9d9"/>
+<text x="510.0" y="516.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">yes</text>
 <rect x="290.0" y="550" width="320" height="50" rx="8" fill="white" stroke="#6B5CA5" stroke-width="1.5"/>
 <text x="450.0" y="580.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">gh issue create × N</text>
 <path d="M 450.0 600 L 450.0 615.0 Q 450.0 625.0 440.0 625.0 L 230.0 625.0 Q 220.0 625.0 220.0 635.0 L 220.0 650" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -56,6 +55,4 @@
 <path d="M 680.0 706 L 680.0 713.0 Q 680.0 723.0 670.0 723.0 L 460.0 723.0 Q 450.0 723.0 450.0 733.0 L 450.0 740" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="230.0" y="740" width="440" height="50" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
 <text x="450.0" y="770.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work #&lt;issue-number&gt;, one at a time</text>
-<rect x="271.5" y="803.5" width="357.0" height="23.0" fill="#d9d9d9"/>
-<text x="450.0" y="818.85" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#1a1a2e">each in its own worktree — see work-flow.svg above</text>
 </svg>

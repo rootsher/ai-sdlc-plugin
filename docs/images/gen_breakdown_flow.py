@@ -96,7 +96,7 @@ def edge(d, dashed=False):
     return f'<path d="{d}" fill="none" stroke="#1a1a2e" stroke-width="1.5"{dash} marker-end="url(#arrow)"/>'
 
 
-W, H = 900, 840
+W, H = 900, 810
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
@@ -130,13 +130,14 @@ svg += [
     edge(straight(X, Y_CHAT + H_CHAT, X, Y_CMD)),
 ]
 
-# proposed group box
-Y_PROPBOX, H_PROPBOX = 165, 230
+# proposed group box (no caption: the yes/no confirm step below already
+# makes "not yet created" obvious, and a label here only restated that)
+Y_PROPBOX, H_PROPBOX = 180, 215
 svg += [
     f'<rect x="40" y="{Y_PROPBOX}" width="{W - 80}" height="{H_PROPBOX}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
-    text(X, Y_PROPBOX + 20, "proposed, not yet created", size=13, fill="#555"),
-    rect(X - 160, Y_PROPOSED, 320, H_PROPOSED, fill="white"),
-    text(X, Y_PROPOSED + H_PROPOSED / 2 + 5, "N candidate issues printed in chat"),
+    rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
+    text(X - 60, Y_PROPOSED + H_PROPOSED / 2 + 9, "N", size=26, weight="bold", fill="#6B5CA5"),
+    text(X + 5, Y_PROPOSED + H_PROPOSED / 2 + 5, "issues proposed in chat", anchor="start"),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]
 
@@ -153,14 +154,14 @@ for i, label in enumerate(CANDIDATES):
         text(cx, Y_CAND + 42, "Problem / Scope / AC", size=11, fill="#6B5CA5"),
     ]
 
-# diamond: confirm as-is or edited?
+# diamond: a real yes/no question, matching work-flow.svg's diamond style
 svg += [
     diamond(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND),
-    text(X, Y_DIAMOND_C + 5, "you confirm", size=13, weight="bold"),
+    text(X, Y_DIAMOND_C + 5, "ready to create?", size=13, weight="bold"),
     edge(straight(X, Y_CAND + H_CAND, X, Y_DIAMOND_C - HH_DIAMOND)),
 ]
 
-# edit loop: left side, back up into the candidate list
+# "no": left side, back up into the candidate list for editing
 edit_x0, edit_y0 = diamond_edge_point(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND, "top-left", 0.5)
 LOOP_X = 60
 svg += [
@@ -169,17 +170,17 @@ svg += [
         f"Q {LOOP_X} {edit_y0} {LOOP_X} {edit_y0 - R} "
         f"L {LOOP_X} {Y_PROPOSED + H_PROPOSED / 2 + R} "
         f"Q {LOOP_X} {Y_PROPOSED + H_PROPOSED / 2} {LOOP_X + R} {Y_PROPOSED + H_PROPOSED / 2} "
-        f"L {X - 160} {Y_PROPOSED + H_PROPOSED / 2}",
+        f"L {X - 170} {Y_PROPOSED + H_PROPOSED / 2}",
         dashed=True,
     ),
-    label_chip(LOOP_X, (edit_y0 + Y_PROPOSED + H_PROPOSED / 2) / 2, ["edit, merge,", "split, drop"]),
+    label_chip(LOOP_X, (edit_y0 + Y_PROPOSED + H_PROPOSED / 2) / 2, ["no"]),
 ]
 
-# confirmed: create issues
+# "yes": create issues
 yes_x0, yes_y0 = diamond_edge_point(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND, "bottom-right", 0.5)
 svg += [
     edge(straight(X, Y_DIAMOND_C + HH_DIAMOND, X, Y_CREATE)),
-    label_chip(X + 60, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE) / 2, ["confirmed"]),
+    label_chip(X + 60, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE) / 2, ["yes"]),
     rect(X - 160, Y_CREATE, 320, H_CREATE, fill="white"),
     command_text(X, Y_CREATE + H_CREATE / 2 + 5, "gh issue create × N"),
 ]
@@ -206,7 +207,6 @@ for i in range(3):
 svg += [
     rect(X - 220, Y_WORK, 440, H_WORK),
     command_text(X, Y_WORK + H_WORK / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;, one at a time"),
-    label_chip(X, Y_WORK + H_WORK + 25, ["each in its own worktree — see work-flow.svg above"], size=11),
 ]
 
 svg.append("</svg>")
