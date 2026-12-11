@@ -163,7 +163,8 @@ svg += [
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
     *row(X, Y_PROPOSED + H_PROPOSED / 2, [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
-        {"text": "× candidate issues", "size": 14},
+        {"text": "×", "size": 14},
+        {"text": "candidate issues", "size": 14, "weight": "bold"},
     ]),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
 ]
@@ -214,7 +215,8 @@ svg += [
     label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE - ARROWHEAD) / 2, ["yes"]),
     rect(X - 160, Y_CREATE, 320, H_CREATE, fill="white"),
     *row(X, Y_CREATE + H_CREATE / 2, [
-        {"text": "gh issue create ×", "size": 14, "weight": "bold", "mono": True},
+        {"text": "gh issue create", "size": 14, "weight": "bold", "mono": True},
+        {"text": "×", "size": 14, "weight": "bold", "mono": True},
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
     ]),
 ]
