@@ -15,10 +15,14 @@ def visible_len(s):
     return len(s.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
 
 
-def approx_width(s, size, mono=False):
+def approx_width(s, size, mono=False, bold=False):
     """Rough rendered width for centering a mixed-style line; not exact,
-    just good enough to balance one hand-tuned diagram line."""
-    return visible_len(s) * size * (0.6 if mono else 0.52)
+    just good enough to balance one hand-tuned diagram line. Bold glyphs
+    render wider than the plain-weight factor accounts for -- matters most
+    for a single large bold character like "N", where underestimating its
+    width visibly crowds whatever comes right after it."""
+    factor = 0.6 if mono else (0.62 if bold else 0.52)
+    return visible_len(s) * size * factor
 
 
 def row(cx, cy, parts, gap=8):
@@ -26,7 +30,7 @@ def row(cx, cy, parts, gap=8):
     right as one line, centered as a whole on cx, each part's own baseline
     set so its vertical center lands on cy even when parts mix font sizes
     (same cy + size*0.35 convention `multiline` uses)."""
-    widths = [approx_width(p["text"], p["size"], p.get("mono", False)) for p in parts]
+    widths = [approx_width(p["text"], p["size"], p.get("mono", False), p.get("weight") == "bold") for p in parts]
     total = sum(widths) + gap * (len(parts) - 1)
     x = cx - total / 2
     out = []
@@ -163,7 +167,7 @@ svg += [
     rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
     *row(X, Y_PROPOSED + H_PROPOSED / 2, [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
-        {"text": "×", "size": 14},
+        {"text": "×", "size": 14, "weight": "bold"},
         {"text": "candidate issues", "size": 14, "weight": "bold"},
     ]),
     edge(straight(X, Y_CMD + H_CMD, X, Y_PROPOSED)),
