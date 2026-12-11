@@ -35,7 +35,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 3. **Claude**: proposes N candidate issues - real titles and bodies (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
 4. **You**: confirm, edit, merge, split, add, or drop items.
 5. **Claude**: creates each approved issue with `gh issue create`, reports back every issue number and URL. Nothing is created before step 4's confirmation.
-6. **You, later, one at a time**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as below, each in its own worktree ([`CLAUDE.md`](CLAUDE.md), "Working in parallel").
+6. **You, later**, one at a time: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as below, each in its own worktree (see [`CLAUDE.md`, "Working in parallel"](CLAUDE.md#working-in-parallel)).
 
 `/ai-sdlc:breakdown` only produces issues; it never calls `/ai-sdlc:work` itself. No labels are added, so there's nothing to set up first in the consuming repo. Reasoning: [ADR-0016](docs/adr/0016-breakdown-creates-issues-with-confirmation.md).
 
