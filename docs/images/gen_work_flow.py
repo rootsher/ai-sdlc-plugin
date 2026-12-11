@@ -102,7 +102,7 @@ def edge(d, dashed=False):
     return f'<path d="{d}" fill="none" stroke="#1a1a2e" stroke-width="1.5"{dash} marker-end="url(#arrow)"/>'
 
 
-W, H = 820, 1045
+W, H = 820, 1290
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
@@ -119,9 +119,14 @@ Y_WORKNODE, H_WORKNODE = 150, 50
 Y_SPEC, H_SPEC = 320, 50
 Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = 510, 130, 110
 Y_GATE, H_GATE = 700, 50
-Y_IMPL, H_IMPL = 790, 50
-Y_HANDOFF, H_HANDOFF = 880, 50
-Y_PR, H_PR = 970, 50
+# implementation group: tasks.md fans out into tasks, each delegated to an agent
+Y_IMPLBOX = 785
+Y_IMPL, H_IMPL = 820, 46          # tasks.md node (both gate branches enter here)
+Y_TASK, H_TASK = 925, 56          # one box per task, agent named inside
+Y_REVIEW, H_REVIEW = 1035, 56     # review + PR
+H_IMPLBOX = Y_REVIEW + H_REVIEW + 22 - Y_IMPLBOX
+Y_HANDOFF, H_HANDOFF = 1125, 50
+Y_PR, H_PR = 1215, 50
 
 X_ISSUE, X_DESC = 195, 600
 X_SPEC = W / 2
@@ -170,22 +175,54 @@ no_x0, no_y0 = diamond_edge_point(X_SPEC, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND, "
 X_YES, X_NO = X_SPEC - 140, X_SPEC + 10
 BRANCH_BEND_Y = (max(yes_y0, no_y0) + min(Y_GATE, Y_IMPL)) / 2
 svg += [
+    f'<rect x="70" y="{Y_IMPLBOX}" width="{W - 140}" height="{H_IMPLBOX}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
+    command_text(86, Y_IMPLBOX + 20, "/speckit.implement", size=12, fill="#555", anchor="start"),
     edge(elbow_v_then_h(yes_x0, yes_y0, X_YES, Y_GATE, bend_y=BRANCH_BEND_Y)),
     label_chip(X_YES, BRANCH_BEND_Y, ["yes"]),
     edge(elbow_v_then_h(no_x0, no_y0, X_NO, Y_IMPL, bend_y=BRANCH_BEND_Y)),
     label_chip(X_NO, BRANCH_BEND_Y, ["no"]),
     rect(X_YES - 135, Y_GATE, 270, H_GATE),
     command_text(X_YES, Y_GATE + H_GATE / 2 + 5, "/ai-sdlc:stage-approve plan"),
-    rect(X_SPEC - 90, Y_IMPL, 180, H_IMPL),
-    text(X_SPEC, Y_IMPL + H_IMPL / 2 + 5, "implement, review, PR"),
-    edge(elbow_v_then_h(X_YES, Y_GATE + H_GATE, X_SPEC - 25, Y_IMPL)),
+    edge(elbow_v_then_h(X_YES, Y_GATE + H_GATE, X_SPEC - 25, Y_IMPL, bend_y=(Y_GATE + H_GATE + Y_IMPLBOX) / 2)),
+]
+
+# implementation: tasks.md is the result of the plan; every task goes to the
+# agent the delegation table in commands/work.md picks for it (or stays with
+# the main session), then one review + PR for the lot.
+TASKS = [
+    (X_SPEC - 225, "T001: migration", "postgres-pro", True),
+    (X_SPEC, "T002: React component", "react-specialist", True),
+    (X_SPEC + 225, "T003: generic code", "yourself, no delegation", False),
+]
+W_TASK = 200
+svg += [
+    rect(X_SPEC - 110, Y_IMPL, 220, H_IMPL, fill="white"),
+    text(X_SPEC, Y_IMPL + H_IMPL / 2 + 5, "tasks.md: list of tasks"),
+]
+FAN_BEND = (Y_IMPL + H_IMPL + Y_TASK) / 2
+JOIN_BEND = (Y_TASK + H_TASK + Y_REVIEW) / 2
+for i, (tx, label, agent, is_agent) in enumerate(TASKS):
+    off = (i - 1) * 40
+    svg += [
+        edge(elbow_v_then_h(X_SPEC + off, Y_IMPL + H_IMPL, tx, Y_TASK, bend_y=FAN_BEND) if off else straight(X_SPEC, Y_IMPL + H_IMPL, X_SPEC, Y_TASK)),
+        rect(tx - W_TASK / 2, Y_TASK, W_TASK, H_TASK, fill="white"),
+        text(tx, Y_TASK + 22, label, size=13),
+        (command_text(tx, Y_TASK + 42, "&#8594; " + agent, size=12, fill="#6B5CA5") if is_agent
+         else text(tx, Y_TASK + 42, "&#8594; " + agent, size=12, fill="#6B5CA5", weight="bold")),
+        edge(elbow_v_then_h(tx, Y_TASK + H_TASK, X_SPEC + off * 1.5, Y_REVIEW, bend_y=JOIN_BEND) if off else straight(X_SPEC, Y_TASK + H_TASK, X_SPEC, Y_REVIEW)),
+    ]
+svg += [
+    label_chip(X_SPEC - 225, FAN_BEND - 14, ["one task = one agent"], size=11),
+    rect(X_SPEC - 170, Y_REVIEW, 340, H_REVIEW),
+    text(X_SPEC, Y_REVIEW + 22, "review, PR", size=14),
+    command_text(X_SPEC, Y_REVIEW + 42, "code-reviewer (+ security-auditor)", size=12, fill="#6B5CA5"),
 ]
 
 # handoff, PR review
 svg += [
     rect(X_SPEC - 135, Y_HANDOFF, 270, H_HANDOFF),
     command_text(X_SPEC, Y_HANDOFF + H_HANDOFF / 2 + 5, "/ai-sdlc:handoff, automatic"),
-    edge(straight(X_SPEC, Y_IMPL + H_IMPL, X_SPEC, Y_HANDOFF)),
+    edge(straight(X_SPEC, Y_REVIEW + H_REVIEW, X_SPEC, Y_HANDOFF)),
     rect(X_SPEC - 90, Y_PR, 180, H_PR),
     text(X_SPEC, Y_PR + H_PR / 2 + 5, "you review the PR"),
     edge(straight(X_SPEC, Y_HANDOFF + H_HANDOFF, X_SPEC, Y_PR)),
