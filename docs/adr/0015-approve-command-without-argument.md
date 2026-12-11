@@ -16,4 +16,4 @@ If a second gate is ever added, it gets its own argument then; designing for it 
 
 Breaking for consuming repos: `/ai-sdlc:stage-approve` no longer exists after updating, so the plugin version moves to 0.9.0 (pre-1.0, breaking change bumps minor). No alias is kept: one extra command file just to forward to the new name is more surface than one rename is worth, and `gate-implementation.sh`'s block message and `/ai-sdlc:work`'s gate step both name the new command, so a user is never told to run one that's gone.
 
-Older ADRs (0002, 0009, 0010, 0012) and `docs/stages/00-foundation/` history still say `stage-approve`; they record what was true when written and are not rewritten.
+Every other mention across the repo (older ADRs 0002, 0009, 0010, 0012, `docs/stages/00-foundation/`, README, CLAUDE.md, the work-flow diagram) was updated to the new name too, so a search for the command finds one name; the old one survives only here, in the rename entry in `decisions.md`, and in `approve.md`'s note on the ignored `plan` argument.

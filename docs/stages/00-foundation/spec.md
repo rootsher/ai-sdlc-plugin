@@ -24,7 +24,7 @@ Our narrow addition inside the `ai-sdlc` plugin (`plugins/ai-sdlc/`), the only p
 
 `/stage-init`: creates `status.yaml` for a new specification, with a hard rule against `mode: auto` for critical categories.
 
-`/stage approve plan`: the approval gate. A `mode` field per change category, `manual` (requires explicit human approval) or `auto` (low risk). The categories `infrastructure`, `security`, `data`, `payments` can never be `auto`; this is a hard rule.
+`/ai-sdlc:approve`: the approval gate. A `mode` field per change category, `manual` (requires explicit human approval) or `auto` (low risk). The categories `infrastructure`, `security`, `data`, `payments` can never be `auto`; this is a hard rule.
 
 `/handoff`: writes the session's state to repository files, not chat memory.
 

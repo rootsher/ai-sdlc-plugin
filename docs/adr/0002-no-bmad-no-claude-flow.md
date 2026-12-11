@@ -18,6 +18,6 @@ We take only the architectural pattern from BMAD (a commander skill orchestrates
 
 ## Consequences
 
-We write our own, narrow gate (see `commands/stage-approve.md`), with a hard rule per category that neither framework guarantees.
+We write our own, narrow gate (see `commands/approve.md`), with a hard rule per category that neither framework guarantees.
 
 We give up a ready, battle-tested workflow (BMAD has real case studies: an engineering firm as a founding partner, startups, banks); mitigated by keeping our own gate small, so the risk of missing edge cases is limited to one narrow mechanism, not an entire methodology.

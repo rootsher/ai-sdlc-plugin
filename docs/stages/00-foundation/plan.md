@@ -9,7 +9,7 @@ Based on: `spec.md`
 
 ## 1. Change categories
 
-A hard rule, baked into `/stage-init` and `/stage approve`, not to be changed without editing those files: `infrastructure`, `security`, `data`, `payments` can never have `mode: auto`. Other categories, such as `feature` or `chore`, are not a closed list; any project using this plugin can add its own, while the hard rule for those four stands regardless.
+A hard rule, baked into `/stage-init` and `/ai-sdlc:approve`, not to be changed without editing those files: `infrastructure`, `security`, `data`, `payments` can never have `mode: auto`. Other categories, such as `feature` or `chore`, are not a closed list; any project using this plugin can add its own, while the hard rule for those four stands regardless.
 
 ## 2. Structure of the `ai-sdlc-plugin` repository
 
@@ -37,7 +37,7 @@ ai-sdlc-plugin/
       commands/
         work.md          # /work <issue>, drives the whole flow, includes the delegation table
         stage-init.md     # /stage-init, creates status.yaml for a new specification
-        stage-approve.md  # /stage approve plan
+        approve.md  # /ai-sdlc:approve
         status.md          # /status
         handoff.md          # /handoff
       scripts/
@@ -102,7 +102,7 @@ Build the structure from sections 2 and 3, initialize git, commit, push.
 
 Review and paste in the content of the six VoltAgent roles, with license attribution.
 
-Write the commands (`work.md`, `stage-init.md`, `stage-approve.md`, `status.md`, `handoff.md`); each is a short instruction file for Claude Code, not code.
+Write the commands (`work.md`, `stage-init.md`, `approve.md`, `status.md`, `handoff.md`); each is a short instruction file for Claude Code, not code.
 
 Write `README.md` with a clear description of who does what and when during work on a change, plus a diagram.
 
