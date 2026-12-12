@@ -160,6 +160,10 @@ MIT, see [`LICENSE`](LICENSE). Vendored agents under [`plugins/ai-sdlc/agents/`]
 
 [`docs/stages/00-foundation/`](docs/stages/00-foundation/), [`docs/adr/`](docs/adr/).
 
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Author
 
 Konrad Kowalski ([@rootsher](https://github.com/rootsher)).
