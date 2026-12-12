@@ -26,22 +26,13 @@ $ specify init
 ```
 Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.11.1` above goes stale on its own).
 
-One required step after this, inside a `claude` session: `/ai-sdlc:configure`, once. It asks for the language you want Claude to use (chat and generated files; commit messages, ADRs, branch names, and code always stay English regardless, see `work.md`) and writes `.specify/memory/constitution.md` itself - you never need to know `/speckit.constitution` exists underneath. Every other `/ai-sdlc:` command, `/ai-sdlc:work` included, is hard-blocked until `/ai-sdlc:configure` has run once; run it again anytime to change the language. Reasoning: [ADR-0017](docs/adr/0017-configure-owns-constitution-hard-block.md).
+**Required next, once, inside a `claude` session:**
 
-## `/ai-sdlc:breakdown`: step by step
+```
+/ai-sdlc:configure
+```
 
-For a bigger story/epic that's really several issues, not one: talk it through in chat (or paste a description), then let Claude propose the split instead of writing each GitHub issue by hand.
-
-1. **You**: talk through the epic in chat, or paste a description.
-2. **You**: `/ai-sdlc:breakdown`, with or without an argument (argument = the description, if you didn't just discuss it in chat).
-3. **Claude**: proposes N candidate issues - real titles and bodies following [`templates/issue-template.md`](plugins/ai-sdlc/templates/issue-template.md) (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
-4. **You**: confirm, edit, merge, split, add, or drop items.
-5. **Claude**: creates each approved issue with `gh issue create`, reports back every issue number and URL. Nothing is created before step 4's confirmation.
-6. **You, later**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as below, each in its own worktree (see [`CLAUDE.md`, "Working in parallel"](CLAUDE.md#working-in-parallel)).
-
-`/ai-sdlc:breakdown` only produces issues; it never calls `/ai-sdlc:work` itself. No labels are added, so there's nothing to set up first in the consuming repo. Reasoning: [ADR-0016](docs/adr/0016-breakdown-creates-issues-with-confirmation.md).
-
-![/ai-sdlc:breakdown flow: epic discussed in chat, breakdown proposes issues, you confirm, issues created on GitHub, each later picked up separately by /ai-sdlc:work](docs/images/breakdown-flow.svg?v=4)
+Sets your chat/docs language (code, commits, ADRs, branch names always stay English) and writes `.specify/memory/constitution.md`. Every other `/ai-sdlc:` command is hard-blocked until this runs once; rerun anytime to change the language. Reasoning: [ADR-0017](docs/adr/0017-configure-owns-constitution-hard-block.md).
 
 ## `/ai-sdlc:work`: step by step
 
@@ -110,12 +101,28 @@ Enforced by a hook, not only by instructions Claude is asked to follow: a `PreTo
 
 This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
 
+## `/ai-sdlc:breakdown`: step by step
+
+For a bigger story/epic that's really several issues, not one: talk it through in chat (or paste a description), then let Claude propose the split instead of writing each GitHub issue by hand.
+
+1. **You**: talk through the epic in chat, or paste a description.
+2. **You**: `/ai-sdlc:breakdown`, with or without an argument (argument = the description, if you didn't just discuss it in chat).
+3. **Claude**: proposes N candidate issues - real titles and bodies following [`templates/issue-template.md`](plugins/ai-sdlc/templates/issue-template.md) (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
+4. **You**: confirm, edit, merge, split, add, or drop items.
+5. **Claude**: creates each approved issue with `gh issue create`, reports back every issue number and URL. Nothing is created before step 4's confirmation.
+6. **You, later**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as above, each in its own worktree (see [`CLAUDE.md`, "Working in parallel"](CLAUDE.md#working-in-parallel)).
+
+`/ai-sdlc:breakdown` only produces issues; it never calls `/ai-sdlc:work` itself. No labels are added, so there's nothing to set up first in the consuming repo. Reasoning: [ADR-0016](docs/adr/0016-breakdown-creates-issues-with-confirmation.md).
+
+![/ai-sdlc:breakdown flow: epic discussed in chat, breakdown proposes issues, you confirm, issues created on GitHub, each later picked up separately by /ai-sdlc:work](docs/images/breakdown-flow.svg?v=4)
+
 ## Token cost: negligible
 
 | | Tokens | % of 200k context window |
 |---|---|---|
 | Every session, fixed (12 agents installed) | ~1k | 0.5% |
 | `/ai-sdlc:work` firing (priciest command) | ~3.7k | 1.9% |
+| `/ai-sdlc:breakdown` firing (before any issues are created) | ~1k to 2k | under 1% |
 | One VoltAgent agent invoked | ~1.4k to 2.7k | under 1.4% |
 | `/ai-sdlc:handoff`/`/ai-sdlc:approve`/`/ai-sdlc:status`/`/ai-sdlc:stage-init` | ~0.5k to 0.9k | under 0.5% |
 
