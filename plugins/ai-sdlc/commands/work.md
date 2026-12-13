@@ -25,9 +25,22 @@ This command chains many sub-steps (`/speckit.specify`, `/speckit.clarify`, `/sp
 narrate each one - no "now running X" preamble before a sub-step, no restating what a sub-step's
 own instructions already say it will do. Speak at checkpoints only, one short line each:
 starting (mode + spec number), the Gate stop (see "Gate" - this one is substantial, not a one-
-liner), each time `/ai-sdlc:handoff` runs mid-flow, and the final PR summary. A commit landing is
-its own record; it doesn't also need a chat line. If in doubt whether something is worth a line,
-default to silence and let the next checkpoint cover it.
+liner), and the final PR summary. A commit landing is its own record; it doesn't also need a
+chat line, and neither does a mid-flow `/ai-sdlc:handoff` run - see "Implementation output: the
+task list only" below for what `/speckit.implement` prints instead. If in doubt whether
+something is worth a line, default to silence and let the next checkpoint cover it.
+
+## Implementation output: the task list only
+
+During `/speckit.implement` (step 8) the chat gets nothing but `tasks.md`'s own checklist,
+reprinted with status after each task completes (or, within a parallel layer, after the whole
+layer finishes - see "Parallel tasks within a layer"). No other line: no "starting task N", no
+delegation announcement, no diff, no tool-call summary like "Ran N shell commands", no mention
+of the commit that just landed, no mention of `/ai-sdlc:handoff` running mid-flow even though
+step 8 still requires running it. This overrides the default habit of narrating tool calls, for
+this phase only. Something that actually blocks progress - a failing test, missing input,
+anything only a human can decide - still gets said plainly when it happens; this silence is for
+routine progress, not for a stop that needs a human.
 
 ## Invoking spec-kit's own skills
 
