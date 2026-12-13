@@ -4,7 +4,7 @@ This repo is developed through [Claude Code](https://claude.com/claude-code); [`
 
 ## Before you open a PR
 
-Check [`docs/adr/`](docs/adr/) and [`docs/ideas/`](docs/ideas/) first. If your change touches something already decided (an ADR) or already explored and parked (an idea), start from that instead of re-arguing or re-discovering it.
+Check [`docs/adr/`](docs/adr/) and the [Discussions "Ideas" category](https://github.com/rootsher/ai-sdlc-plugin/discussions/categories/ideas) first. If your change touches something already decided (an ADR) or already explored and parked (an idea), start from that instead of re-arguing or re-discovering it.
 
 For anything beyond a small fix, open an issue or draft first so the approach can be agreed before you invest in the diff - especially if it would change a command's logic, the hook scripts, or the agent list.
 

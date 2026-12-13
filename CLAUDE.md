@@ -64,7 +64,7 @@ That tag is automatic; the hardcoded example strings naming a tag are not. Whene
 
 ## Ideas not yet decided
 
-`docs/ideas/`: directions explored but not built or committed to, kept for later instead of lost when the conversation that produced them ends. Not ADRs: no decision was made. Check here before re-exploring something from scratch.
+[GitHub Discussions, "Ideas" category](https://github.com/rootsher/ai-sdlc-plugin/discussions/categories/ideas): directions explored but not built or committed to, kept for later instead of lost when the conversation that produced them ends. Not ADRs: no decision was made. Check here before re-exploring something from scratch. Not kept as files in the repo - a repo file would need a PR to add or update, which is the wrong weight for something explicitly not decided yet.
 
 ## What was rejected, and why (full ADRs in `docs/adr/`)
 
