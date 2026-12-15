@@ -150,7 +150,20 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 }}}
 ```
 
-No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on its own; `claude plugin marketplace update` just reconfirms the same tag. To upgrade: check the tags, edit `ref` yourself, `marketplace update` + `plugin update`, restart the session.
+No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on its own; `claude plugin marketplace update` just reconfirms the same tag.
+
+### Upgrading the plugin
+
+In the repo where the plugin is installed, pick a version from the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags), then:
+
+```bash
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v<version> --scope project
+$ claude plugin update ai-sdlc@ai-sdlc-plugin --scope project
+```
+
+1. The first command moves the pin: it rewrites `ref` in `.claude/settings.json`. Use it instead of editing `ref` by hand; after a manual edit, `marketplace update` + `plugin update` still use the old tag.
+2. The second one installs that version. Restart the `claude` session to apply it.
+3. Check with `claude plugin list`, then commit `.claude/settings.json`. Anyone else who already has the plugin installed runs the same two commands.
 
 ## License
 
