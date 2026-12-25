@@ -1,6 +1,6 @@
 # ai-sdlc-plugin
 
-[![Validate plugin](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/rootsher/ai-sdlc-plugin/validate.yml?branch=main&label=83%20tests)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
 [![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest&filter=ai-sdlc--v*)](https://github.com/rootsher/ai-sdlc-plugin/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
