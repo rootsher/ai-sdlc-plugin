@@ -79,7 +79,7 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 <tr><td><a href="plugins/ai-sdlc/agents/docker-expert.md"><code>docker-expert.md</code></a></td><td><code>docker-expert</code></td><td>images, Compose, registries, image security</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/kubernetes-specialist.md"><code>kubernetes-specialist.md</code></a></td><td><code>kubernetes-specialist</code></td><td>clusters and workloads, managed or self-hosted, Helm, GitOps</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/network-engineer.md"><code>network-engineer.md</code></a></td><td><code>network-engineer</code></td><td>cloud, on-premise and hybrid networks: routing, VPN, DNS, firewalls, load balancing</td></tr>
-<tr><td colspan="3" align="center"><strong>Security, observability and incidents</strong> (protect, monitor, respond)</td></tr>
+<tr><td colspan="3" align="center"><strong>Security, observability and incidents</strong> (keeping systems safe and running)</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/security-engineer.md"><code>security-engineer.md</code></a></td><td><code>security-engineer</code></td><td>building security controls: hardening, secrets, IAM, scanning in CI</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security, permissions, IaC</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/sre-engineer.md"><code>sre-engineer.md</code></a></td><td><code>sre-engineer</code></td><td>SLOs, metrics, logs, traces, dashboards, alerting, capacity, outage runbooks, on-call, postmortems</td></tr>
