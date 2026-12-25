@@ -1,6 +1,6 @@
 # ADR-0013: `/work` stays a prose slash command, not a dynamic workflow
 
-Status: accepted (2026-12-07)
+Status: accepted (2026-12-07); its "two existing hooks only" consequence is superseded by ADR-0019
 
 ## Context
 

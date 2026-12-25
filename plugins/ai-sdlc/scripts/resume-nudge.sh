@@ -2,15 +2,14 @@
 # SessionStart hook: surfaces a /ai-sdlc:work feature left mid-flight by a previous
 # session (stage planned/implementing, not yet handed-off), so the user doesn't
 # have to run /ai-sdlc:status to know a resume is possible. Also notes a missing
-# constitution.md, informationally, alongside work.md's own prose check
-# (ADR-0012: /ai-sdlc:work bootstraps it on first use, this hook doesn't enforce
-# that, it only surfaces the same fact one check earlier). Warn-only, like
+# constitution.md, informationally (gate-configure.sh is what enforces it,
+# ADR-0017). Warn-only, like
 # check-prerequisites.sh: SessionStart cannot block regardless of exit code
 # (ADR-0008), plain-text stdout becomes session context, keep it short.
 set -uo pipefail
 
 if [ -d .specify ] && [ ! -f .specify/memory/constitution.md ]; then
-  echo "ai-sdlc-plugin: .specify/memory/constitution.md doesn't exist yet; the first '/ai-sdlc:work <issue>' will run /speckit.constitution itself before anything else (ADR-0012)."
+  echo "ai-sdlc-plugin: .specify/memory/constitution.md doesn't exist yet; every other /ai-sdlc: command is blocked until '/ai-sdlc:configure' has run once (ADR-0017)."
 fi
 
 [ -d specs ] || exit 0
