@@ -224,6 +224,7 @@ W_TASK = 200
 svg += [
     rect(X_SPEC - 110, Y_IMPL, 220, H_IMPL),
     text(X_SPEC, Y_IMPL + H_IMPL / 2 + 5, "tasks.md: list of tasks"),
+    command_text(X_SPEC + 122, Y_IMPL + H_IMPL / 2 + 4, "/speckit.tasks", size=12, fill="#6B5CA5", anchor="start"),
 ]
 FAN_BEND = (Y_IMPL + H_IMPL + Y_TASK) / 2
 JOIN_BEND = (Y_TASK + H_TASK + Y_REVIEW) / 2
