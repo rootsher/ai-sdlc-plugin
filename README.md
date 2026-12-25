@@ -88,8 +88,6 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 </tbody>
 </table>
 
-`security-engineer` builds controls; `security-auditor` only reviews, read-only. VoltAgent has no bare-metal specialist, so that work goes to `devops-engineer`. `sre-engineer`, `production-debugger` and `incident-responder` work on what you give them (pasted logs, exports, files in the repo); the plugin connects to no monitoring system.
-
 Task to agent routing: table in [`commands/work.md`](plugins/ai-sdlc/commands/work.md) (the copy that actually ships). License attribution: [`docs/THIRD_PARTY_LICENSES.md`](docs/THIRD_PARTY_LICENSES.md).
 
 Need a specialist outside these (the [full VoltAgent catalog](https://github.com/VoltAgent/awesome-claude-code-subagents) has about 169, across 10 categories)? Don't ask this plugin for it. Use VoltAgent's own [`install-agents.sh`](https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/install-agents.sh) to pick individual agents into your own repo's `.claude/agents/`. Why not their marketplace instead: [ADR-0006](docs/adr/0006-agents-beyond-the-bundle.md).
