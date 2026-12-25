@@ -135,7 +135,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 | | Tokens | % of 200k context window |
 |---|---|---|
-| Every session, fixed (22 agents installed) | ~1.9k | 1% |
+| Every session, fixed (22 agents installed) | ~1.5k to 2.5k | around 1% |
 | `/ai-sdlc:work` firing (priciest command) | ~8k | 4% |
 | `/ai-sdlc:breakdown` firing (before any issues are created) | ~1.3k | under 1% |
 | One VoltAgent agent invoked | ~0.7k to 3k | 1.5% at most |
