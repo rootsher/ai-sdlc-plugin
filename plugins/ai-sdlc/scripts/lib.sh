@@ -80,3 +80,22 @@ is_committed() {
 deny_tool() {
   jq -n --arg reason "$1" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $reason}}'
 }
+
+# next_step <root> <feature>: what /ai-sdlc:work has to do next, read from the
+# same evidence the gates use.
+next_step() {
+  local root=$1 feature=$2 status="$2/status.yaml" state open
+  state=$(state_dir "$root")
+  if [ ! -f "$feature/spec.md" ]; then echo "run speckit-specify"
+  elif [ ! -f "$status" ]; then echo "run /ai-sdlc:stage-init (step 4)"
+  elif [ ! -f "$feature/plan.md" ]; then echo "run speckit-clarify, then speckit-plan (steps 5-6)"
+  elif plan_pending "$status"; then echo "the plan gate: decide mode, or wait for the user to approve plan.md (step 7)"
+  elif [ ! -f "$feature/tasks.md" ]; then echo "run speckit-tasks (step 8)"
+  else
+    open=$(open_tasks "$feature/tasks.md")
+    if [ "$open" -gt 0 ]; then echo "continue speckit-implement, $open task(s) open (step 8)"
+    elif [ -f "$state/pr-$(basename "$feature")" ]; then echo "PR is open: stage handed-off, then /ai-sdlc:handoff (steps 11-12)"
+    elif ! grep -qx code-reviewer "$state/reviews-$(basename "$feature")" 2>/dev/null; then echo "run code-reviewer (step 9)"
+    else echo "open the PR (steps 10-11)"; fi
+  fi
+}

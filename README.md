@@ -99,7 +99,7 @@ One gate, before implementation. Fires for: critical category (`infrastructure`/
 
 Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks writing files (including the common shell ways: redirects, `tee`, `sed -i`, `cp`, `mv`) outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
-Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or `gh pr create` while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run. It checks that steps happened, not that they were done well. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md).
+Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or `gh pr create` while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run. It checks that steps happened, not that they were done well. Claude also can't approve a plan for you: `approved` is accepted only right after your own "yes" or `/ai-sdlc:approve`. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md).
 
 This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
 

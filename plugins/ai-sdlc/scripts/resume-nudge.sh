@@ -8,6 +8,28 @@
 # (ADR-0008), plain-text stdout becomes session context, keep it short.
 set -uo pipefail
 
+scripts=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=lib.sh
+. "$scripts/lib.sh"
+
+# After compaction the command's own text may survive only as a summary, so
+# point a running /ai-sdlc:work back at the real one and at the next step
+# (ADR-0019).
+input=""
+[ -t 0 ] || input=$(cat)
+if command -v jq >/dev/null 2>&1 && [ "$(printf '%s' "$input" | jq -r '.source // ""' 2>/dev/null)" = compact ]; then
+  root=$(repo_root "$PWD")
+  session=$(printf '%s' "$input" | jq -r '.session_id // ""')
+  feature=$(active_features "$root")
+  if state=$(state_dir "$root") && [ -f "$state/work-$session" ] &&
+     [ -n "$feature" ] && [ "$(printf '%s\n' "$feature" | wc -l)" -eq 1 ]; then
+    echo "ai-sdlc-plugin: the conversation was compacted during /ai-sdlc:work on $(basename "$feature")."
+    echo "Next step: $(next_step "$root" "$feature")."
+    echo "Read $(dirname "$scripts")/commands/work.md again before continuing; don't rely on the summary for the steps."
+    exit 0
+  fi
+fi
+
 if [ -d .specify ] && [ ! -f .specify/memory/constitution.md ]; then
   echo "ai-sdlc-plugin: .specify/memory/constitution.md doesn't exist yet; every other /ai-sdlc: command is blocked until '/ai-sdlc:configure' has run once (ADR-0017)."
 fi

@@ -20,13 +20,13 @@ Where a proven, maintained standard exists, use it. Write something of our own o
 
 `status.yaml` lives per feature/bug (`specs/NNN-name/status.yaml`), never as one global file, otherwise parallel work on several features blocks itself.
 
-Never write `approved` without an explicit human answer in the same conversation. That's the entire point of the gate, not a formality.
+Never write `approved` without an explicit human answer in the same conversation. That's the entire point of the gate, not a formality. `gate-approval.sh` refuses the write unless the user's last message was a clear yes or `/ai-sdlc:approve` (ADR-0019).
 
 This is also enforced mechanically, not only by this instruction: `plugins/ai-sdlc/scripts/gate-implementation.sh`, a `PreToolUse` hook, blocks file writes (edit tools and the common shell ways) outside a pending feature's own `specs/<feature>/` folder until `approvals.plan` is `approved` (ADR-0010, ADR-0019). It does not (yet) enforce which subagent touches which file, only which feature's files are off-limits while its gate is pending; see ADR-0010 for why per-subagent enforcement was considered and rejected for now.
 
 ## Step order: checked by evidence
 
-`gate-steps.sh`, `record-step.sh` and `gate-finish.sh` refuse the next `/ai-sdlc:work` step while an earlier one left no evidence (ADR-0019). Changing a step in `commands/work.md` that a hook checks means changing the hook and `tests/test-gates.sh` with it. Run `tests/test-gates.sh` after touching any gate script; CI runs it too.
+`gate-steps.sh`, `record-step.sh` and `gate-finish.sh` refuse the next `/ai-sdlc:work` step while an earlier one left no evidence (ADR-0019). Changing a step in `commands/work.md` that a hook checks means changing the hook and its test in `tests/` with it. Run `tests/run.sh` after any change under `plugins/ai-sdlc/`; CI runs it too.
 
 ## The configure gate: nothing else starts before it
 

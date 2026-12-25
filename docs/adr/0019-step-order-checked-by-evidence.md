@@ -30,6 +30,10 @@ A review counts once all tasks are ticked. Fixes made after it don't void it: re
 
 The plan gate now treats a critical category as needing approval whatever `mode` says, covers common shell writes, and in a `/ai-sdlc:work` session treats a missing `status.yaml` as pending.
 
+Approval itself is checked too. `record-approval.sh` (`UserPromptSubmit`) notes when the user's own message is `/ai-sdlc:approve` or a short unconditional yes, together with the hash of the `plan.md` it refers to. `gate-approval.sh` refuses to write `approved` without that note. The next message replaces it, and a changed plan needs a new yes. The list of yes-words is short and only Polish and English; anyone else, or anyone phrasing it differently, types the command.
+
+After compaction, `resume-nudge.sh` names the next step from the same evidence and tells Claude to read `work.md` again, because the summary may have dropped steps.
+
 Scope: only the feature this branch works on. Unclear which one: fail open, as in ADR-0010. A `/speckit-*` command typed by the user does not go through `PreToolUse`, so driving spec-kit by hand stays unrestricted.
 
 ## Consequences
@@ -38,4 +42,4 @@ The hooks prove a step happened, not that it was done well. Some things stay pro
 
 The shell check is a net, not a sandbox: a script that writes files itself is not seen. A model set on faking evidence (ticking an unfinished task) still can; `work.md` forbids it.
 
-`work.md` and the hooks now describe the same transitions, so a change to one needs the other. `tests/test-gates.sh` covers the hooks and runs in CI.
+`work.md` and the hooks now describe the same transitions, so a change to one needs the other. `tests/run.sh` covers the hooks and runs in CI.

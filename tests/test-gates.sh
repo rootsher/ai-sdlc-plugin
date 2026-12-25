@@ -1,30 +1,13 @@
 #!/usr/bin/env bash
-# Feeds sample hook payloads to the gate scripts in a throwaway repository.
+# The plan gate, the step gates and the closing check.
 set -uo pipefail
-S=$(cd "$(dirname "$0")/../plugins/ai-sdlc/scripts" && pwd)
-R=$(cd "$(mktemp -d)" && pwd -P)
-trap 'rm -rf "$R"' EXIT
-F=$R/specs/7-x
-fails=0
-g() { git -C "$R" -c user.name=t -c user.email=t@example.com -c commit.gpgsign=false "$@" >/dev/null 2>&1; }
-save() { g add -A; g commit -m x; }
-status() { printf 'feature: 7-x\ncategory: %s\nmode: %s\nstage: %s\napprovals:\n  plan: %s\n' "$@" >"$F/status.yaml"; }
-payload() { jq -n --arg e "$1" --arg t "$2" --argjson i "$3" --arg c "${CWD:-$R}" --arg a "${AGENT:-}" \
-  '{hook_event_name:$e,tool_name:$t,tool_input:$i,cwd:$c,session_id:"s1",agent_type:$a}'; }
-# check <name> <allow|deny> <script> <tool> <input json>
-check() {
-  local out got=allow
-  out=$(payload "${EVENT:-PreToolUse}" "$4" "$5" | "$S/$3" 2>&1)
-  [ -z "$out" ] || got=error
-  printf '%s' "$out" | jq -e '.decision=="block" or .hookSpecificOutput.permissionDecision=="deny"' >/dev/null 2>&1 && got=deny
-  if [ "$got" = "$2" ]; then echo "ok   $1"; else echo "FAIL $1: expected $2, got $got: $out"; fails=$((fails + 1)); fi
-}
+. "$(dirname "$0")/helpers.sh"
+
 edit() { check "$1" "$2" gate-implementation.sh Edit "{\"file_path\":\"$3\"}"; }
-bash_write() { check "$1" "$2" gate-implementation.sh Bash "$(jq -n --arg c "$3" '{command:$c}')"; }
+bash_write() { check "$1" "$2" gate-implementation.sh Bash "$(bash_input "$3")"; }
 skill() { check "$1" "$2" gate-steps.sh Skill "{\"skill\":\"$3\"}"; }
 pr() { check "$1" "$2" gate-steps.sh Bash '{"command":"git push && gh pr create --fill"}'; }
 finish() { EVENT=Stop check "$1" "$2" gate-finish.sh "" '{}'; }
-work_session() { mkdir -p "$R/.git/ai-sdlc"; touch "$R/.git/ai-sdlc/work-s1"; }
 
 g init -b main; mkdir -p "$R/src"; echo a >"$R/src/a.ts"; save; g switch -c issue-7
 
@@ -106,9 +89,9 @@ sleep 0.05; status security manual handed-off approved; echo h >"$F/handoff.md"
 finish "stop, handoff uncommitted" deny
 save
 finish "stop, all done" allow
-[ ! -e "$R/.git/ai-sdlc/work-s1" ] || { echo "FAIL session marker left behind"; fails=$((fails + 1)); }
+if [ -e "$R/.git/ai-sdlc/work-s1" ]; then fail "session marker removed"; else pass "session marker removed"; fi
 
 g switch main; g switch -c fix/typo
 pr "PR from an unrelated branch" allow
 
-[ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
+finish_tests
