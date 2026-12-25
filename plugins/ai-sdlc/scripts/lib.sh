@@ -77,6 +77,30 @@ is_committed() {
     git -C "$1" diff --quiet HEAD -- "$2" 2>/dev/null
 }
 
+# The `tests:` command, without the quotes YAML allows around it.
+test_command() {
+  status_field "$1" tests | sed "s/^\([\"']\)\(.*\)\1\$/\2/"
+}
+
+# tests_problem <root> <feature>: what is missing before the tests count as
+# passed (ADR-0020), nothing if they do. `tests:` in status.yaml is the exact
+# command, or `none, <reason>`.
+tests_problem() {
+  local root=$1 feature=$2 cmd passed
+  cmd=$(test_command "$feature/status.yaml")
+  case "$cmd" in
+    "") echo "status.yaml has no 'tests:' field: set it to the test command, or to 'none, <reason>' if nothing here can be tested"; return ;;
+    none,*[a-z]*) return ;;
+    none*) echo "'tests: none' needs a reason: 'none, <reason>'"; return ;;
+    *["|;"]*) echo "'tests:' must be one plain command without | or ;, they can hide a failure"; return ;;
+  esac
+  passed=$(cat "$(state_dir "$root")/tests-$(basename "$feature")" 2>/dev/null)
+  # The record is "<commit> <command>": a pass of another command doesn't count.
+  if [ "${passed#* }" != "$cmd" ] || ! git -C "$root" diff --quiet "${passed%% *}" HEAD -- . ':(exclude)specs' 2>/dev/null; then
+    echo "the tests have not passed on the committed code: commit, then run exactly '$cmd' in its own foreground call and fix what fails"
+  fi
+}
+
 deny_tool() {
   jq -n --arg reason "$1" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $reason}}'
 }
@@ -96,6 +120,7 @@ next_step() {
     if [ "$open" -gt 0 ]; then echo "continue speckit-implement, $open task(s) open (step 8)"
     elif [ -f "$state/pr-$(basename "$feature")" ]; then echo "PR is open: stage handed-off, then /ai-sdlc:handoff (steps 11-12)"
     elif ! grep -qx code-reviewer "$state/reviews-$(basename "$feature")" 2>/dev/null; then echo "run code-reviewer (step 9)"
+    elif [ -n "$(tests_problem "$root" "$feature")" ]; then echo "$(tests_problem "$root" "$feature") (step 10)"
     else echo "open the PR (steps 10-11)"; fi
   fi
 }

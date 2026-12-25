@@ -95,13 +95,15 @@ case "$step" in
       problems+=("there are uncommitted changes: commit them in a separate call first")
     fi
     reviewers="code-reviewer"
-    case "$(status_field "$status" category 2>/dev/null)" in
-      security|data) reviewers="$reviewers security-auditor" ;;
-    esac
+    is_critical "$(status_field "$status" category)" && reviewers="$reviewers security-auditor"
     for reviewer in $reviewers; do
       grep -qx "$reviewer" "$state/reviews-$(basename "$feature")" 2>/dev/null ||
         problems+=("$reviewer has not run since the last task was finished: run it and fix what it finds")
-    done ;;
+    done
+    if [ -f "$status" ]; then
+      tests=$(tests_problem "$root" "$feature")
+      [ -z "$tests" ] || problems+=("$tests")
+    fi ;;
 esac
 
 [ ${#problems[@]} -gt 0 ] || exit 0

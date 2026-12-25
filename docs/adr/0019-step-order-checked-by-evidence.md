@@ -1,6 +1,6 @@
 # ADR-0019: `/ai-sdlc:work` step order is checked by evidence, at transitions
 
-Status: accepted (2026-12-25)
+Status: accepted (2026-12-25), extended by ADR-0020
 
 ## Context
 

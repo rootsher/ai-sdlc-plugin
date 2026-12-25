@@ -1,7 +1,7 @@
 # ai-sdlc-plugin
 
 [![Validate plugin](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
-[![Tests](https://img.shields.io/github/actions/workflow/status/rootsher/ai-sdlc-plugin/validate.yml?branch=main&label=83%20tests)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/rootsher/ai-sdlc-plugin/validate.yml?branch=main&label=98%20tests)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
 [![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest&filter=ai-sdlc--v*)](https://github.com/rootsher/ai-sdlc-plugin/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -9,14 +9,20 @@ A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, review
 
 ## Why not just prompt Claude?
 
-| | Chat | Just prompting | Plan mode + own rules | ⭐ **ai-sdlc-plugin** |
-|---|:---:|:---:|:---:|:---:|
-| Splits big ideas into tasks, asks when something is unclear | 🟡 | 🟡 | 🟡 | ✅ |
-| Same proven path every time, nothing risky without your OK | ❌ | ❌ | 🟡 | ✅ **enforced** |
-| Reviewed before you see it | ❌ | 🟡 | 🟡 | ✅ **enforced** |
-| The right specialist for each task | ❌ | 🟡 | 🟡 | ✅ **22 on the team** |
-| Come back tomorrow, continue with one command | ❌ | 🟡 | 🟡 | ✅ |
-| Code in your project, delivered as a pull request | ❌ | 🟡 | 🟡 | ✅ |
+<table>
+<thead>
+<tr><th rowspan="2"></th><th rowspan="2">Chat in the browser</th><th colspan="3">Claude Code, in your editor or terminal</th></tr>
+<tr><th>Just prompting</th><th>Plan mode + own rules</th><th>⭐ ai-sdlc-plugin</th></tr>
+</thead>
+<tbody>
+<tr><td>Splits big ideas into tasks, asks when something is unclear</td><td align="center">🟡</td><td align="center">🟡</td><td align="center">🟡</td><td align="center">✅</td></tr>
+<tr><td>Same proven path every time, nothing risky without your OK</td><td align="center">❌</td><td align="center">❌</td><td align="center">🟡</td><td align="center">✅ <strong>enforced</strong></td></tr>
+<tr><td>Reviewed and tested before you see it</td><td align="center">❌</td><td align="center">🟡</td><td align="center">🟡</td><td align="center">✅ <strong>enforced</strong></td></tr>
+<tr><td>The right specialist for each task</td><td align="center">❌</td><td align="center">🟡</td><td align="center">🟡</td><td align="center">✅ <strong>22 on the team</strong></td></tr>
+<tr><td>Come back tomorrow, continue with one command</td><td align="center">❌</td><td align="center">🟡</td><td align="center">🟡</td><td align="center">✅</td></tr>
+<tr><td>Code in your project, delivered as a pull request</td><td align="center">❌</td><td align="center">🟡</td><td align="center">🟡</td><td align="center">✅</td></tr>
+</tbody>
+</table>
 
 🟡 = only if you remember to ask for it or set it up yourself.
 
@@ -27,11 +33,11 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.14.1 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.15.0 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.14.1` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.15.0` above goes stale on its own).
 
 **Required next, once, inside a `claude` session:**
 
@@ -49,11 +55,11 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 2. **You**: `claude` then `/ai-sdlc:work #<issue-number>` (issue), or `/ai-sdlc:work <description>` (no issue).
 3. **Claude**: issue mode pulls the issue; the other mode uses your typed text as-is. Either way, creates `specs/<id>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md` (folder numbered after the issue, or after spec-kit's own counter with no issue), committing each as it's written so nothing sits unsaved while a gate waits on you. Stops only if `/speckit.clarify` finds something genuinely unclear, and waits for your answer.
 4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly, in your language, and shows you the actual `plan.md` file (not a paraphrase): *"This change touches `security`. Do you approve this plan?"* Agree in any words ("yes", "go ahead", in your language) or type `/ai-sdlc:approve`; Claude records it and commits. No gate: straight through.
-5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary (plus `Closes #<issue-number>` for the issue). No second gate, the PR is your checkpoint. Quiet in between: one line at each checkpoint (start, gate, handoff, PR), not a line per sub-step.
+5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review and tests, cleans up history, opens the PR with a summary (plus `Closes #<issue-number>` for the issue). No second gate, the PR is your checkpoint. Quiet in between: one line at each checkpoint (start, gate, handoff, PR), not a line per sub-step.
 6. **Claude**: runs `/ai-sdlc:handoff` automatically, commits and pushes it into the PR.
 7. **You, later**: same command to resume, `/ai-sdlc:work #<issue-number>` (issue) or `/ai-sdlc:work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
-![/ai-sdlc:work flow: issue or description in, spec with a question loop when something is unclear, plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to the start; red marks what you do, purple what the plugin does, green the approval gate](docs/images/work-flow.svg?v=19)
+![/ai-sdlc:work flow: issue or description in, spec with a question loop when something is unclear, plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to the start; red marks what you do, purple what the plugin does, green the approval gate](docs/images/work-flow.svg?v=20)
 
 ## Spec folder contents
 
@@ -118,7 +124,7 @@ One gate, before implementation. Fires for: critical category (`infrastructure`/
 
 Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks editing files outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
-Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or `gh pr create` while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run. It checks that steps happened, not that they were done well. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md).
+Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or `gh pr create` while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run (plus `security-auditor` for the four critical categories), passing tests. It checks that steps happened, not that they were done well. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md), [ADR-0020](docs/adr/0020-tests-and-security-review-before-pr.md).
 
 This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
 
@@ -176,7 +182,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.14.1" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.15.0" }
 }}}
 ```
 
