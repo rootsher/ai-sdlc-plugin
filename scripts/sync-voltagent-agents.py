@@ -23,7 +23,6 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 AGENTS_DIR = REPO_ROOT / "plugins" / "ai-sdlc" / "agents"
 RAW_BASE = "https://raw.githubusercontent.com/VoltAgent/awesome-claude-code-subagents/main"
 
-ATTRIBUTION_RE = re.compile(r"\n<!--\n.*?-->\n\n", re.DOTALL)
 SOURCE_LINE_RE = re.compile(r"^Source:\s*(\S+),\s*category\s+(\S+)\s*$", re.MULTILINE)
 
 # Deliberate, reviewed deviations from upstream wording (ADR-0001), applied to
@@ -71,10 +70,6 @@ def fetch(upstream_path: str) -> str:
         return resp.read().decode("utf-8")
 
 
-def strip_attribution(text: str) -> str:
-    return ATTRIBUTION_RE.sub("\n", text, count=1)
-
-
 def make_attribution(upstream_path: str) -> str:
     filename = upstream_path.rsplit("/", 1)[-1]
     category = upstream_path.rsplit("/", 1)[0]
@@ -107,7 +102,6 @@ def main() -> int:
     for local_name, upstream_path in mapping.items():
         local_file = AGENTS_DIR / local_name
         local_text = local_file.read_text(encoding="utf-8")
-        local_body_only = strip_attribution(local_text).strip()
 
         try:
             upstream_raw = apply_local_overrides(fetch(upstream_path))
@@ -115,12 +109,12 @@ def main() -> int:
             print(f"WARNING: could not fetch {upstream_path}: {exc}", file=sys.stderr)
             continue
 
-        upstream_body_only = upstream_raw.strip()
-
-        if local_body_only == upstream_body_only:
+        # Compare exactly what we would write: anything else can report a
+        # change that leaves the file as it was.
+        new_content = insert_attribution(upstream_raw, upstream_path)
+        if local_text == new_content:
             continue
 
-        new_content = insert_attribution(upstream_raw, upstream_path)
         local_file.write_text(new_content, encoding="utf-8")
         changed.append(local_name)
         print(f"updated {local_name} from {upstream_path}")
