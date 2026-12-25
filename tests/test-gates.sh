@@ -4,7 +4,6 @@ set -uo pipefail
 . "$(dirname "$0")/helpers.sh"
 
 edit() { check "$1" "$2" gate-implementation.sh Edit "{\"file_path\":\"$3\"}"; }
-bash_write() { check "$1" "$2" gate-implementation.sh Bash "$(bash_input "$3")"; }
 skill() { check "$1" "$2" gate-steps.sh Skill "{\"skill\":\"$3\"}"; }
 pr() { check "$1" "$2" gate-steps.sh Bash '{"command":"git push && gh pr create --fill"}'; }
 finish() { EVENT=Stop check "$1" "$2" gate-finish.sh "" '{}'; }
@@ -37,20 +36,6 @@ edit "edit code, pending" deny "$R/src/a.ts"
 edit "edit own spec, pending" allow "$F/plan.md"
 edit "edit outside the repo, pending" allow /elsewhere/a.ts
 CWD=$R/src edit "edit code from a subfolder, pending" deny "$R/src/a.ts"
-bash_write "sed -i" deny "sed -i 's/a/b/' src/a.ts"
-bash_write "redirect" deny 'echo x > src/a.ts'
-bash_write "heredoc write" deny "$(printf 'cat > src/b.ts <<EOF\nx\nEOF')"
-bash_write "tee" deny 'echo x | tee -a src/a.ts'
-bash_write "cp" deny 'cp /etc/hostname src/a.ts'
-bash_write "cd into own spec, then write" allow 'cd specs/7-x && cat > plan.md'
-bash_write "cd into code, then write" deny 'cd src && echo x > a.ts'
-bash_write "cd out of own spec, then write" deny 'cd specs/7-x; cd ../../src; echo x > a.ts'
-bash_write "cd to an unknown folder" allow 'cd "$DIR" && echo x > a.ts'
-bash_write "redirect to /dev/null" allow 'ls 2>/dev/null >/dev/null 2>&1'
-bash_write "redirect into own spec" allow 'echo x >> specs/7-x/plan.md'
-bash_write "arrow in a commit message" allow 'git commit -m "docs: a -> b > c"'
-bash_write "arrow in a heredoc" allow "$(printf 'git commit -F - <<EOF\na > src/a.ts\nEOF')"
-bash_write "sed without -i" allow "sed -n 1p src/a.ts"
 status security auto planned pending; save
 edit "security with mode auto" deny "$R/src/a.ts"
 skill "tasks, security with mode auto" deny speckit-tasks

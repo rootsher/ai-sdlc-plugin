@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse hook (Edit|Write|MultiEdit|NotebookEdit|Bash): blocks
+# PreToolUse hook (Edit|Write|MultiEdit|NotebookEdit): blocks
 # implementation-looking file writes while a /ai-sdlc:work-managed feature's
 # plan is not approved. Mechanical backing for ADR-0005/0009's prose ("don't
 # implement, don't assume approval"). See ADR-0010, extended by ADR-0019.
@@ -65,29 +65,22 @@ esac
 tool_name=$(printf '%s' "$input" | jq -r '.tool_name // ""' 2>/dev/null || echo "")
 case "$tool_name" in
   Edit|Write|MultiEdit|NotebookEdit)
-    targets=$(printf '%s' "$input" | jq -r '.tool_input.file_path // .tool_input.notebook_path // ""') ;;
-  Bash)
-    command -v python3 >/dev/null 2>&1 || exit 0
-    targets=$(printf '%s' "$input" | jq -r '.tool_input.command // ""' | python3 "$scripts/bash-write-targets.py" "$cwd" 2>/dev/null) ;;
+    target=$(printf '%s' "$input" | jq -r '.tool_input.file_path // .tool_input.notebook_path // ""') ;;
   *) exit 0 ;;
 esac
 
 name=$(basename "$feature")
-while IFS= read -r target; do
-  # A path outside this working tree can never be "implementing the gated
-  # feature"; it belongs to something else entirely.
-  case "$target" in
-    "$feature"/*|"$root"/.specify/*|"$root"/.git/*) continue ;;
-    "$root"/*) ;;
-    *) continue ;;
-  esac
-  if [ -f "$feature/status.yaml" ] && ! plan_pending "$feature/status.yaml"; then
-    deny_tool "'$name' has no tasks.md yet, so implementation has not started. Next step: $(next_step "$root" "$feature"). Until then edit only specs/$name/. (ADR-0019)"
-  elif [ -f "$feature/status.yaml" ]; then
-    deny_tool "'$name' has a plan pending approval. Run '/ai-sdlc:approve' before editing files outside specs/$name/. (ADR-0005, ADR-0010)"
-  else
-    deny_tool "'$name' has no status.yaml, so its approval gate was never set. Run /ai-sdlc:stage-init before editing files outside specs/$name/. (ADR-0019)"
-  fi
-  exit 0
-done <<<"$targets"
-exit 0
+# A path outside this working tree can never be "implementing the gated
+# feature"; it belongs to something else entirely.
+case "$target" in
+  "$feature"/*|"$root"/.specify/*|"$root"/.git/*) exit 0 ;;
+  "$root"/*) ;;
+  *) exit 0 ;;
+esac
+if [ -f "$feature/status.yaml" ] && ! plan_pending "$feature/status.yaml"; then
+  deny_tool "'$name' has no tasks.md yet, so implementation has not started. Next step: $(next_step "$root" "$feature"). Until then edit only specs/$name/. (ADR-0019)"
+elif [ -f "$feature/status.yaml" ]; then
+  deny_tool "'$name' has a plan pending approval. Run '/ai-sdlc:approve' before editing files outside specs/$name/. (ADR-0005, ADR-0010)"
+else
+  deny_tool "'$name' has no status.yaml, so its approval gate was never set. Run /ai-sdlc:stage-init before editing files outside specs/$name/. (ADR-0019)"
+fi

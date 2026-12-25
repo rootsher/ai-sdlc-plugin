@@ -28,7 +28,7 @@ Keep the prose, and refuse the next step while an earlier one has left no eviden
 
 A review counts once all tasks are ticked. Fixes made after it don't void it: requiring a fresh review after every fix might never converge.
 
-The plan gate now treats a critical category as needing approval whatever `mode` says, covers common shell writes, and in a `/ai-sdlc:work` session treats a missing `status.yaml` or `tasks.md` as "implementation has not started".
+The plan gate now treats a critical category as needing approval whatever `mode` says, and in a `/ai-sdlc:work` session treats a missing `status.yaml` or `tasks.md` as "implementation has not started".
 
 Whether the user's answer means yes stays the model's call. Matching it against a list of words was built and dropped before release: the model understands an answer better than a list does, and nobody here is trying to trick the gate.
 
@@ -40,7 +40,7 @@ Scope: only the feature this branch works on. Unclear which one: fail open, as i
 
 The hooks prove a step happened, not that it was done well. Some things stay prose: whether clarification was considered when nothing was marked unclear, which subagent got which task, language rules, commit granularity.
 
-The shell check is a net, not a sandbox: a script that writes files itself is not seen. A model set on faking evidence (ticking an unfinished task) still can; `work.md` forbids it.
+Files written through `Bash` are not seen before approval. Parsing commands for their targets was built and dropped too: it is guesswork, it blocked a legitimate command in a trial run, and these checks are there to catch a forgotten step, not a model trying to get around them. For the same reason, a model set on faking evidence (ticking an unfinished task) still can; `work.md` forbids it.
 
 `work.md` and the hooks now describe the same transitions, so a change to one needs the other. `tests/run.sh` covers the hooks and runs in CI.
 

@@ -97,7 +97,7 @@ Branch names and commit format are the same convention in all three paths (not j
 
 One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires `/ai-sdlc:approve`, recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation, the PR is the check. Reasoning: [ADR-0005](docs/adr/0005-single-gate-before-implementation.md).
 
-Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks writing files (including the common shell ways: redirects, `tee`, `sed -i`, `cp`, `mv`) outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
+Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks editing files outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
 Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or `gh pr create` while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run. It checks that steps happened, not that they were done well. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md).
 

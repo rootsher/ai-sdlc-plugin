@@ -22,7 +22,7 @@ Where a proven, maintained standard exists, use it. Write something of our own o
 
 Never write `approved` without an explicit human answer in the same conversation. That's the entire point of the gate, not a formality.
 
-This is also enforced mechanically, not only by this instruction: `plugins/ai-sdlc/scripts/gate-implementation.sh`, a `PreToolUse` hook, blocks file writes (edit tools and the common shell ways) outside a pending feature's own `specs/<feature>/` folder until `approvals.plan` is `approved` (ADR-0010, ADR-0019). It does not (yet) enforce which subagent touches which file, only which feature's files are off-limits while its gate is pending; see ADR-0010 for why per-subagent enforcement was considered and rejected for now.
+This is also enforced mechanically, not only by this instruction: `plugins/ai-sdlc/scripts/gate-implementation.sh`, a `PreToolUse` hook, blocks `Edit`/`Write`/`MultiEdit` outside a pending feature's own `specs/<feature>/` folder until `approvals.plan` is `approved` (ADR-0010, ADR-0019). It does not (yet) enforce which subagent touches which file, only which feature's files are off-limits while its gate is pending; see ADR-0010 for why per-subagent enforcement was considered and rejected for now.
 
 ## Step order: checked by evidence
 
