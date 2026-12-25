@@ -7,8 +7,6 @@
 
 A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, reviewed PR with `/ai-sdlc:work` - or splits a bigger epic into issues first with `/ai-sdlc:breakdown`. Installable in any repository, nothing extra to set up.
 
-Never used Claude or Claude Code before? See the [wiki](https://github.com/rootsher/ai-sdlc-plugin/wiki) for a beginner walkthrough.
-
 ## Why not just prompt Claude?
 
 | | Chat in the browser | Claude Code, just prompting | Claude Code, plan mode and own rules | ⭐ **ai-sdlc-plugin** |
@@ -24,6 +22,8 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 🟡 = only if you remember to ask for it or set it up yourself.
 
 **One command in, a reviewed pull request out. You make the decisions, the plugin does the rest.**
+
+Never used Claude or Claude Code before? See the [wiki](https://github.com/rootsher/ai-sdlc-plugin/wiki) for a beginner walkthrough.
 
 ## What it provides
 
