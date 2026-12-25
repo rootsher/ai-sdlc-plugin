@@ -2,7 +2,7 @@
 
 ## VoltAgent/awesome-claude-code-subagents
 
-The files in `plugins/ai-sdlc/agents/` (devops.md, architect.md, security-auditor.md, qa.md, database.md, code-reviewer.md, test-automator.md, documentation-engineer.md, typescript-pro.md, react-specialist.md, nextjs-developer.md, node-specialist.md, cloud-architect.md, azure-infra-engineer.md, terraform-engineer.md, kubernetes-specialist.md, network-engineer.md, security-engineer.md, sre-engineer.md, docker-expert.md, platform-engineer.md, production-debugger.md, incident-responder.md) come from https://github.com/VoltAgent/awesome-claude-code-subagents, modified (attribution added, trimmed where needed).
+The files in `plugins/ai-sdlc/agents/` (devops.md, architect.md, security-auditor.md, qa.md, database.md, code-reviewer.md, test-automator.md, documentation-engineer.md, typescript-pro.md, react-specialist.md, nextjs-developer.md, node-specialist.md, cloud-architect.md, azure-infra-engineer.md, terraform-engineer.md, kubernetes-specialist.md, network-engineer.md, security-engineer.md, sre-engineer.md, docker-expert.md, production-debugger.md, incident-responder.md) come from https://github.com/VoltAgent/awesome-claude-code-subagents, modified (attribution added, trimmed where needed).
 
 ```
 MIT License

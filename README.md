@@ -14,18 +14,18 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 | Need | Source | Location |
 |---|---|---|
 | Spec, plan, tasks, implement | [spec-kit](https://github.com/github/spec-kit) (CLI, MIT) | installed in the consuming repo |
-| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 23 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
+| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 22 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
 | Issues, pull requests | `gh` CLI, authenticated | used by `/ai-sdlc:work` |
 | Approval gate, `/ai-sdlc:configure`, `/ai-sdlc:work`, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
 
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.13.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.14.0 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.13.0` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.14.0` above goes stale on its own).
 
 **Required next, once, inside a `claude` session:**
 
@@ -79,7 +79,6 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 <tr><td><a href="plugins/ai-sdlc/agents/docker-expert.md"><code>docker-expert.md</code></a></td><td><code>docker-expert</code></td><td>images, Compose, registries, image security</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/kubernetes-specialist.md"><code>kubernetes-specialist.md</code></a></td><td><code>kubernetes-specialist</code></td><td>clusters and workloads, managed or self-hosted, Helm, GitOps</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/network-engineer.md"><code>network-engineer.md</code></a></td><td><code>network-engineer</code></td><td>cloud, on-premise and hybrid networks: routing, VPN, DNS, firewalls, load balancing</td></tr>
-<tr><td><a href="plugins/ai-sdlc/agents/platform-engineer.md"><code>platform-engineer.md</code></a></td><td><code>platform-engineer</code></td><td>internal developer platform: self-service, templates, service catalog</td></tr>
 <tr><td colspan="3" align="center"><strong>Security, observability and incidents</strong> (protecting a system, seeing how it behaves, and what to do when it breaks)</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/security-engineer.md"><code>security-engineer.md</code></a></td><td><code>security-engineer</code></td><td>building security controls: hardening, secrets, IAM, scanning in CI</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security, permissions, IaC</td></tr>
@@ -138,7 +137,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 | | Tokens | % of 200k context window |
 |---|---|---|
-| Every session, fixed (23 agents installed) | ~2k | 1% |
+| Every session, fixed (22 agents installed) | ~1.8k | 0.9% |
 | `/ai-sdlc:work` firing (priciest command) | ~4k | 2% |
 | `/ai-sdlc:breakdown` firing (before any issues are created) | ~1k to 2k | under 1% |
 | One VoltAgent agent invoked | ~0.8k to 3k | 1.5% at most |
@@ -164,7 +163,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.13.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.14.0" }
 }}}
 ```
 

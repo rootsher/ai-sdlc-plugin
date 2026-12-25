@@ -147,11 +147,10 @@ Follow this table; no feel-based delegation.
 | network design or config: subnets, routing, VPN, DNS, firewall, load balancer (written in Terraform: `terraform-engineer`) | `network-engineer` |
 | building security controls: hardening, secrets management, IAM, security scanning in CI | `security-engineer` |
 | Dockerfile, Compose, image build or registry | `docker-expert` |
-| internal developer platform: self-service, project templates, service catalog | `platform-engineer` |
 | SLOs, metrics, logs, traces, dashboards, alerting, capacity, outage runbook, on-call, postmortem | `sre-engineer` |
 | finding the cause of a production error from logs, traces or a stack trace (diagnosis only, the fix goes by its own row) | `production-debugger` |
 | security breach: containment, evidence, recovery, breach playbook | `incident-responder` |
-| Ansible, Coolify, CI pipeline, VM or bare-metal provisioning, other infrastructure | `devops-engineer` |
+| Ansible, Coolify, CI pipeline, VM or bare-metal provisioning, internal developer platform, other infrastructure | `devops-engineer` |
 | module boundary, API contract, application design decision | `architect-reviewer` |
 | test strategy, coverage, QA scenarios | `qa-expert` |
 | writing or maintaining automated test suites, test scripts, CI test integration | `test-automator` |

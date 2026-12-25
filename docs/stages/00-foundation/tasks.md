@@ -1,6 +1,6 @@
 # Stage 00: tasks (implementing the plan from `plan.md`)
 
-Vendor the original six VoltAgent roles (devops-engineer, architect-reviewer, security-auditor, qa-expert, postgres-pro, code-reviewer) with attribution: done. Later extended to twelve total (test-automator, documentation-engineer, typescript-pro, react-specialist, nextjs-developer, node-specialist added 2026-11-25/26), then to twenty-three with eleven infrastructure and incident roles (cloud-architect, azure-infra-engineer, terraform-engineer, kubernetes-specialist, network-engineer, security-engineer, sre-engineer, docker-expert, platform-engineer, production-debugger, incident-responder added 2026-12-25): done.
+Vendor the original six VoltAgent roles (devops-engineer, architect-reviewer, security-auditor, qa-expert, postgres-pro, code-reviewer) with attribution: done. Later extended to twelve total (test-automator, documentation-engineer, typescript-pro, react-specialist, nextjs-developer, node-specialist added 2026-11-25/26), then to twenty-two with ten infrastructure and incident roles (cloud-architect, azure-infra-engineer, terraform-engineer, kubernetes-specialist, network-engineer, security-engineer, sre-engineer, docker-expert, production-debugger, incident-responder added 2026-12-25): done.
 
 `.claude-plugin/marketplace.json` plus `plugins/ai-sdlc/.claude-plugin/plugin.json`: done.
 

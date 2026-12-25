@@ -42,7 +42,6 @@ ai-sdlc-plugin/
         security-engineer.md      # subagent_type: security-engineer
         sre-engineer.md           # subagent_type: sre-engineer
         docker-expert.md          # subagent_type: docker-expert
-        platform-engineer.md      # subagent_type: platform-engineer
         production-debugger.md    # subagent_type: production-debugger
         incident-responder.md     # subagent_type: incident-responder
       commands/
