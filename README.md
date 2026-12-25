@@ -12,7 +12,9 @@ A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, review
 | | Chat in the browser | Claude Code, just prompting | Claude Code, plan mode and own rules | ⭐ **ai-sdlc-plugin** |
 |---|:---:|:---:|:---:|:---:|
 | Writes code straight in your project | ❌ | ✅ | ✅ | ✅ |
+| Splits a big idea into small, ready-to-build tasks | 🟡 | 🟡 | 🟡 | ✅ **you just confirm** |
 | Asks about what's unclear before building | 🟡 | 🟡 | 🟡 | ✅ **always checks** |
+| Same proven path from idea to done, no steps skipped | ❌ | ❌ | 🟡 | ✅ **enforced** |
 | Nothing risky gets built without your OK | ❌ | ❌ | 🟡 | ✅ **enforced** |
 | Every change reviewed before you see it | ❌ | ❌ | 🟡 | ✅ **enforced** |
 | The right specialist for each task | ❌ | 🟡 | 🟡 | ✅ **22 on the team** |
