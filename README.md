@@ -9,6 +9,22 @@ A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, review
 
 Never used Claude or Claude Code before? See the [wiki](https://github.com/rootsher/ai-sdlc-plugin/wiki) for a beginner walkthrough.
 
+## Why not just prompt Claude?
+
+| | Chat in the browser | Claude Code, just prompting | Claude Code, plan mode and own rules | ⭐ **ai-sdlc-plugin** |
+|---|:---:|:---:|:---:|:---:|
+| Writes code straight in your project | ❌ | ✅ | ✅ | ✅ |
+| Asks about what's unclear before building | 🟡 | 🟡 | 🟡 | ✅ **always checks** |
+| Nothing risky gets built without your OK | ❌ | ❌ | 🟡 | ✅ **enforced** |
+| Every change reviewed before you see it | ❌ | ❌ | 🟡 | ✅ **enforced** |
+| The right specialist for each task | ❌ | 🟡 | 🟡 | ✅ **22 on the team** |
+| Come back tomorrow, continue with one command | ❌ | 🟡 | 🟡 | ✅ |
+| Ends with a reviewed pull request | ❌ | 🟡 | 🟡 | ✅ |
+
+🟡 = only if you remember to ask for it or set it up yourself.
+
+**One command in, a reviewed pull request out. You make the decisions, the plugin does the rest.**
+
 ## What it provides
 
 | Need | Source | Location |
