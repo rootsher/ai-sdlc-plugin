@@ -107,11 +107,15 @@ def edge(d, dashed=False):
 USER_FILL, USER_STROKE = "#FDE4E4", "#C62828"
 
 
+# Green: the approval gate as a whole, the question and the user's answer.
+GATE_FILL, GATE_STROKE = "#E6F4EA", "#2E7D32"
+
+
 def user_rect(x, y, w, h, rx=8):
     return rect(x, y, w, h, rx=rx, fill=USER_FILL, stroke=USER_STROKE, sw=2.5)
 
 
-W, H = 820, 1055
+W, H = 820, 1080
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
@@ -128,13 +132,13 @@ Y_PLAN, H_PLAN = 220, 50
 Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = 350, 95, 45
 Y_GATE, H_GATE = 465, 50
 # implementation group: tasks.md fans out into tasks, each delegated to an agent
-Y_IMPLBOX = 550
-Y_IMPL, H_IMPL = 585, 46          # tasks.md node (both gate branches enter here)
-Y_TASK, H_TASK = 690, 56          # one box per task, agent named inside
-Y_REVIEW, H_REVIEW = 800, 56     # review + PR
+Y_IMPLBOX = 575
+Y_IMPL, H_IMPL = 610, 46          # tasks.md node (both gate branches enter here)
+Y_TASK, H_TASK = 715, 56          # one box per task, agent named inside
+Y_REVIEW, H_REVIEW = 825, 56     # review + PR
 H_IMPLBOX = Y_REVIEW + H_REVIEW + 22 - Y_IMPLBOX
-Y_HANDOFF, H_HANDOFF = 890, 50
-Y_PR, H_PR = 980, 50
+Y_HANDOFF, H_HANDOFF = 915, 50
+Y_PR, H_PR = 1005, 50
 
 X_SPEC = W / 2
 
@@ -145,6 +149,8 @@ svg += [
     text(X_LEGEND + 28, 31, "you write or decide", size=12, anchor="start"),
     rect(X_LEGEND, 42, 20, 14, rx=4),
     text(X_LEGEND + 28, 53, "the plugin does it for you", size=12, anchor="start"),
+    rect(X_LEGEND, 64, 20, 14, rx=4, fill=GATE_FILL, stroke=GATE_STROKE, sw=2),
+    text(X_LEGEND + 28, 75, "approval gate", size=12, anchor="start"),
 ]
 
 # the one entry point: an issue or a description
@@ -175,8 +181,10 @@ svg += [
     text((X_SPEC + 90 + X_ASK) / 2, Y_SPEC + 10, "if unclear", size=12),
 ]
 
-# diamond
+# diamond, inside the green gate group (drawn first, so it sits underneath)
 svg += [
+    rect(135, 285, 395, 245, rx=6, fill=GATE_FILL, stroke=GATE_STROKE, sw=2),
+    text(149, 305, "approval gate", size=13, fill=GATE_STROKE, weight="bold", anchor="start"),
     diamond(X_SPEC, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND, fill="#ECECFF", stroke="#6B5CA5"),
     text(X_SPEC, Y_DIAMOND_C + 5, "critical or large?", size=13, weight="bold"),
     edge(straight(X_SPEC, Y_PLAN + H_PLAN, X_SPEC, Y_DIAMOND_C - HH_DIAMOND)),

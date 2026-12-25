@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1055" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect x="0" y="0" width="820" height="1055" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1080" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="820" height="1080" fill="white"/>
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
     <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a2e"/>
@@ -9,6 +9,8 @@
 <text x="663" y="31" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1a1a2e">you write or decide</text>
 <rect x="635" y="42" width="20" height="14" rx="4" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
 <text x="663" y="53" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1a1a2e">the plugin does it for you</text>
+<rect x="635" y="64" width="20" height="14" rx="4" fill="#E6F4EA" stroke="#2E7D32" stroke-width="2"/>
+<text x="663" y="75" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#1a1a2e">approval gate</text>
 <rect x="240.0" y="20" width="340" height="60" rx="8" fill="#FDE4E4" stroke="#C62828" stroke-width="2.5"/>
 <text x="410.0" y="45" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work</text>
 <text x="410.0" y="66" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">#&lt;issue-number&gt; or &lt;description&gt;</text>
@@ -23,51 +25,53 @@
 <path d="M 500.0 142 L 590 142" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 590 160 L 500.0 160" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <text x="545.0" y="135" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">if unclear</text>
+<rect x="135" y="285" width="395" height="245" rx="6" fill="#E6F4EA" stroke="#2E7D32" stroke-width="2"/>
+<text x="149" y="305" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#2E7D32">approval gate</text>
 <polygon points="410.0,305 505.0,350 410.0,395 315.0,350" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
 <text x="410.0" y="355" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a2e">critical or large?</text>
 <path d="M 410.0 270 L 410.0 305" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="70" y="550" width="680" height="328" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
-<text x="86" y="570" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="start" fill="#555">/speckit.implement</text>
+<rect x="70" y="575" width="680" height="328" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
+<text x="86" y="595" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="start" fill="#555">/speckit.implement</text>
 <path d="M 353.0 368.0 L 353.0 406.5 Q 353.0 416.5 343.0 416.5 L 280.0 416.5 Q 270.0 416.5 270.0 426.5 L 270.0 465" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="250.8" y="405.0" width="38.3" height="23.0" fill="#d9d9d9"/>
 <text x="270.0" y="420.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">yes</text>
-<path d="M 467.0 368.0 L 467.0 406.5 Q 467.0 416.5 457.0 416.5 L 430.0 416.5 Q 420.0 416.5 420.0 426.5 L 420.0 585" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 467.0 368.0 L 467.0 406.5 Q 467.0 416.5 457.0 416.5 L 430.0 416.5 Q 420.0 416.5 420.0 426.5 L 420.0 610" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="404.6" y="405.0" width="30.9" height="23.0" fill="#d9d9d9"/>
 <text x="420.0" y="420.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">no</text>
 <rect x="155.0" y="465" width="230" height="50" rx="8" fill="#FDE4E4" stroke="#C62828" stroke-width="2.5"/>
 <text x="270.0" y="486" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">you agree, in any words,</text>
 <text x="270.0" y="505" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">or <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" font-weight="bold">/ai-sdlc:approve</tspan></text>
-<path d="M 270.0 515 L 270.0 522.5 Q 270.0 532.5 280.0 532.5 L 375.0 532.5 Q 385.0 532.5 385.0 542.5 L 385.0 585" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="300.0" y="585" width="220" height="46" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="410.0" y="613.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">tasks.md: list of tasks</text>
-<path d="M 370.0 631 L 370.0 650.5 Q 370.0 660.5 360.0 660.5 L 195.0 660.5 Q 185.0 660.5 185.0 670.5 L 185.0 690" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="85.0" y="690" width="200" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="185.0" y="712" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">T001: migration</text>
-<text x="185.0" y="732" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">&#8594; postgres-pro</text>
-<path d="M 185.0 746 L 185.0 763.0 Q 185.0 773.0 195.0 773.0 L 340.0 773.0 Q 350.0 773.0 350.0 783.0 L 350.0 800" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 410.0 631 L 410.0 690" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="310.0" y="690" width="200" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="410.0" y="712" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">T002: React component</text>
-<text x="410.0" y="732" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">&#8594; react-specialist</text>
-<path d="M 410.0 746 L 410.0 800" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 450.0 631 L 450.0 650.5 Q 450.0 660.5 460.0 660.5 L 625.0 660.5 Q 635.0 660.5 635.0 670.5 L 635.0 690" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="535.0" y="690" width="200" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="635.0" y="712" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">T003: e2e tests (Playwright)</text>
-<text x="635.0" y="732" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">&#8594; test-automator</text>
-<path d="M 635.0 746 L 635.0 763.0 Q 635.0 773.0 625.0 773.0 L 480.0 773.0 Q 470.0 773.0 470.0 783.0 L 470.0 800" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="108.8" y="635.0" width="152.4" height="23.0" fill="#d9d9d9"/>
-<text x="185.0" y="650.35" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#1a1a2e">one task = one agent</text>
-<rect x="240.0" y="800" width="340" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="410.0" y="822" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">review, PR</text>
-<text x="410.0" y="842" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">code-reviewer (+ security-auditor)</text>
-<rect x="275.0" y="890" width="270" height="50" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="410.0" y="920.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:handoff, automatic</text>
-<path d="M 410.0 856 L 410.0 890" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<rect x="320.0" y="980" width="180" height="50" rx="8" fill="#FDE4E4" stroke="#C62828" stroke-width="2.5"/>
-<text x="410.0" y="1010.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">you review the PR</text>
-<path d="M 410.0 940 L 410.0 980" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
-<path d="M 320.0 1005.0 L 60 1005.0 Q 50 1005.0 50 995.0 L 50 60.0 Q 50 50.0 60 50.0 L 240.0 50.0" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
-<rect x="95.2" y="986.0" width="179.7" height="38.0" fill="#d9d9d9"/>
-<text x="185.0" y="1001.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">fix needed:</text>
-<text x="185.0" y="1016.7" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work &lt;number&gt;</text>
+<path d="M 270.0 515 L 270.0 535.0 Q 270.0 545.0 280.0 545.0 L 375.0 545.0 Q 385.0 545.0 385.0 555.0 L 385.0 610" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="300.0" y="610" width="220" height="46" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
+<text x="410.0" y="638.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">tasks.md: list of tasks</text>
+<path d="M 370.0 656 L 370.0 675.5 Q 370.0 685.5 360.0 685.5 L 195.0 685.5 Q 185.0 685.5 185.0 695.5 L 185.0 715" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="85.0" y="715" width="200" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
+<text x="185.0" y="737" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">T001: migration</text>
+<text x="185.0" y="757" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">&#8594; postgres-pro</text>
+<path d="M 185.0 771 L 185.0 788.0 Q 185.0 798.0 195.0 798.0 L 340.0 798.0 Q 350.0 798.0 350.0 808.0 L 350.0 825" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 410.0 656 L 410.0 715" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="310.0" y="715" width="200" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
+<text x="410.0" y="737" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">T002: React component</text>
+<text x="410.0" y="757" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">&#8594; react-specialist</text>
+<path d="M 410.0 771 L 410.0 825" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 450.0 656 L 450.0 675.5 Q 450.0 685.5 460.0 685.5 L 625.0 685.5 Q 635.0 685.5 635.0 695.5 L 635.0 715" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="535.0" y="715" width="200" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
+<text x="635.0" y="737" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">T003: e2e tests (Playwright)</text>
+<text x="635.0" y="757" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">&#8594; test-automator</text>
+<path d="M 635.0 771 L 635.0 788.0 Q 635.0 798.0 625.0 798.0 L 480.0 798.0 Q 470.0 798.0 470.0 808.0 L 470.0 825" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="108.8" y="660.0" width="152.4" height="23.0" fill="#d9d9d9"/>
+<text x="185.0" y="675.35" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#1a1a2e">one task = one agent</text>
+<rect x="240.0" y="825" width="340" height="56" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
+<text x="410.0" y="847" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">review, PR</text>
+<text x="410.0" y="867" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">code-reviewer (+ security-auditor)</text>
+<rect x="275.0" y="915" width="270" height="50" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
+<text x="410.0" y="945.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:handoff, automatic</text>
+<path d="M 410.0 881 L 410.0 915" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="320.0" y="1005" width="180" height="50" rx="8" fill="#FDE4E4" stroke="#C62828" stroke-width="2.5"/>
+<text x="410.0" y="1035.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">you review the PR</text>
+<path d="M 410.0 965 L 410.0 1005" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 320.0 1030.0 L 60 1030.0 Q 50 1030.0 50 1020.0 L 50 60.0 Q 50 50.0 60 50.0 L 240.0 50.0" fill="none" stroke="#1a1a2e" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<rect x="95.2" y="1011.0" width="179.7" height="38.0" fill="#d9d9d9"/>
+<text x="185.0" y="1026.7" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">fix needed:</text>
+<text x="185.0" y="1041.7" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work &lt;number&gt;</text>
 </svg>
