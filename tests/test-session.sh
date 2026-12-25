@@ -59,7 +59,8 @@ status security manual planned approved; next "approved" "speckit-tasks"
 status security manual implementing approved
 printf -- '- [x] T1\n- [ ] T2\n- [ ] T3\n' >"$F/tasks.md"; next "tasks open" "2 task(s) open"
 printf -- '- [x] T1\n' >"$F/tasks.md"; next "no review" "code-reviewer"
-echo code-reviewer >"$R/.git/ai-sdlc/reviews-7-x"; next "reviewed" "open the PR"
+echo code-reviewer >"$R/.git/ai-sdlc/reviews-7-x"; next "no tests" "tests"
+echo "tests: none, docs only" >>"$F/status.yaml"; next "reviewed and tested" "open the PR"
 touch "$R/.git/ai-sdlc/pr-7-x"; next "PR open" "/ai-sdlc:handoff"
 status security manual handed-off approved
 hasnt "start: handed off" "in progress" "$(nudge startup)"

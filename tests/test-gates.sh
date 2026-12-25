@@ -70,7 +70,39 @@ pr "PR, reviewed only before the last task" deny
 review ai-sdlc:code-reviewer
 pr "PR, security without security-auditor" deny
 review ai-sdlc:security-auditor
+pr "PR without a tests field" deny
+tests() { status security manual implementing approved; echo "tests: $1" >>"$F/status.yaml"; save; }
+ran() { payload PostToolUse Bash "$1" | jq --argjson r "${2:-{\}}" '.tool_response=$r' | "$S/record-step.sh"; }
+tests none
+pr "PR, tests: none without a reason" deny
+tests "none, docs only"
+pr "PR, tests: none with a reason" allow
+tests "npm test | tail"; ran '{"command":"npm test | tail"}'
+pr "PR, test command that can hide a failure" deny
+tests '"npm test"'
+pr "PR, tests not run" deny
+ran '{"command":"npm test -- one"}'
+pr "PR, a different command run" deny
+ran '{"command":"npm test","run_in_background":true}'
+pr "PR, tests only started in the background" deny
+ran '{"command":"npm test"}' '{"backgroundTaskId":"b1"}'
+pr "PR, tests moved to the background" deny
+echo b >"$R/src/a.ts"; ran '{"command":"npm test"}'; save
+pr "PR, tests run on uncommitted code" deny
+EVENT=PostToolUseFailure; payload "$EVENT" Bash '{"command":"npm test"}' | "$S/record-step.sh"; unset EVENT
+pr "PR, tests failed" deny
+ran '{"command":"npm test"}'
 pr "PR, everything done" allow
+echo note >>"$F/plan.md"; save
+pr "PR, only the spec changed after the tests" allow
+echo c >"$R/src/a.ts"; save
+pr "PR, code changed after the tests" deny
+ran '{"command":"npm test"}'
+pr "PR, tests run again" allow
+status payments manual implementing approved; echo "tests: npm test" >>"$F/status.yaml"; save
+mv "$R/.git/ai-sdlc/reviews-7-x" "$R/r"; echo code-reviewer >"$R/.git/ai-sdlc/reviews-7-x"
+pr "PR, payments without security-auditor" deny
+mv "$R/r" "$R/.git/ai-sdlc/reviews-7-x"
 check "mention of gh pr create in a message" allow gate-steps.sh Bash '{"command":"git commit -m \"run gh pr create\""}'
 
 finish "stop before the PR" allow

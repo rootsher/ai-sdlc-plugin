@@ -247,7 +247,7 @@ for i, (tx, label, agent, is_agent) in enumerate(TASKS):
 svg += [
     label_chip(X_SPEC - 225, FAN_BEND - 14, ["one task = one agent"], size=11),
     rect(X_SPEC - 170, Y_REVIEW, 340, H_REVIEW),
-    text(X_SPEC, Y_REVIEW + 22, "review, PR", size=14),
+    text(X_SPEC, Y_REVIEW + 22, "review, tests, PR", size=14),
     command_text(X_SPEC, Y_REVIEW + 42, "code-reviewer (+ security-auditor)", size=12, fill="#6B5CA5"),
 ]
 
