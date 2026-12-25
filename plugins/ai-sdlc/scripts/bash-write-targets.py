@@ -50,29 +50,40 @@ def simple_command_targets(words):
     return []
 
 
+def resolve(cwd, path):
+    if not path or "$" in path or "`" in path:
+        return None
+    path = os.path.expanduser(path)
+    if cwd is None and not os.path.isabs(path):
+        return None
+    return os.path.normpath(os.path.join(cwd or "/", path))
+
+
 def main():
     cwd = sys.argv[1]
     try:
         words = words_of(sys.stdin.read())
     except ValueError:
         return
-    targets, current, i = [], [], 0
-    while i < len(words):
-        word = words[i]
+    # `cd` moves every later relative path. A directory we can't resolve makes
+    # them unknown (None) until the next absolute cd; don't guess.
+    current, redirected, i = [], [], 0
+    while i <= len(words):
+        word = words[i] if i < len(words) else ";"
         if word in REDIRECTS and i + 1 < len(words):
-            targets.append(words[i + 1])
+            redirected.append(words[i + 1])
             i += 1
         elif word in SEPARATORS:
-            targets += simple_command_targets(current)
-            current = []
+            for target in redirected + simple_command_targets(current):
+                path = resolve(cwd, target)
+                if path:
+                    print(path)
+            if current and current[0] == "cd":
+                cwd = resolve(cwd, current[1]) if len(current) == 2 else None
+            current, redirected = [], []
         else:
             current.append(word)
         i += 1
-    targets += simple_command_targets(current)
-    for target in targets:
-        # An unexpanded variable could point anywhere; don't guess.
-        if target and "$" not in target and "`" not in target:
-            print(os.path.normpath(os.path.join(cwd, os.path.expanduser(target))))
 
 
 main()
