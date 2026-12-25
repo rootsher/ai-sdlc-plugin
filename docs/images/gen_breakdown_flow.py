@@ -298,7 +298,8 @@ for i in range(3):
 
 svg += [
     user_rect(X - 170, Y_WORK, 340, H_WORK),
-    command_text(X, Y_WORK + H_WORK / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;"),
+    command_text(X, Y_WORK + 21, "/ai-sdlc:work #&lt;issue-number&gt;"),
+    text(X, Y_WORK + 39, "in a new session, one per issue", size=12),
 ]
 
 svg.append("</svg>")

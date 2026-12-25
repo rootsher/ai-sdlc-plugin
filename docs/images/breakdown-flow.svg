@@ -66,5 +66,6 @@
 <path d="M 410.0 801 L 410.0 871" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 640.0 801 L 640.0 826 Q 640.0 836 630.0 836 L 420.0 836 Q 410.0 836 410.0 846 L 410.0 871" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="240.0" y="871" width="340" height="50" rx="8" fill="#FDE4E4" stroke="#C62828" stroke-width="2.5"/>
-<text x="410.0" y="901.0" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work #&lt;issue-number&gt;</text>
+<text x="410.0" y="892" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work #&lt;issue-number&gt;</text>
+<text x="410.0" y="910" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">in a new session, one per issue</text>
 </svg>

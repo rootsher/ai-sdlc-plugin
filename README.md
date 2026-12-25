@@ -125,11 +125,11 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 3. **Claude**: proposes N candidate issues - real titles and bodies following [`templates/issue-template.md`](plugins/ai-sdlc/templates/issue-template.md) (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
 4. **You**: confirm, edit, merge, split, add, or drop items.
 5. **Claude**: creates each approved issue with `gh issue create`, reports back every issue number and URL. Nothing is created before step 4's confirmation.
-6. **You, later**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as above, each in its own worktree (see [`CLAUDE.md`, "Working in parallel"](CLAUDE.md#working-in-parallel)).
+6. **You, later**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as above, each in its own new session and worktree (see [`CLAUDE.md`, "Working in parallel"](CLAUDE.md#working-in-parallel)).
 
 `/ai-sdlc:breakdown` only produces issues; it never calls `/ai-sdlc:work` itself. No labels are added, so there's nothing to set up first in the consuming repo. Reasoning: [ADR-0016](docs/adr/0016-breakdown-creates-issues-with-confirmation.md).
 
-![/ai-sdlc:breakdown flow: epic/story discussed in chat or a description of a bigger task pasted, then breakdown proposes issues, you confirm, issues created on GitHub, each later picked up separately by /ai-sdlc:work; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=9)
+![/ai-sdlc:breakdown flow: epic/story discussed in chat or a description of a bigger task pasted, then breakdown proposes issues, you confirm, issues created on GitHub, each later picked up by /ai-sdlc:work in its own new session; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=10)
 
 ## Token cost: negligible
 
