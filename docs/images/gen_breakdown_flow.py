@@ -144,7 +144,7 @@ def user_rect(x, y, w, h, rx=8):
     return rect(x, y, w, h, rx=rx, fill=USER_FILL, stroke=USER_STROKE, sw=2.5)
 
 
-W, H = 900, 865
+W, H = 820, 865  # same width as gen_work_flow.py, so text renders at the same size
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
@@ -236,7 +236,7 @@ svg += [
 # (breakdown.md step 3, README step 4), repeated until the N issues are in
 # their actual final shape, not the first draft.
 svg.append(multiline(
-    190, (Y_PROPBOX_TOP + Y_PROPBOX_BOTTOM) / 2,
+    170, (Y_PROPBOX_TOP + Y_PROPBOX_BOTTOM) / 2,
     ["edit, merge, split,", "add, or drop,", "then re-propose"],
     size=11, fill="#6B5CA5",
 ))
