@@ -117,7 +117,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 `/ai-sdlc:breakdown` only produces issues; it never calls `/ai-sdlc:work` itself. No labels are added, so there's nothing to set up first in the consuming repo. Reasoning: [ADR-0016](docs/adr/0016-breakdown-creates-issues-with-confirmation.md).
 
-![/ai-sdlc:breakdown flow: epic discussed in chat or pasted, then breakdown proposes issues, you confirm, issues created on GitHub, each later picked up separately by /ai-sdlc:work; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=8)
+![/ai-sdlc:breakdown flow: epic/story discussed in chat or a description of a bigger task pasted, then breakdown proposes issues, you confirm, issues created on GitHub, each later picked up separately by /ai-sdlc:work; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=9)
 
 ## Token cost: negligible
 

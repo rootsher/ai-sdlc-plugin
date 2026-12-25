@@ -176,12 +176,15 @@ svg += [
     text(X_LEGEND + 28, 53, "the plugin does it for you", size=12, anchor="start"),
 ]
 
+B, E = '<tspan font-weight="bold">', "</tspan>"
+
 # first the epic itself, then the command that splits it
 svg += [
     user_rect(X - 170, Y_CMD, 340, H_CMD),
     command_text(X, Y_CMD + H_CMD / 2 + 5, "/ai-sdlc:breakdown", size=15),
     user_rect(X - 170, Y_EPIC, 340, H_EPIC),
-    text(X, Y_EPIC + H_EPIC / 2 + 5, "you discuss the epic in chat, or paste it"),
+    text(X, Y_EPIC + 21, f"you {B}discuss{E} an {B}epic/story{E} in chat,"),
+    text(X, Y_EPIC + 40, f"or {B}paste a description{E} of a bigger task"),
     edge(straight(X, Y_EPIC + H_EPIC, X, Y_CMD)),
 ]
 
