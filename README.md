@@ -135,11 +135,11 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 | | Tokens | % of 200k context window |
 |---|---|---|
-| Every session, fixed (22 agents installed) | ~1.8k | 0.9% |
-| `/ai-sdlc:work` firing (priciest command) | ~4k | 2% |
-| `/ai-sdlc:breakdown` firing (before any issues are created) | ~1k to 2k | under 1% |
-| One VoltAgent agent invoked | ~0.8k to 3k | 1.5% at most |
-| `/ai-sdlc:handoff`/`/ai-sdlc:approve`/`/ai-sdlc:status`/`/ai-sdlc:stage-init` | ~0.5k to 0.9k | under 0.5% |
+| Every session, fixed (22 agents installed) | ~1.9k | 1% |
+| `/ai-sdlc:work` firing (priciest command) | ~8k | 4% |
+| `/ai-sdlc:breakdown` firing (before any issues are created) | ~1.3k | under 1% |
+| One VoltAgent agent invoked | ~0.7k to 3k | 1.5% at most |
+| `/ai-sdlc:configure`/`/ai-sdlc:handoff`/`/ai-sdlc:approve`/`/ai-sdlc:status`/`/ai-sdlc:stage-init` | ~0.6k to 1.3k | under 1% |
 
 Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/ai-sdlc:work` runs a week still stay under 2%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
 
