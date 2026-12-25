@@ -25,15 +25,6 @@ A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, review
 
 Never used Claude or Claude Code before? See the [wiki](https://github.com/rootsher/ai-sdlc-plugin/wiki) for a beginner walkthrough.
 
-## What it provides
-
-| Need | Source | Location |
-|---|---|---|
-| Spec, plan, tasks, implement | [spec-kit](https://github.com/github/spec-kit) (CLI, MIT) | installed in the consuming repo |
-| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 22 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
-| Issues, pull requests | `gh` CLI, authenticated | used by `/ai-sdlc:work` |
-| Approval gate, `/ai-sdlc:configure`, `/ai-sdlc:work`, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
-
 ## Install (once per repo)
 
 ```bash
@@ -170,6 +161,15 @@ Checked automatically every session: warns at session start (doesn't block, Clau
 | Python 3.11+ | `sudo apt install python3` | `sudo dnf install python3` |
 | `uv` | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | same |
 | `jq` (needed by the `/ai-sdlc:work` approval-gate hook itself) | `sudo apt install jq` | `sudo dnf install jq` |
+
+## What it provides
+
+| Need | Source | Location |
+|---|---|---|
+| Spec, plan, tasks, implement | [spec-kit](https://github.com/github/spec-kit) (CLI, MIT) | installed in the consuming repo |
+| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 22 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
+| Issues, pull requests | `gh` CLI, authenticated | used by `/ai-sdlc:work` |
+| Approval gate, `/ai-sdlc:configure`, `/ai-sdlc:work`, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
 
 ## Versioning
 
