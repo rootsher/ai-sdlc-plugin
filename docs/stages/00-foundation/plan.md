@@ -34,6 +34,17 @@ ai-sdlc-plugin/
         react-specialist.md       # subagent_type: react-specialist
         nextjs-developer.md       # subagent_type: nextjs-developer
         node-specialist.md        # subagent_type: node-specialist
+        cloud-architect.md        # subagent_type: cloud-architect
+        azure-infra-engineer.md   # subagent_type: azure-infra-engineer
+        terraform-engineer.md     # subagent_type: terraform-engineer
+        kubernetes-specialist.md  # subagent_type: kubernetes-specialist
+        network-engineer.md       # subagent_type: network-engineer
+        security-engineer.md      # subagent_type: security-engineer
+        sre-engineer.md           # subagent_type: sre-engineer
+        docker-expert.md          # subagent_type: docker-expert
+        platform-engineer.md      # subagent_type: platform-engineer
+        production-debugger.md    # subagent_type: production-debugger
+        incident-responder.md     # subagent_type: incident-responder
       commands/
         work.md          # /work <issue>, drives the whole flow, includes the delegation table
         stage-init.md     # /stage-init, creates status.yaml for a new specification

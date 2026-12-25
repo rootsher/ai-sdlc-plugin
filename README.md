@@ -14,18 +14,18 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 | Need | Source | Location |
 |---|---|---|
 | Spec, plan, tasks, implement | [spec-kit](https://github.com/github/spec-kit) (CLI, MIT) | installed in the consuming repo |
-| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 12 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
+| Executor subagents | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) (MIT), 23 roles | [`plugins/ai-sdlc/agents/`](plugins/ai-sdlc/agents/) |
 | Issues, pull requests | `gh` CLI, authenticated | used by `/ai-sdlc:work` |
 | Approval gate, `/ai-sdlc:configure`, `/ai-sdlc:work`, `/ai-sdlc:status`, `/ai-sdlc:handoff`, `/ai-sdlc:breakdown` | ours, nothing off the shelf does this | [`plugins/ai-sdlc/commands/`](plugins/ai-sdlc/commands/) |
 
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.12.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.13.0 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.12.0` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.13.0` above goes stale on its own).
 
 **Required next, once, inside a `claude` session:**
 
@@ -55,12 +55,13 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 
 ## Agents
 
+### Application and review
+
 <table>
 <thead>
 <tr><th>File</th><th><code>subagent_type</code></th><th>Role</th></tr>
 </thead>
 <tbody>
-<tr><td><a href="plugins/ai-sdlc/agents/devops.md"><code>devops.md</code></a></td><td><code>devops-engineer</code></td><td>Terraform, Ansible, Docker, Coolify</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/architect.md"><code>architect.md</code></a></td><td><code>architect-reviewer</code></td><td>module boundaries, contracts</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security, permissions, IaC</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/qa.md"><code>qa.md</code></a></td><td><code>qa-expert</code></td><td>tests, regressions</td></tr>
@@ -75,6 +76,48 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 <tr><td><a href="plugins/ai-sdlc/agents/node-specialist.md"><code>node-specialist.md</code></a></td><td><code>node-specialist</code></td><td>Node.js backends, APIs, CLIs</td></tr>
 </tbody>
 </table>
+
+### Infrastructure
+
+Cloud, on-premise, bare metal and security. Ignore if your project has no infrastructure of its own.
+
+<table>
+<thead>
+<tr><th>File</th><th><code>subagent_type</code></th><th>Role</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="plugins/ai-sdlc/agents/devops.md"><code>devops.md</code></a></td><td><code>devops-engineer</code></td><td>CI/CD, Ansible, Coolify, VM and bare-metal provisioning</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/cloud-architect.md"><code>cloud-architect.md</code></a></td><td><code>cloud-architect</code></td><td>cloud and hybrid design: landing zones, migration, disaster recovery, cost</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/azure-infra-engineer.md"><code>azure-infra-engineer.md</code></a></td><td><code>azure-infra-engineer</code></td><td>Azure specifics: Bicep/ARM, Entra ID, Azure Policy, PowerShell Az</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/terraform-engineer.md"><code>terraform-engineer.md</code></a></td><td><code>terraform-engineer</code></td><td>Terraform modules, state, environments, any cloud</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/docker-expert.md"><code>docker-expert.md</code></a></td><td><code>docker-expert</code></td><td>images, Compose, registries, image security</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/kubernetes-specialist.md"><code>kubernetes-specialist.md</code></a></td><td><code>kubernetes-specialist</code></td><td>clusters and workloads, managed or self-hosted, Helm, GitOps</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/network-engineer.md"><code>network-engineer.md</code></a></td><td><code>network-engineer</code></td><td>cloud, on-premise and hybrid networks: routing, VPN, DNS, firewalls, load balancing</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/security-engineer.md"><code>security-engineer.md</code></a></td><td><code>security-engineer</code></td><td>building security controls: hardening, secrets, IAM, scanning in CI</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/platform-engineer.md"><code>platform-engineer.md</code></a></td><td><code>platform-engineer</code></td><td>internal developer platform: self-service, templates, service catalog</td></tr>
+</tbody>
+</table>
+
+`security-engineer` builds controls; `security-auditor` above only reviews, read-only. VoltAgent has no bare-metal specialist, so that work goes to `devops-engineer`.
+
+### Observability and incidents
+
+Knowing how a running system behaves, and what to do when it breaks.
+
+<table>
+<thead>
+<tr><th>File</th><th><code>subagent_type</code></th><th>Role</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="plugins/ai-sdlc/agents/sre-engineer.md"><code>sre-engineer.md</code></a></td><td><code>sre-engineer</code></td><td>SLOs, metrics, logs, traces, dashboards, alerting, capacity, outage runbooks, on-call, postmortems</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/production-debugger.md"><code>production-debugger.md</code></a></td><td><code>production-debugger</code></td><td>finding the cause of a production error from logs, traces and code, read-only</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/incident-responder.md"><code>incident-responder.md</code></a></td><td><code>incident-responder</code></td><td>security breaches: containment, evidence, recovery</td></tr>
+</tbody>
+</table>
+
+These agents work on what you give them (pasted logs, exports, files in the repo); the plugin connects to no monitoring system.
+
+### Routing and other specialists
 
 Task to agent routing: table in [`commands/work.md`](plugins/ai-sdlc/commands/work.md) (the copy that actually ships). License attribution: [`docs/THIRD_PARTY_LICENSES.md`](docs/THIRD_PARTY_LICENSES.md).
 
@@ -123,10 +166,10 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 | | Tokens | % of 200k context window |
 |---|---|---|
-| Every session, fixed (12 agents installed) | ~1k | 0.5% |
-| `/ai-sdlc:work` firing (priciest command) | ~3.7k | 1.9% |
+| Every session, fixed (23 agents installed) | ~2k | 1% |
+| `/ai-sdlc:work` firing (priciest command) | ~4k | 2% |
 | `/ai-sdlc:breakdown` firing (before any issues are created) | ~1k to 2k | under 1% |
-| One VoltAgent agent invoked | ~1.4k to 2.7k | under 1.4% |
+| One VoltAgent agent invoked | ~0.8k to 3k | 1.5% at most |
 | `/ai-sdlc:handoff`/`/ai-sdlc:approve`/`/ai-sdlc:status`/`/ai-sdlc:stage-init` | ~0.5k to 0.9k | under 0.5% |
 
 Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/ai-sdlc:work` runs a week still stay under 2%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
@@ -149,7 +192,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.12.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.13.0" }
 }}}
 ```
 
