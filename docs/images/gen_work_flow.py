@@ -164,10 +164,12 @@ svg += [
 # spec, then plan
 svg += [
     rect(X_SPEC - 90, Y_SPEC, 180, H_SPEC),
-    text(X_SPEC, Y_SPEC + H_SPEC / 2 + 5, "spec"),
+    text(X_SPEC, Y_SPEC + 21, "spec"),
+    command_text(X_SPEC, Y_SPEC + 40, "/speckit.specify", size=12, fill="#6B5CA5"),
     edge(straight(X_SPEC, Y_WORK + H_WORK, X_SPEC, Y_SPEC)),
     rect(X_SPEC - 90, Y_PLAN, 180, H_PLAN),
-    text(X_SPEC, Y_PLAN + H_PLAN / 2 + 5, "plan"),
+    text(X_SPEC, Y_PLAN + 21, "plan"),
+    command_text(X_SPEC, Y_PLAN + 40, "/speckit.plan", size=12, fill="#6B5CA5"),
     edge(straight(X_SPEC, Y_SPEC + H_SPEC, X_SPEC, Y_PLAN)),
 ]
 
@@ -175,7 +177,8 @@ svg += [
 X_ASK, W_ASK = 590, 160
 svg += [
     user_rect(X_ASK, Y_SPEC, W_ASK, H_SPEC),
-    text(X_ASK + W_ASK / 2, Y_SPEC + H_SPEC / 2 + 5, "you answer questions"),
+    text(X_ASK + W_ASK / 2, Y_SPEC + 21, "you answer questions"),
+    command_text(X_ASK + W_ASK / 2, Y_SPEC + 40, "/speckit.clarify", size=12, fill="#6B5CA5"),
     edge(straight(X_SPEC + 90, Y_SPEC + 17, X_ASK, Y_SPEC + 17)),
     edge(straight(X_ASK, Y_SPEC + 35, X_SPEC + 90, Y_SPEC + 35)),
     text((X_SPEC + 90 + X_ASK) / 2, Y_SPEC + 10, "if unclear", size=12),

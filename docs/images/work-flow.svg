@@ -15,13 +15,16 @@
 <text x="410.0" y="45" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a2e">/ai-sdlc:work</text>
 <text x="410.0" y="66" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#1a1a2e">#&lt;issue-number&gt; or &lt;description&gt;</text>
 <rect x="320.0" y="125" width="180" height="50" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="410.0" y="155.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">spec</text>
+<text x="410.0" y="146" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">spec</text>
+<text x="410.0" y="165" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">/speckit.specify</text>
 <path d="M 410.0 80 L 410.0 125" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="320.0" y="220" width="180" height="50" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="410.0" y="250.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">plan</text>
+<text x="410.0" y="241" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">plan</text>
+<text x="410.0" y="260" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">/speckit.plan</text>
 <path d="M 410.0 175 L 410.0 220" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <rect x="590" y="125" width="160" height="50" rx="8" fill="#FDE4E4" stroke="#C62828" stroke-width="2.5"/>
-<text x="670.0" y="155.0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">you answer questions</text>
+<text x="670.0" y="146" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#1a1a2e">you answer questions</text>
+<text x="670.0" y="165" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#6B5CA5">/speckit.clarify</text>
 <path d="M 500.0 142 L 590 142" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <path d="M 590 160 L 500.0 160" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>
 <text x="545.0" y="135" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">if unclear</text>
