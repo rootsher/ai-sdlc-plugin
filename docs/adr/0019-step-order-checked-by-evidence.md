@@ -28,7 +28,7 @@ Keep the prose, and refuse the next step while an earlier one has left no eviden
 
 A review counts once all tasks are ticked. Fixes made after it don't void it: requiring a fresh review after every fix might never converge.
 
-The plan gate now treats a critical category as needing approval whatever `mode` says, covers common shell writes, and in a `/ai-sdlc:work` session treats a missing `status.yaml` as pending.
+The plan gate now treats a critical category as needing approval whatever `mode` says, covers common shell writes, and in a `/ai-sdlc:work` session treats a missing `status.yaml` or `tasks.md` as "implementation has not started".
 
 Approval itself is checked too. `record-approval.sh` (`UserPromptSubmit`) notes when the user's own message is `/ai-sdlc:approve` or a short unconditional yes, together with the hash of the `plan.md` it refers to. `gate-approval.sh` refuses to write `approved` without that note. The next message replaces it, and a changed plan needs a new yes. The list of yes-words is short and only Polish and English; anyone else, or anyone phrasing it differently, types the command.
 
@@ -43,3 +43,5 @@ The hooks prove a step happened, not that it was done well. Some things stay pro
 The shell check is a net, not a sandbox: a script that writes files itself is not seen. A model set on faking evidence (ticking an unfinished task) still can; `work.md` forbids it.
 
 `work.md` and the hooks now describe the same transitions, so a change to one needs the other. `tests/run.sh` covers the hooks and runs in CI.
+
+Model behaviour has no automated test, on purpose: it would mean running real sessions, which use up the owner's own plan. The built-in `claude plugin eval` has the same cost, and its sandbox (2.1.358, on Linux) masks `git`, without which `/ai-sdlc:work` can't run anyway. The tests stay free: no model, no network.

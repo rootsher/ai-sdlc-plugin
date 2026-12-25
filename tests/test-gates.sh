@@ -57,9 +57,15 @@ skill "tasks, security with mode auto" deny speckit-tasks
 status security auto handed-off pending
 edit "old handed-off feature" allow "$R/src/a.ts"
 status feature auto planned pending; save
-edit "feature with mode auto" allow "$R/src/a.ts"
+edit "mode auto, no tasks yet, in /work" deny "$R/src/a.ts"
+rm "$R/.git/ai-sdlc/work-s1"
+edit "mode auto, no tasks yet, outside /work" allow "$R/src/a.ts"
+work_session
+printf -- '- [ ] T1\n' >"$F/tasks.md"
+edit "mode auto, tasks written" allow "$R/src/a.ts"
 status security manual planned approved; save
 edit "approved" allow "$R/src/a.ts"
+rm "$F/tasks.md"; save
 skill "tasks, approved" allow speckit-tasks
 
 printf -- '- [x] T1\n- [ ] T2\n' >"$F/tasks.md"

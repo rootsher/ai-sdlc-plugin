@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs every tests/test-*.sh in parallel; prints only failures and totals.
-# No model, no network. For real /ai-sdlc:work sessions see live.sh.
+# No model, no network, no cost.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 out=$(mktemp -d); trap 'rm -rf "$out"' EXIT

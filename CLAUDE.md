@@ -26,7 +26,7 @@ This is also enforced mechanically, not only by this instruction: `plugins/ai-sd
 
 ## Step order: checked by evidence
 
-`gate-steps.sh`, `record-step.sh` and `gate-finish.sh` refuse the next `/ai-sdlc:work` step while an earlier one left no evidence (ADR-0019). Changing a step in `commands/work.md` that a hook checks means changing the hook and its test in `tests/` with it. Run `tests/run.sh` after any change under `plugins/ai-sdlc/`; CI runs it too.
+`gate-steps.sh`, `record-step.sh` and `gate-finish.sh` refuse the next `/ai-sdlc:work` step while an earlier one left no evidence (ADR-0019). Changing a step in `commands/work.md` that a hook checks means changing the hook and its test in `tests/` with it. Run `tests/run.sh` after any change under `plugins/ai-sdlc/`; CI runs it too. Tests never start a model session: that uses up the owner's plan.
 
 ## The configure gate: nothing else starts before it
 

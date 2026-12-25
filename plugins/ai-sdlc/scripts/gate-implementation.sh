@@ -31,14 +31,20 @@ for status_file in "$root"/specs/*/status.yaml; do
 done
 
 # In a /ai-sdlc:work session, a spec folder on this branch with no status.yaml
-# means the step that creates it was skipped, which would otherwise leave no
-# gate at all. Outside /ai-sdlc:work that is just raw spec-kit: not our business.
+# or no tasks.md means a step before implementation was skipped, which would
+# otherwise leave no gate at all. Outside /ai-sdlc:work that is just raw spec-kit: not our business.
 session=$(printf '%s' "$input" | jq -r '.session_id // ""' 2>/dev/null || echo "")
 state=$(state_dir "$root") || state=""
 active=$(active_features "$root")
 if [ -n "$state" ] && [ -n "$session" ] && [ -f "$state/work-$session" ]; then
   while IFS= read -r feature; do
-    [ -n "$feature" ] && [ ! -f "$feature/status.yaml" ] && pending+=("$feature")
+    [ -n "$feature" ] || continue
+    if [ ! -f "$feature/status.yaml" ]; then
+      pending+=("$feature")
+    elif ! plan_pending "$feature/status.yaml" && [ ! -f "$feature/tasks.md" ] &&
+         [ "$(status_field "$feature/status.yaml" stage)" != handed-off ]; then
+      pending+=("$feature")
+    fi
   done <<<"$active"
 fi
 
@@ -75,7 +81,9 @@ while IFS= read -r target; do
     "$root"/*) ;;
     *) continue ;;
   esac
-  if [ -f "$feature/status.yaml" ]; then
+  if [ -f "$feature/status.yaml" ] && ! plan_pending "$feature/status.yaml"; then
+    deny_tool "'$name' has no tasks.md yet, so implementation has not started. Next step: $(next_step "$root" "$feature"). Until then edit only specs/$name/. (ADR-0019)"
+  elif [ -f "$feature/status.yaml" ]; then
     deny_tool "'$name' has a plan pending approval. Run '/ai-sdlc:approve' before editing files outside specs/$name/. (ADR-0005, ADR-0010)"
   else
     deny_tool "'$name' has no status.yaml, so its approval gate was never set. Run /ai-sdlc:stage-init before editing files outside specs/$name/. (ADR-0019)"
