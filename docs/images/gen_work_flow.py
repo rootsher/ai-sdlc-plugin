@@ -78,11 +78,11 @@ def diamond(cx, cy, hw, hh, fill="white", stroke="#1a1a2e", sw=1.5):
     return f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
 
 
-def label_chip(cx, cy, lines, size=12, pad_x=8, pad_y=4, lh=15, bold_last=False, fill="#d9d9d9"):
+def label_chip(cx, cy, lines, size=12, pad_x=8, pad_y=4, lh=15, bold_last=False):
     w = max(visible_len(l) for l in lines) * (size * 0.62) + pad_x * 2
     h = len(lines) * lh + pad_y * 2
     x, y = cx - w / 2, cy - h / 2
-    body = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{fill}"/>\n'
+    body = f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="#d9d9d9"/>\n'
     if bold_last:
         n = len(lines)
         start = cy - (n - 1) * lh / 2
@@ -97,10 +97,9 @@ def label_chip(cx, cy, lines, size=12, pad_x=8, pad_y=4, lh=15, bold_last=False,
     return body + multiline(cx, cy, lines, size=size, lh=lh)
 
 
-def edge(d, dashed=False, user=False):
+def edge(d, dashed=False):
     dash = ' stroke-dasharray="6,4"' if dashed else ""
-    color, marker = (USER_STROKE, "arrow-user") if user else ("#1a1a2e", "arrow")
-    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.5"{dash} marker-end="url(#{marker})"/>'
+    return f'<path d="{d}" fill="none" stroke="#1a1a2e" stroke-width="1.5"{dash} marker-end="url(#arrow)"/>'
 
 
 # Red: the user writes or decides something. Purple (rect's default): the
@@ -112,7 +111,7 @@ def user_rect(x, y, w, h):
     return rect(x, y, w, h, fill=USER_FILL, stroke=USER_STROKE, sw=2.5)
 
 
-W, H = 820, 1150
+W, H = 820, 1055
 H_LEGEND = 60  # strip above y=0
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-H_LEGEND} {W} {H + H_LEGEND}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
@@ -121,28 +120,23 @@ svg = [
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
     <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a2e"/>
   </marker>
-  <marker id="arrow-user" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-    <path d="M 0 0 L 10 5 L 0 10 z" fill="#C62828"/>
-  </marker>
 </defs>''',
 ]
 
-Y_ENTRY, H_ENTRY = 20, 50
-Y_WORKBOX, H_WORKBOX = 110, 160
-Y_WORKNODE, H_WORKNODE = 150, 50
-Y_SPEC, H_SPEC = 320, 50
-Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = 445, 95, 45
-Y_GATE, H_GATE = 560, 50
+Y_WORK, H_WORK = 20, 60
+Y_SPEC, H_SPEC = 125, 50
+Y_PLAN, H_PLAN = 220, 50
+Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = 350, 95, 45
+Y_GATE, H_GATE = 465, 50
 # implementation group: tasks.md fans out into tasks, each delegated to an agent
-Y_IMPLBOX = 645
-Y_IMPL, H_IMPL = 680, 46          # tasks.md node (both gate branches enter here)
-Y_TASK, H_TASK = 785, 56          # one box per task, agent named inside
-Y_REVIEW, H_REVIEW = 895, 56     # review + PR
+Y_IMPLBOX = 550
+Y_IMPL, H_IMPL = 585, 46          # tasks.md node (both gate branches enter here)
+Y_TASK, H_TASK = 690, 56          # one box per task, agent named inside
+Y_REVIEW, H_REVIEW = 800, 56     # review + PR
 H_IMPLBOX = Y_REVIEW + H_REVIEW + 22 - Y_IMPLBOX
-Y_HANDOFF, H_HANDOFF = 985, 50
-Y_PR, H_PR = 1075, 50
+Y_HANDOFF, H_HANDOFF = 890, 50
+Y_PR, H_PR = 980, 50
 
-X_ISSUE, X_DESC = 195, 600
 X_SPEC = W / 2
 
 # legend
@@ -153,32 +147,22 @@ svg += [
     text(460, -27, "the plugin does it for you", size=13, anchor="start"),
 ]
 
-# Entry nodes
+# the one entry point: an issue or a description
+W_WORK = 340
 svg += [
-    user_rect(X_ISSUE - 150, Y_ENTRY, 300, H_ENTRY),
-    text(X_ISSUE, Y_ENTRY + H_ENTRY / 2 + 5, "GitHub issue #&lt;issue-number&gt;"),
-    user_rect(X_DESC - 150, Y_ENTRY, 300, H_ENTRY),
-    text(X_DESC, Y_ENTRY + H_ENTRY / 2 + 5, "&lt;description&gt;, no issue"),
+    user_rect(X_SPEC - W_WORK / 2, Y_WORK, W_WORK, H_WORK),
+    command_text(X_SPEC, Y_WORK + 25, "/ai-sdlc:work", size=15),
+    text(X_SPEC, Y_WORK + 46, "#&lt;issue-number&gt; or &lt;description&gt;", size=13),
 ]
 
-# /work group box
-svg += [
-    f'<rect x="20" y="{Y_WORKBOX}" width="{W - 40}" height="{H_WORKBOX}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
-    command_text(W / 2, Y_WORKBOX + 20, "/ai-sdlc:work", size=13, fill="#555"),
-    user_rect(X_ISSUE - 140, Y_WORKNODE, 280, H_WORKNODE),
-    command_text(X_ISSUE, Y_WORKNODE + H_WORKNODE / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;"),
-    user_rect(X_DESC - 140, Y_WORKNODE, 280, H_WORKNODE),
-    command_text(X_DESC, Y_WORKNODE + H_WORKNODE / 2 + 5, "/ai-sdlc:work &lt;description&gt;"),
-    edge(straight(X_ISSUE, Y_ENTRY + H_ENTRY, X_ISSUE, Y_WORKNODE)),
-    edge(straight(X_DESC, Y_ENTRY + H_ENTRY, X_DESC, Y_WORKNODE)),
-]
-
-# spec + plan
+# spec, then plan
 svg += [
     rect(X_SPEC - 90, Y_SPEC, 180, H_SPEC),
-    text(X_SPEC, Y_SPEC + H_SPEC / 2 + 5, "spec + plan"),
-    edge(elbow_v_then_h(X_ISSUE, Y_WORKNODE + H_WORKNODE, X_SPEC - 25, Y_SPEC)),
-    edge(elbow_v_then_h(X_DESC, Y_WORKNODE + H_WORKNODE, X_SPEC + 25, Y_SPEC)),
+    text(X_SPEC, Y_SPEC + H_SPEC / 2 + 5, "spec"),
+    edge(straight(X_SPEC, Y_WORK + H_WORK, X_SPEC, Y_SPEC)),
+    rect(X_SPEC - 90, Y_PLAN, 180, H_PLAN),
+    text(X_SPEC, Y_PLAN + H_PLAN / 2 + 5, "plan"),
+    edge(straight(X_SPEC, Y_SPEC + H_SPEC, X_SPEC, Y_PLAN)),
 ]
 
 # clarification loop: only when something in the spec is unclear
@@ -187,7 +171,7 @@ svg += [
     user_rect(X_ASK, Y_SPEC, W_ASK, H_SPEC),
     text(X_ASK + W_ASK / 2, Y_SPEC + H_SPEC / 2 + 5, "you answer questions"),
     edge(straight(X_SPEC + 90, Y_SPEC + 17, X_ASK, Y_SPEC + 17)),
-    edge(straight(X_ASK, Y_SPEC + 35, X_SPEC + 90, Y_SPEC + 35), user=True),
+    edge(straight(X_ASK, Y_SPEC + 35, X_SPEC + 90, Y_SPEC + 35)),
     text((X_SPEC + 90 + X_ASK) / 2, Y_SPEC + 10, "if unclear", size=12),
 ]
 
@@ -195,7 +179,7 @@ svg += [
 svg += [
     diamond(X_SPEC, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND, fill="#ECECFF", stroke="#6B5CA5"),
     text(X_SPEC, Y_DIAMOND_C + 5, "critical or large?", size=13, weight="bold"),
-    edge(straight(X_SPEC, Y_SPEC + H_SPEC, X_SPEC, Y_DIAMOND_C - HH_DIAMOND)),
+    edge(straight(X_SPEC, Y_PLAN + H_PLAN, X_SPEC, Y_DIAMOND_C - HH_DIAMOND)),
 ]
 
 # yes/no branches: leave the diamond exactly on its boundary (t fraction along
@@ -261,41 +245,21 @@ svg += [
     edge(straight(X_SPEC, Y_HANDOFF + H_HANDOFF, X_SPEC, Y_PR)),
 ]
 
-# loop-backs: exit left/right of the PR box, out to the margins, back in from
-# BELOW the matching /work box (consistent with every other connection in the
-# diagram being vertical), offset from that box's existing bottom exit line
-# so the two don't overlap.
-LEFT_X, RIGHT_X = 50, W - 50
-PR_LEFT, PR_RIGHT = X_SPEC - 90, X_SPEC + 90
-PR_MIDY = Y_PR + H_PR / 2
-WORKNODE_BOTTOM = Y_WORKNODE + H_WORKNODE
-ENTRY_Y = WORKNODE_BOTTOM + 30
-X_ISSUE_ENTRY = X_ISSUE - 90
-X_DESC_ENTRY = X_DESC + 90
-
-d_issue = (
+# loop-back: out of the PR box to the left margin, up, and into the side of the
+# entry box. A bare number resumes both an issue and a local spec.
+LEFT_X = 50
+PR_LEFT, PR_MIDY = X_SPEC - 90, Y_PR + H_PR / 2
+WORK_LEFT, WORK_MIDY = X_SPEC - W_WORK / 2, Y_WORK + H_WORK / 2
+d_fix = (
     f"M {PR_LEFT} {PR_MIDY} L {LEFT_X + R} {PR_MIDY} "
     f"Q {LEFT_X} {PR_MIDY} {LEFT_X} {PR_MIDY - R} "
-    f"L {LEFT_X} {ENTRY_Y + R} "
-    f"Q {LEFT_X} {ENTRY_Y} {LEFT_X + R} {ENTRY_Y} "
-    f"L {X_ISSUE_ENTRY - R} {ENTRY_Y} "
-    f"Q {X_ISSUE_ENTRY} {ENTRY_Y} {X_ISSUE_ENTRY} {ENTRY_Y - R} "
-    f"L {X_ISSUE_ENTRY} {WORKNODE_BOTTOM}"
-)
-d_desc = (
-    f"M {PR_RIGHT} {PR_MIDY} L {RIGHT_X - R} {PR_MIDY} "
-    f"Q {RIGHT_X} {PR_MIDY} {RIGHT_X} {PR_MIDY - R} "
-    f"L {RIGHT_X} {ENTRY_Y + R} "
-    f"Q {RIGHT_X} {ENTRY_Y} {RIGHT_X - R} {ENTRY_Y} "
-    f"L {X_DESC_ENTRY + R} {ENTRY_Y} "
-    f"Q {X_DESC_ENTRY} {ENTRY_Y} {X_DESC_ENTRY} {ENTRY_Y - R} "
-    f"L {X_DESC_ENTRY} {WORKNODE_BOTTOM}"
+    f"L {LEFT_X} {WORK_MIDY + R} "
+    f"Q {LEFT_X} {WORK_MIDY} {LEFT_X + R} {WORK_MIDY} "
+    f"L {WORK_LEFT} {WORK_MIDY}"
 )
 svg += [
-    edge(d_issue, dashed=True, user=True),
-    edge(d_desc, dashed=True, user=True),
-    label_chip((PR_LEFT + LEFT_X) / 2, PR_MIDY, ["fix needed:", "/ai-sdlc:work #&lt;issue-number&gt;"], bold_last=True, fill=USER_FILL),
-    label_chip((PR_RIGHT + RIGHT_X) / 2, PR_MIDY, ["fix needed:", "/ai-sdlc:work &lt;folder-number&gt;"], bold_last=True, fill=USER_FILL),
+    edge(d_fix, dashed=True),
+    label_chip((PR_LEFT + LEFT_X) / 2, PR_MIDY, ["fix needed:", "/ai-sdlc:work &lt;number&gt;"], bold_last=True),
 ]
 
 svg.append("</svg>")
