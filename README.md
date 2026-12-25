@@ -61,7 +61,6 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 </thead>
 <tbody>
 <tr><td><a href="plugins/ai-sdlc/agents/architect.md"><code>architect.md</code></a></td><td><code>architect-reviewer</code></td><td>module boundaries, contracts</td></tr>
-<tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security, permissions, IaC</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/qa.md"><code>qa.md</code></a></td><td><code>qa-expert</code></td><td>tests, regressions</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/database.md"><code>database.md</code></a></td><td><code>postgres-pro</code></td><td>PostgreSQL, migrations, concurrency</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/code-reviewer.md"><code>code-reviewer.md</code></a></td><td><code>code-reviewer</code></td><td>diff review</td></tr>
@@ -72,7 +71,7 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 <tr><td><a href="plugins/ai-sdlc/agents/react-specialist.md"><code>react-specialist.md</code></a></td><td><code>react-specialist</code></td><td>React 18+, performance, state management</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/nextjs-developer.md"><code>nextjs-developer.md</code></a></td><td><code>nextjs-developer</code></td><td>Next.js 14+, App Router, server components</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/node-specialist.md"><code>node-specialist.md</code></a></td><td><code>node-specialist</code></td><td>Node.js backends, APIs, CLIs</td></tr>
-<tr><td colspan="3" align="center"><strong>Infrastructure</strong> (cloud, on-premise, bare metal, security; ignore if your project has none of its own)</td></tr>
+<tr><td colspan="3" align="center"><strong>Infrastructure</strong> (cloud, on-premise, bare metal; ignore if your project has none of its own)</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/devops.md"><code>devops.md</code></a></td><td><code>devops-engineer</code></td><td>CI/CD, Ansible, Coolify, VM and bare-metal provisioning</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/cloud-architect.md"><code>cloud-architect.md</code></a></td><td><code>cloud-architect</code></td><td>cloud and hybrid design: landing zones, migration, disaster recovery, cost</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/azure-infra-engineer.md"><code>azure-infra-engineer.md</code></a></td><td><code>azure-infra-engineer</code></td><td>Azure specifics: Bicep/ARM, Entra ID, Azure Policy, PowerShell Az</td></tr>
@@ -80,16 +79,17 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 <tr><td><a href="plugins/ai-sdlc/agents/docker-expert.md"><code>docker-expert.md</code></a></td><td><code>docker-expert</code></td><td>images, Compose, registries, image security</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/kubernetes-specialist.md"><code>kubernetes-specialist.md</code></a></td><td><code>kubernetes-specialist</code></td><td>clusters and workloads, managed or self-hosted, Helm, GitOps</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/network-engineer.md"><code>network-engineer.md</code></a></td><td><code>network-engineer</code></td><td>cloud, on-premise and hybrid networks: routing, VPN, DNS, firewalls, load balancing</td></tr>
-<tr><td><a href="plugins/ai-sdlc/agents/security-engineer.md"><code>security-engineer.md</code></a></td><td><code>security-engineer</code></td><td>building security controls: hardening, secrets, IAM, scanning in CI</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/platform-engineer.md"><code>platform-engineer.md</code></a></td><td><code>platform-engineer</code></td><td>internal developer platform: self-service, templates, service catalog</td></tr>
-<tr><td colspan="3" align="center"><strong>Observability and incidents</strong> (how a running system behaves, and what to do when it breaks)</td></tr>
+<tr><td colspan="3" align="center"><strong>Security, observability and incidents</strong> (protecting a system, seeing how it behaves, and what to do when it breaks)</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/security-engineer.md"><code>security-engineer.md</code></a></td><td><code>security-engineer</code></td><td>building security controls: hardening, secrets, IAM, scanning in CI</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security, permissions, IaC</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/sre-engineer.md"><code>sre-engineer.md</code></a></td><td><code>sre-engineer</code></td><td>SLOs, metrics, logs, traces, dashboards, alerting, capacity, outage runbooks, on-call, postmortems</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/production-debugger.md"><code>production-debugger.md</code></a></td><td><code>production-debugger</code></td><td>finding the cause of a production error from logs, traces and code, read-only</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/incident-responder.md"><code>incident-responder.md</code></a></td><td><code>incident-responder</code></td><td>security breaches: containment, evidence, recovery</td></tr>
 </tbody>
 </table>
 
-`security-engineer` builds controls; `security-auditor` only reviews, read-only. VoltAgent has no bare-metal specialist, so that work goes to `devops-engineer`. The observability and incident agents work on what you give them (pasted logs, exports, files in the repo); the plugin connects to no monitoring system.
+`security-engineer` builds controls; `security-auditor` only reviews, read-only. VoltAgent has no bare-metal specialist, so that work goes to `devops-engineer`. `sre-engineer`, `production-debugger` and `incident-responder` work on what you give them (pasted logs, exports, files in the repo); the plugin connects to no monitoring system.
 
 Task to agent routing: table in [`commands/work.md`](plugins/ai-sdlc/commands/work.md) (the copy that actually ships). License attribution: [`docs/THIRD_PARTY_LICENSES.md`](docs/THIRD_PARTY_LICENSES.md).
 
