@@ -107,15 +107,14 @@ def edge(d, dashed=False):
 USER_FILL, USER_STROKE = "#FDE4E4", "#C62828"
 
 
-def user_rect(x, y, w, h):
-    return rect(x, y, w, h, fill=USER_FILL, stroke=USER_STROKE, sw=2.5)
+def user_rect(x, y, w, h, rx=8):
+    return rect(x, y, w, h, rx=rx, fill=USER_FILL, stroke=USER_STROKE, sw=2.5)
 
 
 W, H = 820, 1055
-H_LEGEND = 60  # strip above y=0
 svg = [
-    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-H_LEGEND} {W} {H + H_LEGEND}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
-    f'<rect x="0" y="{-H_LEGEND}" width="{W}" height="{H + H_LEGEND}" fill="white"/>',
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
+    f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
     '''<defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
     <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a2e"/>
@@ -139,12 +138,13 @@ Y_PR, H_PR = 980, 50
 
 X_SPEC = W / 2
 
-# legend
+# legend, top right, beside the entry box
+X_LEGEND = W - 185
 svg += [
-    user_rect(195, -42, 30, 20),
-    text(235, -27, "you write or decide", size=13, anchor="start"),
-    rect(420, -42, 30, 20, rx=5),
-    text(460, -27, "the plugin does it for you", size=13, anchor="start"),
+    user_rect(X_LEGEND, 20, 20, 14, rx=4),
+    text(X_LEGEND + 28, 31, "you write or decide", size=12, anchor="start"),
+    rect(X_LEGEND, 42, 20, 14, rx=4),
+    text(X_LEGEND + 28, 53, "the plugin does it for you", size=12, anchor="start"),
 ]
 
 # the one entry point: an issue or a description

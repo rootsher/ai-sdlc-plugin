@@ -46,7 +46,7 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 6. **Claude**: runs `/ai-sdlc:handoff` automatically, commits and pushes it into the PR.
 7. **You, later**: same command to resume, `/ai-sdlc:work #<issue-number>` (issue) or `/ai-sdlc:work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
-![/ai-sdlc:work flow: issue or description in, spec with a question loop when something is unclear, plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to the start; red marks what you do, purple what the plugin does](docs/images/work-flow.svg?v=13)
+![/ai-sdlc:work flow: issue or description in, spec with a question loop when something is unclear, plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to the start; red marks what you do, purple what the plugin does](docs/images/work-flow.svg?v=14)
 
 ## Spec folder contents
 
@@ -116,7 +116,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 
 `/ai-sdlc:breakdown` only produces issues; it never calls `/ai-sdlc:work` itself. No labels are added, so there's nothing to set up first in the consuming repo. Reasoning: [ADR-0016](docs/adr/0016-breakdown-creates-issues-with-confirmation.md).
 
-![/ai-sdlc:breakdown flow: epic discussed in chat, breakdown proposes issues, you confirm, issues created on GitHub, each later picked up separately by /ai-sdlc:work; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=5)
+![/ai-sdlc:breakdown flow: epic discussed in chat, breakdown proposes issues, you confirm, issues created on GitHub, each later picked up separately by /ai-sdlc:work; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=6)
 
 ## Token cost: negligible
 
