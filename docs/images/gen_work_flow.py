@@ -142,6 +142,11 @@ Y_PR, H_PR = 980, 50
 
 X_SPEC = W / 2
 
+def side_command(box_left, cy, s):
+    """The spec-kit command behind a step, left of its box."""
+    return command_text(box_left - 12, cy + 4, s, size=12, fill="#6B5CA5", anchor="end")
+
+
 # legend, top right, beside the entry box
 X_LEGEND = W - 185
 svg += [
@@ -164,12 +169,12 @@ svg += [
 # spec, then plan
 svg += [
     rect(X_SPEC - 90, Y_SPEC, 180, H_SPEC),
-    text(X_SPEC, Y_SPEC + 21, "spec"),
-    command_text(X_SPEC, Y_SPEC + 40, "/speckit.specify", size=12, fill="#6B5CA5"),
+    text(X_SPEC, Y_SPEC + H_SPEC / 2 + 5, "spec"),
+    side_command(X_SPEC - 90, Y_SPEC + H_SPEC / 2, "/speckit.specify"),
     edge(straight(X_SPEC, Y_WORK + H_WORK, X_SPEC, Y_SPEC)),
     rect(X_SPEC - 90, Y_PLAN, 180, H_PLAN),
-    text(X_SPEC, Y_PLAN + 21, "plan"),
-    command_text(X_SPEC, Y_PLAN + 40, "/speckit.plan", size=12, fill="#6B5CA5"),
+    text(X_SPEC, Y_PLAN + H_PLAN / 2 + 5, "plan"),
+    side_command(X_SPEC - 90, Y_PLAN + H_PLAN / 2, "/speckit.plan"),
     edge(straight(X_SPEC, Y_SPEC + H_SPEC, X_SPEC, Y_PLAN)),
 ]
 
@@ -177,8 +182,9 @@ svg += [
 X_ASK, W_ASK = 590, 160
 svg += [
     user_rect(X_ASK, Y_SPEC, W_ASK, H_SPEC),
-    text(X_ASK + W_ASK / 2, Y_SPEC + 21, "you answer questions"),
-    command_text(X_ASK + W_ASK / 2, Y_SPEC + 40, "/speckit.clarify", size=12, fill="#6B5CA5"),
+    text(X_ASK + W_ASK / 2, Y_SPEC + H_SPEC / 2 + 5, "you answer questions"),
+    # below, not left: the arrows are on the left
+    command_text(X_ASK + W_ASK / 2, Y_SPEC + H_SPEC + 18, "/speckit.clarify", size=12, fill="#6B5CA5"),
     edge(straight(X_SPEC + 90, Y_SPEC + 17, X_ASK, Y_SPEC + 17)),
     edge(straight(X_ASK, Y_SPEC + 35, X_SPEC + 90, Y_SPEC + 35)),
     text((X_SPEC + 90 + X_ASK) / 2, Y_SPEC + 10, "if unclear", size=12),
@@ -224,7 +230,7 @@ W_TASK = 200
 svg += [
     rect(X_SPEC - 110, Y_IMPL, 220, H_IMPL),
     text(X_SPEC, Y_IMPL + H_IMPL / 2 + 5, "tasks.md: list of tasks"),
-    command_text(X_SPEC + 122, Y_IMPL + H_IMPL / 2 + 4, "/speckit.tasks", size=12, fill="#6B5CA5", anchor="start"),
+    side_command(X_SPEC - 110, Y_IMPL + H_IMPL / 2, "/speckit.tasks"),
 ]
 FAN_BEND = (Y_IMPL + H_IMPL + Y_TASK) / 2
 JOIN_BEND = (Y_TASK + H_TASK + Y_REVIEW) / 2
