@@ -181,8 +181,9 @@ svg += [
     label_chip(X_YES, BRANCH_BEND_Y, ["yes"]),
     edge(elbow_v_then_h(no_x0, no_y0, X_NO, Y_IMPL, bend_y=BRANCH_BEND_Y)),
     label_chip(X_NO, BRANCH_BEND_Y, ["no"]),
-    rect(X_YES - 95, Y_GATE, 190, H_GATE),
-    command_text(X_YES, Y_GATE + H_GATE / 2 + 5, "/ai-sdlc:approve"),
+    rect(X_YES - 115, Y_GATE, 230, H_GATE),
+    text(X_YES, Y_GATE + 21, "you agree, in any words,", size=14),
+    text(X_YES, Y_GATE + 40, 'or <tspan font-family="%s" font-weight="bold">/ai-sdlc:approve</tspan>' % MONO, size=13),
     edge(elbow_v_then_h(X_YES, Y_GATE + H_GATE, X_SPEC - 25, Y_IMPL, bend_y=(Y_GATE + H_GATE + Y_IMPLBOX) / 2)),
 ]
 

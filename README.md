@@ -41,12 +41,12 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 1. **You**: a GitHub Issue (title + description), or just know what needs doing, no issue required.
 2. **You**: `claude` then `/ai-sdlc:work #<issue-number>` (issue), or `/ai-sdlc:work <description>` (no issue).
 3. **Claude**: issue mode pulls the issue; the other mode uses your typed text as-is. Either way, creates `specs/<id>-name/` ([what's inside](#spec-folder-contents)) with `spec.md` then `plan.md` (folder numbered after the issue, or after spec-kit's own counter with no issue), committing each as it's written so nothing sits unsaved while a gate waits on you. Stops only if `/speckit.clarify` finds something genuinely unclear, and waits for your answer.
-4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly, in your language, and shows you the actual `plan.md` file (not a paraphrase): *"This change touches `security`, run `/ai-sdlc:approve`."* You type that; it asks yes/no, records it, commits. No gate: straight through.
+4. **Gate, sometimes**: fires if category is `infrastructure`/`security`/`data`/`payments`, or Claude judges the plan a large change. Says so plainly, in your language, and shows you the actual `plan.md` file (not a paraphrase): *"This change touches `security`. Do you approve this plan?"* Agree in any words ("yes", "go ahead", in your language) or type `/ai-sdlc:approve`; Claude records it and commits. No gate: straight through.
 5. **Claude**: implements (delegating per the table in `work.md`), commits per task, runs review, cleans up history, opens the PR with a summary (plus `Closes #<issue-number>` for the issue). No second gate, the PR is your checkpoint. Quiet in between: one line at each checkpoint (start, gate, handoff, PR), not a line per sub-step.
 6. **Claude**: runs `/ai-sdlc:handoff` automatically, commits and pushes it into the PR.
 7. **You, later**: same command to resume, `/ai-sdlc:work #<issue-number>` (issue) or `/ai-sdlc:work <folder-number>` (no issue, its folder number alone, no need to retype the description). Reads `handoff.md`, resumes, doesn't restart.
 
-![/ai-sdlc:work flow: issue or description in, spec+plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=10)
+![/ai-sdlc:work flow: issue or description in, spec+plan, gate, tasks.md with each task delegated to its agent, review+PR, handoff, PR review, loop back to either entry point](docs/images/work-flow.svg?v=11)
 
 ## Spec folder contents
 
@@ -95,7 +95,7 @@ Branch names and commit format are the same convention in all three paths (not j
 
 ## The gate, in short
 
-One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires `/ai-sdlc:approve`, recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation, the PR is the check. Reasoning: [ADR-0005](docs/adr/0005-single-gate-before-implementation.md).
+One gate, before implementation. Fires for: critical category (`infrastructure`/`security`/`data`/`payments`, always) or a plan Claude judges large (sometimes). Either way: `mode: manual`, requires your approval (agreeing in any words, or `/ai-sdlc:approve`), recorded with actor/date/commit. Otherwise: `mode: auto`, no gate. No second gate after implementation, the PR is the check. Reasoning: [ADR-0005](docs/adr/0005-single-gate-before-implementation.md).
 
 Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks editing files outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
