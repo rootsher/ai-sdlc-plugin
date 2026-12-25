@@ -55,8 +55,6 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 
 ## Agents
 
-### Application and review
-
 <table>
 <thead>
 <tr><th>File</th><th><code>subagent_type</code></th><th>Role</th></tr>
@@ -74,18 +72,7 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 <tr><td><a href="plugins/ai-sdlc/agents/react-specialist.md"><code>react-specialist.md</code></a></td><td><code>react-specialist</code></td><td>React 18+, performance, state management</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/nextjs-developer.md"><code>nextjs-developer.md</code></a></td><td><code>nextjs-developer</code></td><td>Next.js 14+, App Router, server components</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/node-specialist.md"><code>node-specialist.md</code></a></td><td><code>node-specialist</code></td><td>Node.js backends, APIs, CLIs</td></tr>
-</tbody>
-</table>
-
-### Infrastructure
-
-Cloud, on-premise, bare metal and security. Ignore if your project has no infrastructure of its own.
-
-<table>
-<thead>
-<tr><th>File</th><th><code>subagent_type</code></th><th>Role</th></tr>
-</thead>
-<tbody>
+<tr><td colspan="3" align="center"><strong>Infrastructure</strong> (cloud, on-premise, bare metal, security; ignore if your project has none of its own)</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/devops.md"><code>devops.md</code></a></td><td><code>devops-engineer</code></td><td>CI/CD, Ansible, Coolify, VM and bare-metal provisioning</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/cloud-architect.md"><code>cloud-architect.md</code></a></td><td><code>cloud-architect</code></td><td>cloud and hybrid design: landing zones, migration, disaster recovery, cost</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/azure-infra-engineer.md"><code>azure-infra-engineer.md</code></a></td><td><code>azure-infra-engineer</code></td><td>Azure specifics: Bicep/ARM, Entra ID, Azure Policy, PowerShell Az</td></tr>
@@ -95,29 +82,14 @@ Cloud, on-premise, bare metal and security. Ignore if your project has no infras
 <tr><td><a href="plugins/ai-sdlc/agents/network-engineer.md"><code>network-engineer.md</code></a></td><td><code>network-engineer</code></td><td>cloud, on-premise and hybrid networks: routing, VPN, DNS, firewalls, load balancing</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/security-engineer.md"><code>security-engineer.md</code></a></td><td><code>security-engineer</code></td><td>building security controls: hardening, secrets, IAM, scanning in CI</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/platform-engineer.md"><code>platform-engineer.md</code></a></td><td><code>platform-engineer</code></td><td>internal developer platform: self-service, templates, service catalog</td></tr>
-</tbody>
-</table>
-
-`security-engineer` builds controls; `security-auditor` above only reviews, read-only. VoltAgent has no bare-metal specialist, so that work goes to `devops-engineer`.
-
-### Observability and incidents
-
-Knowing how a running system behaves, and what to do when it breaks.
-
-<table>
-<thead>
-<tr><th>File</th><th><code>subagent_type</code></th><th>Role</th></tr>
-</thead>
-<tbody>
+<tr><td colspan="3" align="center"><strong>Observability and incidents</strong> (how a running system behaves, and what to do when it breaks)</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/sre-engineer.md"><code>sre-engineer.md</code></a></td><td><code>sre-engineer</code></td><td>SLOs, metrics, logs, traces, dashboards, alerting, capacity, outage runbooks, on-call, postmortems</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/production-debugger.md"><code>production-debugger.md</code></a></td><td><code>production-debugger</code></td><td>finding the cause of a production error from logs, traces and code, read-only</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/incident-responder.md"><code>incident-responder.md</code></a></td><td><code>incident-responder</code></td><td>security breaches: containment, evidence, recovery</td></tr>
 </tbody>
 </table>
 
-These agents work on what you give them (pasted logs, exports, files in the repo); the plugin connects to no monitoring system.
-
-### Routing and other specialists
+`security-engineer` builds controls; `security-auditor` only reviews, read-only. VoltAgent has no bare-metal specialist, so that work goes to `devops-engineer`. The observability and incident agents work on what you give them (pasted logs, exports, files in the repo); the plugin connects to no monitoring system.
 
 Task to agent routing: table in [`commands/work.md`](plugins/ai-sdlc/commands/work.md) (the copy that actually ships). License attribution: [`docs/THIRD_PARTY_LICENSES.md`](docs/THIRD_PARTY_LICENSES.md).
 
