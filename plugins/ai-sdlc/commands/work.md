@@ -140,9 +140,9 @@ Follow this table; no feel-based delegation.
 | Task is about | Delegate to (`Task` tool, `subagent_type`) |
 |---|---|
 | migration, schema, SQL query, PostgreSQL performance | `postgres-pro` |
-| Terraform code, modules, state (any cloud, Azure included) | `terraform-engineer` |
-| Azure without Terraform: Bicep/ARM, Entra ID, Azure Policy, PowerShell Az | `azure-infra-engineer` |
-| cloud or hybrid design: landing zone, moving workloads to the cloud, disaster recovery, cost | `cloud-architect` |
+| Terraform code, modules, state (any provider) | `terraform-engineer` |
+| Azure resources or identity, not written in Terraform (Bicep/ARM, Azure CLI, PowerShell) | `azure-infra-engineer` |
+| cloud architecture on any provider: choosing services, scaling, availability, disaster recovery, cost, moving to the cloud | `cloud-architect` |
 | Kubernetes cluster or workload, Helm, GitOps | `kubernetes-specialist` |
 | network design or config: subnets, routing, VPN, DNS, firewall, load balancer (written in Terraform: `terraform-engineer`) | `network-engineer` |
 | building security controls: hardening, secrets management, IAM, security scanning in CI | `security-engineer` |

@@ -21,11 +21,11 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.14.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.14.1 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.14.0` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.14.1` above goes stale on its own).
 
 **Required next, once, inside a `claude` session:**
 
@@ -73,15 +73,15 @@ Two ways in: `/ai-sdlc:work #<issue-number>` against a GitHub issue, or `/ai-sdl
 <tr><td><a href="plugins/ai-sdlc/agents/node-specialist.md"><code>node-specialist.md</code></a></td><td><code>node-specialist</code></td><td>Node.js backends, APIs, CLIs</td></tr>
 <tr><td colspan="3" align="center"><strong>Infrastructure</strong> (cloud, on-premise, bare metal; ignore if your project has none of its own)</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/devops.md"><code>devops.md</code></a></td><td><code>devops-engineer</code></td><td>CI/CD, Ansible, Coolify, VM and bare-metal provisioning</td></tr>
-<tr><td><a href="plugins/ai-sdlc/agents/cloud-architect.md"><code>cloud-architect.md</code></a></td><td><code>cloud-architect</code></td><td>cloud and hybrid design: landing zones, migration, disaster recovery, cost</td></tr>
-<tr><td><a href="plugins/ai-sdlc/agents/azure-infra-engineer.md"><code>azure-infra-engineer.md</code></a></td><td><code>azure-infra-engineer</code></td><td>Azure specifics: Bicep/ARM, Entra ID, Azure Policy, PowerShell Az</td></tr>
-<tr><td><a href="plugins/ai-sdlc/agents/terraform-engineer.md"><code>terraform-engineer.md</code></a></td><td><code>terraform-engineer</code></td><td>Terraform modules, state, environments, any cloud</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/cloud-architect.md"><code>cloud-architect.md</code></a></td><td><code>cloud-architect</code></td><td>cloud architecture (AWS, Azure, GCP): choosing services, scaling, availability, cost, migration</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/azure-infra-engineer.md"><code>azure-infra-engineer.md</code></a></td><td><code>azure-infra-engineer</code></td><td>Azure resources: compute, storage, networking, identity, Bicep, PowerShell</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/terraform-engineer.md"><code>terraform-engineer.md</code></a></td><td><code>terraform-engineer</code></td><td>Terraform code, modules, state, any provider</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/docker-expert.md"><code>docker-expert.md</code></a></td><td><code>docker-expert</code></td><td>images, Compose, registries, image security</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/kubernetes-specialist.md"><code>kubernetes-specialist.md</code></a></td><td><code>kubernetes-specialist</code></td><td>clusters and workloads, managed or self-hosted, Helm, GitOps</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/network-engineer.md"><code>network-engineer.md</code></a></td><td><code>network-engineer</code></td><td>cloud, on-premise and hybrid networks: routing, VPN, DNS, firewalls, load balancing</td></tr>
 <tr><td colspan="3" align="center"><strong>Security, observability and incidents</strong> (keeping systems safe and running)</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/security-engineer.md"><code>security-engineer.md</code></a></td><td><code>security-engineer</code></td><td>building security controls: hardening, secrets, IAM, scanning in CI</td></tr>
-<tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security, permissions, IaC</td></tr>
+<tr><td><a href="plugins/ai-sdlc/agents/security-auditor.md"><code>security-auditor.md</code></a></td><td><code>security-auditor</code></td><td>security review of code, permissions and infrastructure, read-only</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/sre-engineer.md"><code>sre-engineer.md</code></a></td><td><code>sre-engineer</code></td><td>SLOs, metrics, logs, traces, dashboards, alerting, capacity, outage runbooks, on-call, postmortems</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/production-debugger.md"><code>production-debugger.md</code></a></td><td><code>production-debugger</code></td><td>finding the cause of a production error from logs, traces and code, read-only</td></tr>
 <tr><td><a href="plugins/ai-sdlc/agents/incident-responder.md"><code>incident-responder.md</code></a></td><td><code>incident-responder</code></td><td>security breaches: containment, evidence, recovery</td></tr>
@@ -163,7 +163,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.14.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.14.1" }
 }}}
 ```
 
