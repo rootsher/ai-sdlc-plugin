@@ -134,10 +134,21 @@ def edge(d, dashed=False):
     return f'<path d="{d}" fill="none" stroke="#1a1a2e" stroke-width="1.5"{dash} marker-end="url(#arrow)"/>'
 
 
-W, H = 900, 925
+# Same colors as gen_work_flow.py. Red: the user writes or decides something.
+# Purple (rect's default): the plugin does it on its own. The thicker border
+# keeps them apart without color.
+USER_FILL, USER_STROKE = "#FDE4E4", "#C62828"
+
+
+def user_rect(x, y, w, h):
+    return rect(x, y, w, h, fill=USER_FILL, stroke=USER_STROKE, sw=2.5)
+
+
+W, H = 900, 865
+H_LEGEND = 60  # strip above y=0
 svg = [
-    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
-    f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-H_LEGEND} {W} {H + H_LEGEND}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
+    f'<rect x="0" y="{-H_LEGEND}" width="{W}" height="{H + H_LEGEND}" fill="white"/>',
     '''<defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
     <path d="M 0 0 L 10 5 L 0 10 z" fill="#1a1a2e"/>
@@ -146,35 +157,36 @@ svg = [
 ]
 
 X = W / 2
-Y_CHAT, H_CHAT = 20, 50
-Y_CMD, H_CMD = 110, 50
-Y_PROPBOX_TOP = 170
-Y_PROPOSED, H_PROPOSED = 205, 46
+Y_CMD, H_CMD = 20, 60
+Y_PROPBOX_TOP = 110
+Y_PROPOSED, H_PROPOSED = 145, 46
 GAP_STACK, H_STACK, W_STACK = 8, 36, 260
-Y_CAND = [266, 266 + (H_STACK + GAP_STACK), 266 + 2 * (H_STACK + GAP_STACK)]
+Y_CAND = [206, 206 + (H_STACK + GAP_STACK), 206 + 2 * (H_STACK + GAP_STACK)]
 Y_PROPBOX_BOTTOM = Y_CAND[-1] + H_STACK + 15
 Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = Y_PROPBOX_BOTTOM + 85, 110, 45
 Y_CREATE, H_CREATE = Y_DIAMOND_C + HH_DIAMOND + 60, 50
 H_CREATED = 56  # Y_CREATED itself, and Y_WORK/H_WORK, are derived further down
 
-# entry: the epic, talked through or pasted
+# legend
 svg += [
-    rect(X - 200, Y_CHAT, 400, H_CHAT),
-    text(X, Y_CHAT + H_CHAT / 2 + 5, "epic/story: discussed in chat, or pasted"),
+    user_rect(X - 215, -42, 30, 20),
+    text(X - 175, -27, "you write or decide", size=13, anchor="start"),
+    rect(X + 10, -42, 30, 20, rx=5),
+    text(X + 50, -27, "the plugin does it for you", size=13, anchor="start"),
 ]
 
-# command
+# entry: the command, on an epic talked through or pasted
 svg += [
-    rect(X - 150, Y_CMD, 300, H_CMD, fill="white"),
-    command_text(X, Y_CMD + H_CMD / 2 + 5, "/ai-sdlc:breakdown"),
-    edge(straight(X, Y_CHAT + H_CHAT, X, Y_CMD)),
+    user_rect(X - 170, Y_CMD, 340, H_CMD),
+    command_text(X, Y_CMD + 25, "/ai-sdlc:breakdown", size=15),
+    text(X, Y_CMD + 46, "epic/story: discussed in chat, or pasted", size=13),
 ]
 
 # proposed group box, labelled top-left, corner-to-corner with the content
 svg += [
     f'<rect x="40" y="{Y_PROPBOX_TOP}" width="{W - 80}" height="{Y_PROPBOX_BOTTOM - Y_PROPBOX_TOP}" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>',
     text(55, Y_PROPBOX_TOP + 20, "proposed issues", size=13, fill="#555", weight="bold", anchor="start"),
-    rect(X - 170, Y_PROPOSED, 340, H_PROPOSED, fill="white"),
+    rect(X - 170, Y_PROPOSED, 340, H_PROPOSED),
     *row(X, Y_PROPOSED + H_PROPOSED / 2, [
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
         {"text": "×", "size": 14, "weight": "bold"},
@@ -191,15 +203,15 @@ CANDIDATES = ["1. title + body", "2. title + body", "3. title + body"]
 svg.append(edge(straight(X, Y_PROPOSED + H_PROPOSED, X, Y_CAND[0])))
 for y, label in zip(Y_CAND, CANDIDATES):
     svg += [
-        rect(X - W_STACK / 2, y, W_STACK, H_STACK, fill="white"),
+        rect(X - W_STACK / 2, y, W_STACK, H_STACK),
         text(X - W_STACK / 2 + 14, y + H_STACK / 2 + 13 * 0.35, label, size=13, anchor="start"),
         text(X + W_STACK / 2 - 14, y + H_STACK / 2 + 11 * 0.35, "Problem / Scope / AC", size=11, fill="#6B5CA5", anchor="end"),
     ]
 
 # diamond: a yes/no question
-DIAMOND_QUESTION = "confirmed?"
+DIAMOND_QUESTION = "do you confirm?"
 svg += [
-    diamond(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND),
+    diamond(X, Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND, fill=USER_FILL, stroke=USER_STROKE, sw=2.5),
     text(X, Y_DIAMOND_C + 5, DIAMOND_QUESTION, size=13, weight="bold"),
     edge(straight(X, Y_CAND[-1] + H_STACK, X, Y_DIAMOND_C - HH_DIAMOND)),
 ]
@@ -237,7 +249,7 @@ ARROWHEAD = 8
 svg += [
     edge(straight(X, Y_DIAMOND_C + HH_DIAMOND, X, Y_CREATE)),
     label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE - ARROWHEAD) / 2, ["yes"]),
-    rect(X - 160, Y_CREATE, 320, H_CREATE, fill="white"),
+    rect(X - 160, Y_CREATE, 320, H_CREATE),
     *row(X, Y_CREATE + H_CREATE / 2, [
         {"text": "gh issue create", "size": 14, "weight": "bold", "mono": True},
         {"text": "×", "size": 14, "weight": "bold", "mono": True},
@@ -264,7 +276,7 @@ for i, label in enumerate(CREATED):
     off = (i - 1)
     svg += [
         edge(elbow_v_then_h(X, Y_CREATE + H_CREATE, cx, Y_CREATED, bend_y=FAN_BEND2) if off else straight(X, Y_CREATE + H_CREATE, X, Y_CREATED)),
-        rect(cx - 90, Y_CREATED, 180, H_CREATED, fill="white"),
+        rect(cx - 90, Y_CREATED, 180, H_CREATED),
         text(cx, Y_CREATED + 22, label, size=14),
         text(cx, Y_CREATED + 42, "new GitHub issue", size=11, fill="#6B5CA5"),
     ]
@@ -279,7 +291,7 @@ for i in range(3):
     svg.append(edge(elbow_v_then_h(cx, Y_CREATED + H_CREATED, X, Y_WORK, bend_y=JOIN_BEND) if off else straight(X, Y_CREATED + H_CREATED, X, Y_WORK)))
 
 svg += [
-    rect(X - 220, Y_WORK, 440, H_WORK),
+    user_rect(X - 170, Y_WORK, 340, H_WORK),
     command_text(X, Y_WORK + H_WORK / 2 + 5, "/ai-sdlc:work #&lt;issue-number&gt;"),
 ]
 
