@@ -20,11 +20,11 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.11.5 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.12.0 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.11.5` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.12.0` above goes stale on its own).
 
 **Required next, once, inside a `claude` session:**
 
@@ -99,6 +99,8 @@ One gate, before implementation. Fires for: critical category (`infrastructure`/
 
 Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks editing files outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
+Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or `gh pr create` while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run. It checks that steps happened, not that they were done well. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md).
+
 This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
 
 ## `/ai-sdlc:breakdown`: step by step
@@ -146,7 +148,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.11.5" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.12.0" }
 }}}
 ```
 

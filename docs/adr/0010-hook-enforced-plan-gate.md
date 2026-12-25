@@ -1,6 +1,6 @@
 # ADR-0010: The plan gate is enforced by a hook, not only by prose
 
-Status: accepted (2026-12-07)
+Status: accepted (2026-12-07), extended by ADR-0019
 
 ## Context
 

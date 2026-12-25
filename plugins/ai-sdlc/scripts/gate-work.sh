@@ -46,6 +46,15 @@ fi
 command -v uv >/dev/null 2>&1 || problems+=("uv is not installed (needed for spec-kit)")
 
 if [ ${#problems[@]} -eq 0 ]; then
+  # Marks this session as a /ai-sdlc:work run, so the step gates can tell a
+  # skipped step from someone using spec-kit on their own (ADR-0019).
+  # shellcheck source=lib.sh
+  . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
+  cwd=$(printf '%s' "$input" | jq -r '.cwd // ""')
+  session=$(printf '%s' "$input" | jq -r '.session_id // ""')
+  if [ -n "$session" ] && state=$(state_dir "$(repo_root "${cwd:-$(pwd)}")"); then
+    mkdir -p "$state" && touch "$state/work-$session"
+  fi
   exit 0
 fi
 
