@@ -144,7 +144,7 @@ def user_rect(x, y, w, h, rx=8):
     return rect(x, y, w, h, rx=rx, fill=USER_FILL, stroke=USER_STROKE, sw=2.5)
 
 
-W, H = 820, 865  # same width as gen_work_flow.py, so text renders at the same size
+W, H = 820, 945  # same width as gen_work_flow.py, so text renders at the same size
 svg = [
     f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Segoe UI, Helvetica, Arial, sans-serif">',
     f'<rect x="0" y="0" width="{W}" height="{H}" fill="white"/>',
@@ -156,11 +156,12 @@ svg = [
 ]
 
 X = W / 2
-Y_CMD, H_CMD = 20, 60
-Y_PROPBOX_TOP = 110
-Y_PROPOSED, H_PROPOSED = 145, 46
+Y_EPIC, H_EPIC = 20, 50
+Y_CMD, H_CMD = 110, 50
+Y_PROPBOX_TOP = 190
+Y_PROPOSED, H_PROPOSED = 225, 46
 GAP_STACK, H_STACK, W_STACK = 8, 36, 260
-Y_CAND = [206, 206 + (H_STACK + GAP_STACK), 206 + 2 * (H_STACK + GAP_STACK)]
+Y_CAND = [286, 286 + (H_STACK + GAP_STACK), 286 + 2 * (H_STACK + GAP_STACK)]
 Y_PROPBOX_BOTTOM = Y_CAND[-1] + H_STACK + 15
 Y_DIAMOND_C, HW_DIAMOND, HH_DIAMOND = Y_PROPBOX_BOTTOM + 85, 110, 45
 Y_CREATE, H_CREATE = Y_DIAMOND_C + HH_DIAMOND + 60, 50
@@ -175,11 +176,13 @@ svg += [
     text(X_LEGEND + 28, 53, "the plugin does it for you", size=12, anchor="start"),
 ]
 
-# entry: the command, on an epic talked through or pasted
+# first the epic itself, then the command that splits it
 svg += [
     user_rect(X - 170, Y_CMD, 340, H_CMD),
-    command_text(X, Y_CMD + 25, "/ai-sdlc:breakdown", size=15),
-    text(X, Y_CMD + 46, "epic/story: discussed in chat, or pasted", size=13),
+    command_text(X, Y_CMD + H_CMD / 2 + 5, "/ai-sdlc:breakdown", size=15),
+    user_rect(X - 170, Y_EPIC, 340, H_EPIC),
+    text(X, Y_EPIC + H_EPIC / 2 + 5, "you discuss the epic in chat, or paste it"),
+    edge(straight(X, Y_EPIC + H_EPIC, X, Y_CMD)),
 ]
 
 # proposed group box, labelled top-left, corner-to-corner with the content
