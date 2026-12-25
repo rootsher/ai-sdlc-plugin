@@ -51,17 +51,20 @@ jobs:
           # Bump the version here, after the file reset above and before the
           # commit; bumping it earlier, on main, gets wiped out by the
           # "checkout origin/main -- ." reset.
-          jq '.version |= (split(".") | .[2] |= (tonumber + 1 | tostring) | join("."))' \
-            plugins/ai-sdlc/.claude-plugin/plugin.json > /tmp/plugin.json
-          mv /tmp/plugin.json plugins/ai-sdlc/.claude-plugin/plugin.json
+          # sed, not jq: jq would reformat the whole file. README pins the
+          # same version (tests/test-consistency.sh checks they match).
+          manifest=plugins/ai-sdlc/.claude-plugin/plugin.json
+          old=$(jq -r '.version' "$manifest")
+          version="${old%.*}.$(( ${old##*.} + 1 ))"
+          sed -i "s/\"version\": \"$old\"/\"version\": \"$version\"/" "$manifest"
+          sed -i "s/ai-sdlc--v$old/ai-sdlc--v$version/g" README.md
 
-          git add plugins/ai-sdlc/agents/ plugins/ai-sdlc/.claude-plugin/plugin.json
+          git add plugins/ai-sdlc/agents/ "$manifest" README.md
           if git diff --cached --quiet; then
             echo "Nothing new to commit on $branch."
             exit 0
           fi
 
-          version=$(jq -r '.version' plugins/ai-sdlc/.claude-plugin/plugin.json)
           git commit -m "chore(agents): sync vendored agents from VoltAgent upstream, bump to v${version}"
           git push origin "$branch" --force-with-lease
 
