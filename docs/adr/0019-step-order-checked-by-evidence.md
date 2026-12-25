@@ -30,7 +30,7 @@ A review counts once all tasks are ticked. Fixes made after it don't void it: re
 
 The plan gate now treats a critical category as needing approval whatever `mode` says, covers common shell writes, and in a `/ai-sdlc:work` session treats a missing `status.yaml` or `tasks.md` as "implementation has not started".
 
-Approval itself is checked too. `record-approval.sh` (`UserPromptSubmit`) notes when the user's own message is `/ai-sdlc:approve` or a short unconditional yes, together with the hash of the `plan.md` it refers to. `gate-approval.sh` refuses to write `approved` without that note. The next message replaces it, and a changed plan needs a new yes. The list of yes-words is short and only Polish and English; anyone else, or anyone phrasing it differently, types the command.
+Whether the user's answer means yes stays the model's call. Matching it against a list of words was built and dropped before release: the model understands an answer better than a list does, and nobody here is trying to trick the gate.
 
 After compaction, `resume-nudge.sh` names the next step from the same evidence and tells Claude to read `work.md` again, because the summary may have dropped steps.
 
