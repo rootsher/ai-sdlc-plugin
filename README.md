@@ -9,17 +9,14 @@ A Claude Code plugin that turns a GitHub issue into a spec-driven, gated, review
 
 ## Why not just prompt Claude?
 
-| | Chat in the browser | Claude Code, just prompting | Claude Code, plan mode and own rules | ⭐ **ai-sdlc-plugin** |
+| | Chat | Just prompting | Plan mode + own rules | ⭐ **ai-sdlc-plugin** |
 |---|:---:|:---:|:---:|:---:|
-| Writes code straight in your project | ❌ | ✅ | ✅ | ✅ |
-| Splits a big idea into small, ready-to-build tasks | 🟡 | 🟡 | 🟡 | ✅ **you just confirm** |
-| Asks about what's unclear before building | 🟡 | 🟡 | 🟡 | ✅ **always checks** |
-| Same proven path from idea to done, no steps skipped | ❌ | ❌ | 🟡 | ✅ **enforced** |
-| Nothing risky gets built without your OK | ❌ | ❌ | 🟡 | ✅ **enforced** |
-| Every change reviewed before you see it | ❌ | ❌ | 🟡 | ✅ **enforced** |
+| Splits big ideas into tasks, asks when something is unclear | 🟡 | 🟡 | 🟡 | ✅ |
+| Same proven path every time, nothing risky without your OK | ❌ | ❌ | 🟡 | ✅ **enforced** |
+| Reviewed before you see it | ❌ | 🟡 | 🟡 | ✅ **enforced** |
 | The right specialist for each task | ❌ | 🟡 | 🟡 | ✅ **22 on the team** |
 | Come back tomorrow, continue with one command | ❌ | 🟡 | 🟡 | ✅ |
-| Ends with a reviewed pull request | ❌ | 🟡 | 🟡 | ✅ |
+| Code in your project, delivered as a pull request | ❌ | 🟡 | 🟡 | ✅ |
 
 🟡 = only if you remember to ask for it or set it up yourself.
 
