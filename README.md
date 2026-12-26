@@ -33,11 +33,10 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.16.0 --scope project
-$ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
+$ claude plugin marketplace add rootsher/claude-plugins --scope project
+$ claude plugin install ai-sdlc@rootsher-plugins --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.16.0` above goes stale on its own).
 
 **Required next, once, inside a `claude` session:**
 
@@ -49,7 +48,7 @@ Sets your chat/docs language (code, commits, ADRs, branch names always stay Engl
 
 ## In the cloud
 
-1. Once: at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) choose **Add > Add marketplace**, enter `rootsher/ai-sdlc-plugin` and add `ai-sdlc`.
+1. Once: at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) choose **Add > Add marketplace**, enter `rootsher/claude-plugins` and add `ai-sdlc`.
 2. Open [claude.ai/code](https://claude.ai/code), pick your repo and type `/ai-sdlc:work #<issue-number>`.
 
 ## `/ai-sdlc:work`: step by step
@@ -158,7 +157,7 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 | One VoltAgent agent invoked | ~0.7k to 3k | 1.5% at most |
 | `/ai-sdlc:configure`/`/ai-sdlc:handoff`/`/ai-sdlc:approve`/`/ai-sdlc:status`/`/ai-sdlc:stage-init` | ~0.6k to 1.3k | under 1% |
 
-Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/ai-sdlc:work` runs a week still stay under 2%. Exact numbers: `claude plugin details ai-sdlc@ai-sdlc-plugin`.
+Weekly Pro quota: roughly 23.6M tokens (independent measurement, not official). Dozens of `/ai-sdlc:work` runs a week still stay under 2%. Exact numbers: `claude plugin details ai-sdlc@rootsher-plugins`.
 
 ## Prerequisites
 
@@ -183,28 +182,16 @@ Checked automatically every session: warns at session start (doesn't block, Clau
 
 ## Versioning
 
-Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` automatically ([`.github/workflows/tag-on-version-bump.yml`](.github/workflows/tag-on-version-bump.yml), using the native `claude plugin tag` command). Consumers pin a tag explicitly:
+Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` automatically ([`.github/workflows/tag-on-version-bump.yml`](.github/workflows/tag-on-version-bump.yml), using the native `claude plugin tag` command).
 
-```json
-{ "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.16.0" }
-}}}
-```
-
-No `ref` means it silently tracks `main`. With `ref` pinned, nothing moves on its own; `claude plugin marketplace update` just reconfirms the same tag.
-
-### Upgrading the plugin
-
-In the repo where the plugin is installed, pick a version from the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags), then:
+The plugin is listed in the [`rootsher/claude-plugins`](https://github.com/rootsher/claude-plugins) marketplace, which always points at the newest version. To upgrade, in the repo where the plugin is installed:
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v<version> --scope project
-$ claude plugin update ai-sdlc@ai-sdlc-plugin --scope project
+$ claude plugin marketplace update rootsher-plugins
+$ claude plugin update ai-sdlc@rootsher-plugins --scope project
 ```
 
-1. The first command moves the pin: it rewrites `ref` in `.claude/settings.json`. Use it instead of editing `ref` by hand; after a manual edit, `marketplace update` + `plugin update` still use the old tag.
-2. The second one installs that version. Restart the `claude` session to apply it.
-3. Check with `claude plugin list`, then commit `.claude/settings.json`. Anyone else who already has the plugin installed runs the same two commands.
+Restart the `claude` session to apply it. Reasoning: [ADR-0022](docs/adr/0022-separate-marketplace-repository.md).
 
 ## License
 

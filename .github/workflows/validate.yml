@@ -18,8 +18,5 @@ jobs:
       - name: Install Claude Code CLI
         run: curl -fsSL https://claude.ai/install.sh | bash
 
-      - name: Validate marketplace manifest
-        run: ~/.local/bin/claude plugin validate --strict .
-
       - name: Validate plugin manifest
         run: ~/.local/bin/claude plugin validate --strict ./plugins/ai-sdlc

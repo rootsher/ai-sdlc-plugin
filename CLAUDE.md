@@ -64,7 +64,7 @@ Branching: a small, low-risk change (docs, wording, a one-line script fix) can g
 
 Versioning: `plugins/ai-sdlc/.claude-plugin/plugin.json` has a `version` field. `claude plugin update` in a consuming repo compares this string, not file contents (confirmed directly: editing without bumping `version` left it reporting "already at latest" despite a real change). So bump `version` (semver: patch for a fix, minor for a new command/agent, major for a breaking change) whenever `plugins/ai-sdlc/` changes in a way a consumer should pick up. `.github/workflows/tag-on-version-bump.yml` tags the commit `ai-sdlc--v<version>` automatically on push to `main` when the version changed, using the native `claude plugin tag --push` command rather than hand-rolled git commands, nothing else by hand (ADR-0007).
 
-That tag is automatic; the hardcoded example strings naming a tag are not. Whenever `version` bumps, also update every `ai-sdlc--v<old-version>` string in `README.md` (the install command and the example JSON `ref`) to the new version - these are plain text, nothing regenerates them. The "Latest tag" badge at the top of `README.md` is the one exception: it's a live shields.io badge, already current on its own, don't touch it.
+The marketplace that lists this plugin is a separate repository, [`rootsher/claude-plugins`](https://github.com/rootsher/claude-plugins) (ADR-0022). Its entry has no `ref`, so a version bump here needs no change there; moving or renaming `plugins/ai-sdlc/` does.
 
 ## Ideas not yet decided
 
@@ -76,6 +76,6 @@ BMAD-METHOD as a package, and claude-flow/Ruflo: ADR-0002. spec-kit as a vendore
 
 ## Claude Code specifics in this repository
 
-The `ai-sdlc` plugin, published from this marketplace, provides the subagents and gate commands. Install it in the repository you are actually working in, following its README, before you start.
+The `ai-sdlc` plugin, listed in the `rootsher-plugins` marketplace, provides the subagents and gate commands. Install it in the repository you are actually working in, following its README, before you start.
 
 `specify init` (spec-kit) is a separate, one-time bootstrap step in the consuming repository, not here.

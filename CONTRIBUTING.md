@@ -37,4 +37,4 @@ $ claude plugin validate --strict ./plugins/ai-sdlc
 
 ## Opening the PR
 
-CI (`validate.yml`) runs `claude plugin validate --strict` against both the marketplace manifest and the plugin manifest - it must pass. Describe *why*, not just *what*; link the issue or ADR it resolves if there is one.
+CI (`validate.yml`) runs `claude plugin validate --strict` against the plugin manifest - it must pass. Describe *why*, not just *what*; link the issue or ADR it resolves if there is one.
