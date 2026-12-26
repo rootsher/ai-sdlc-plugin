@@ -105,8 +105,32 @@ pr "PR, payments without security-auditor" deny
 mv "$R/r" "$R/.git/ai-sdlc/reviews-7-x"
 check "mention of gh pr create in a message" allow gate-steps.sh Bash '{"command":"git commit -m \"run gh pr create\""}'
 
+
+# Other ways to open a PR, while security-auditor is missing.
+mv "$R/.git/ai-sdlc/reviews-7-x" "$R/.git/r"
+via() { check "PR via $1" "$2" gate-steps.sh Bash "$(bash_input "$3")"; }
+api='gh api repos/{owner}/{repo}/pulls'
+via "gh pr new" deny 'gh pr new --fill'
+via "REST with fields" deny "$api -f title=x -f head=b -f base=main"
+via "REST, body from stdin" deny "$api -f title=x -F body=@- <<'EOF'"$'\ntext\nEOF'
+via "REST, multi-line body before the path" deny $'gh api -f body="a\nb" "repos/o/r/pulls" -f title=x'
+via "REST, continued lines" deny $'git push && gh \\\n  api \\\n  --method POST /repos/o/r/pulls --input pr.json'
+via "curl" deny "curl -d '{}' https://api.github.com/repos/o/r/pulls"
+via "GraphQL" deny "gh api graphql -f query='mutation { createPullRequest }'"
+via "REST list" allow "$api --jq '.[].number'"
+via "REST list with filters" allow 'gh api --method GET repos/o/r/pulls -f state=all'
+via "REST comment on a PR" allow 'gh api repos/o/r/pulls/5/comments -f body=x'
+via "REST new issue" allow 'gh api repos/o/r/issues -f title=x'
+via "mention in a commit" allow 'git commit -m "use gh api repos/o/r/pulls -f title=x"'
+check "PR via the GitHub MCP tool" deny gate-steps.sh mcp__github__create_pull_request '{}'
+check "other GitHub MCP tool" allow gate-steps.sh mcp__github__get_issue '{}'
+mv "$R/.git/r" "$R/.git/ai-sdlc/reviews-7-x"
+
 finish "stop before the PR" allow
-payload PostToolUse Bash '{"command":"gh pr create --fill"}' | "$S/record-step.sh"
+payload PostToolUse mcp__github__create_pull_request '{}' | "$S/record-step.sh"
+if [ -e "$R/.git/ai-sdlc/pr-7-x" ]; then pass "PR via MCP is recorded"; else fail "PR via MCP is recorded"; fi
+rm -f "$R/.git/ai-sdlc/pr-7-x"
+payload PostToolUse Bash "$(bash_input "$api -f title=x")" | "$S/record-step.sh"
 finish "stop after the PR, no handoff" deny
 sleep 0.05; status security manual handed-off approved; echo h >"$F/handoff.md"
 finish "stop, handoff uncommitted" deny

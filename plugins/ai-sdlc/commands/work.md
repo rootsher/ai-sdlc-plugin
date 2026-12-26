@@ -1,7 +1,7 @@
 ---
 description: Start work on one GitHub issue, or on a local spec written straight in chat. Pulls the content, drives the whole spec-kit flow on its own, stops only for real human decisions.
 argument-hint: "#<issue-number> | <task description>"
-allowed-tools: Read, Glob, Bash(gh issue view:*), Bash(git branch:*), Bash(git status:*), Bash(git checkout:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rebase:*), Bash(git reset:*)
+allowed-tools: Read, Glob, Bash(gh api --method GET repos/{owner}/{repo}/*), Bash(git fetch:*), Bash(git ls-remote:*), Bash(git branch:*), Bash(git status:*), Bash(git checkout:*), Bash(git push:*), Bash(gh api repos/{owner}/{repo}/pulls *), Bash(git log:*), Bash(git add:*), Bash(git commit:*), Bash(git rebase:*), Bash(git reset:*)
 ---
 
 Argument: `$ARGUMENTS` is either a GitHub issue reference or a local task description typed straight into chat, with no GitHub issue at all. See "Which mode?" to tell them apart. Nothing given: ask, do not guess.
@@ -46,9 +46,33 @@ routine progress, not for a stop that needs a human.
 
 spec-kit names its slash commands with dots (`/speckit.specify`, `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement`) but the Skill tool registers them with dashes (`speckit-specify`, `speckit-clarify`, `speckit-plan`, `speckit-tasks`, `speckit-implement`). Every "Run `/speckit.*`" instruction below means invoking that dash-named skill directly, the one that's actually registered - never the dot form, it was never a valid skill name to begin with.
 
+## Talking to GitHub
+
+Always `gh api` (REST), never `gh issue` or `gh pr`: those use GraphQL, which cloud sessions block (ADR-0021). `gh` fills in `{owner}/{repo}` itself, type it literally; if it can't, take both from `git remote get-url origin`.
+
+- Read an issue: `gh api --method GET repos/{owner}/{repo}/issues/<number> --jq '.title, .body'`
+- Default branch: `gh api --method GET repos/{owner}/{repo} --jq .default_branch`
+- State of the branch's PR: `gh api --method GET repos/{owner}/{repo}/pulls -f state=all -f head=<owner>:<branch> --jq '.[] | "\(.html_url) \(.state) merged: \(.merged_at)"'`
+- Open the PR, in its own call:
+
+```bash
+gh api repos/{owner}/{repo}/pulls -f title='<title>' -f head='<branch>' -f base='<default branch>' -F body=@- --jq .html_url <<'EOF'
+<description>
+EOF
+```
+
+`origin` is a fork: put the upstream `<owner>/<repo>` in the path and use `-f head='<fork owner>:<branch>'`.
+
+## Cloud sessions
+
+`echo "$CLAUDE_CODE_REMOTE"` prints `true` in a cloud session (claude.ai/code). The machine there can disappear while a question or the gate waits, and takes unpushed commits with it. So there:
+
+- Push after every commit this command makes, and always before you stop to ask something. A push refused after step 10's squash: `git push --force-with-lease`, this feature branch only.
+- A session that starts on a generated branch (e.g. `claude/...`) with no commits of its own counts as a clean main in step 2: create the usual branch, so a later session can find it by name.
+
 ## Step order is checked
 
-Hooks check that earlier steps left their evidence (ADR-0019): before `speckit-plan`, `speckit-tasks`, `speckit-implement` and `gh pr create`, and once more when you stop after opening the PR. A denied call names the missing step. Do that step for real, then retry; never fake the evidence (ticking an unfinished task, writing `approved` or `stage` just to pass) and never route around the hook with another tool. If the hook looks wrong, tell the user and stop.
+Hooks check that earlier steps left their evidence (ADR-0019): before `speckit-plan`, `speckit-tasks`, `speckit-implement` and opening the PR (however it is opened), and once more when you stop after opening the PR. A denied call names the missing step. Do that step for real, then retry; never fake the evidence (ticking an unfinished task, writing `approved` or `stage` just to pass) and never route around the hook with another tool. If the hook looks wrong, tell the user and stop.
 
 ## Which mode?
 
@@ -64,15 +88,15 @@ From here on, "the spec number" means: the issue number in issue mode, or whatev
 
 Local mode (free text, see "Which mode?"): always a new spec, skip resume detection entirely, go straight to "New start."
 
-Issue mode or a bare-digit resume: Glob `specs/<digits>-*/`.
+Issue mode or a bare-digit resume: Glob `specs/<digits>-*/`. No match: the work may be on a branch started on another machine or in a cloud session, so run `git ls-remote --heads origin 'issue-<digits>' 'spec/*'` and look for `issue-<digits>` or a `spec/<NNN>-...` with the same number (leading zeros don't count). Found: with a clean tree, fetch it, check it out and Glob again; uncommitted changes: say so and ask.
 
 - **No match**: issue mode, new start, go to "New start". Bare-digit resume instead: ambiguous, could be a typo for `#<digits>` or the start of a local spec that happens to be all digits; ask which one, don't guess.
 - **More than one match**: local mode's own counter and an issue number can coincide across two parallel, not-yet-merged worktrees (the cross-worktree collision risk noted in "Which mode?" and ADR-0014); rare, but don't guess which folder is meant. List them (each folder's `status.yaml` says issue or local, see below) and ask.
-- **Exactly one match**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` means resume at step 5, `planned` means step 7, `implementing` means step 8/9, `handed-off` means check the PR's current state: merged or closed means nothing left to resume here, tell the user and ask what's next; still open means check for requested changes and ask what needs fixing). `status.yaml` carrying an `issue` field means this is issue mode for the rest of this run; no `issue` field means local mode. No `status.yaml` yet (interrupted between step 3 and step 4 of "New start"): run `gh issue view <digits>` to decide instead; it succeeding means issue mode (the folder number is only ever the issue number by construction, see step 3, so this is conclusive, not a guess), a 404 means local mode; then continue at step 4. Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
+- **Exactly one match**: resume. Read `handoff.md` if present, and `status.yaml`'s `stage` field (`specified` means resume at step 5, `planned` means step 7, `implementing` means step 8/9, `handed-off` means check the PR's current state: merged or closed means nothing left to resume here, tell the user and ask what's next; still open means check for requested changes and ask what needs fixing). `status.yaml` carrying an `issue` field means this is issue mode for the rest of this run; no `issue` field means local mode. No `status.yaml` yet (interrupted between step 3 and step 4 of "New start"): read the issue `<digits>` (see "Talking to GitHub") to decide instead; it succeeding means issue mode (the folder number is only ever the issue number by construction, see step 3, so this is conclusive, not a guess), a 404 means local mode; then continue at step 4. Tell the user what was done and the handoff's "Next step" before continuing. Don't rerun completed steps or re-ask an already-approved gate. No `handoff.md` and no useful `stage`: read `git log`/`tasks.md`, summarize, then proceed.
 
 ## New start
 
-1. Issue mode: `gh issue view <issue-number>` for title/body. Auth error: tell the user to run `gh auth login` and stop, don't retry blindly. Local mode: nothing to fetch, the typed text is the content step 3 uses directly.
+1. Issue mode: read the issue's title and body (see "Talking to GitHub"). Auth error: tell the user to run `gh auth login` (in a cloud session: to check that claude.ai has access to this repository) and stop, don't retry blindly. Local mode: nothing to fetch, the typed text is the content step 3 uses directly.
 2. Check `git status`/`git branch`. Clean tree on main: issue mode creates and switches to `issue-<issue-number>` right away, without asking; just name the branch in the starting checkpoint line. Uncommitted changes on main, or a branch with that name already exists: say what you found and ask, don't stash, overwrite or reuse anything on your own. Local mode: the branch name depends on the spec number step 3 assigns, so just confirm the tree is clean here and create `spec/<NNN>-<name>` right after step 3 instead. Already on a working branch: stay, either mode.
 3. Run the `speckit-specify` skill (spec-kit's `/speckit.specify`, see "Invoking spec-kit's own skills" above) from the issue content (issue mode) or the typed task description (local mode), without making the user retype it; this is what writes `spec.md`, the what-and-why requirement text spec-kit works from for every step after this one.
    - Issue mode: spec folder number must equal the issue number (`specs/<issue-number>-name`), never a local counter, so parallel sessions on different issues never collide.
@@ -84,7 +108,7 @@ Issue mode or a bare-digit resume: Glob `specs/<digits>-*/`.
 8. Once approved (or immediately if not required): `stage: implementing`, then run the `speckit-tasks` skill (`/speckit.tasks`). Ask it for test tasks explicitly, spec-kit leaves them out otherwise: every changed behavior needs a test that would fail without the change. Add the `tests:` field to `status.yaml` (see "Tests" below). Commit `tasks.md` together with that `status.yaml` update (e.g. `docs(tasks): add tasks for <feature>`) before implementation itself starts. Then run the `speckit-implement` skill (`/speckit.implement`): delegate per the table below, tick each completed task in `tasks.md` and commit it with that task's changes (message naming that task), not one commit at the end. After every few tasks, or at a natural pause, run `/ai-sdlc:handoff <spec number>`, without being asked, so a session interruption never loses more than a few tasks of state.
 9. Review, once every task is ticked and committed (an earlier review doesn't count for the PR): `code-reviewer` always, `security-auditor` too if category is `infrastructure`, `security`, `data` or `payments`, or the change touches auth/data. No human approval here, just fix and commit what it finds. Also: if any touched directory already has a nested `CLAUDE.md`, or by its size/complexity would benefit from one, update it (or write it) to reflect what changed. Keeping it current is the point, not creating it once and forgetting it - a later feature touching the same module should read a short, up-to-date file instead of re-exploring the whole module from scratch, which burns real tokens every time it's skipped.
 10. Before the PR, look at the commit history from step 8. Clean and readable: leave it. Messy/WIP: squash into logical commits first, only on the feature branch, never rewriting history others have already reviewed or built on. Then, as the last thing before the PR, run the `tests:` command on the committed code; anything fails: fix, commit, run it again.
-11. No unresolved questions: commit everything, push, then open the PR yourself (`gh pr create`, in its own call), describing the change. Issue mode: add `Closes #<issue-number>`. Local mode: no issue to close, just describe the change. Set `stage: handed-off`: not "the PR is open" (that goes stale the moment it merges or closes), but "the plugin's part is done, control passed to the PR" - true regardless of what happens to the PR afterward, so there's nothing to keep in sync. The PR is the user's point of control, not another chat stop. Something unresolved: ask first.
+11. No unresolved questions: commit everything, push, then open the PR yourself (`gh api repos/{owner}/{repo}/pulls`, in its own call, see "Talking to GitHub"), describing the change. Issue mode: add `Closes #<issue-number>`. Local mode: no issue to close, just describe the change. Set `stage: handed-off`: not "the PR is open" (that goes stale the moment it merges or closes), but "the plugin's part is done, control passed to the PR" - true regardless of what happens to the PR afterward, so there's nothing to keep in sync. The PR is the user's point of control, not another chat stop. Something unresolved: ask first.
 12. Automatically: run `/ai-sdlc:handoff <spec number>` again (writes `handoff.md`, commits, pushes, lands in the now-open PR). Always do this at the end so a later resume has something current. The user can still call `/ai-sdlc:handoff` manually earlier; no conflict.
 
 Do not run `/speckit.github.taskstoissues`; `tasks.md` stays local. Issue mode: the only GitHub card is the issue itself. Local mode: no GitHub card at all until the PR.
@@ -180,4 +204,4 @@ When a task's job is writing acceptance/test code for a requirement that also ha
 
 `tasks.md` already groups tasks into phases/layers. Within one layer, if two or more tasks name non-overlapping files and neither depends on the other's output, delegate them as separate concurrent `Task` tool calls instead of one after another, then run the review step (step 9) once for the whole layer once every task in it is back, not once per task. Tasks touching the same file, or where one's output feeds the other, stay sequential; independence is read off `tasks.md`'s own stated file lists, never guessed from a task's prose description alone. Only the orchestrating session runs `git commit`: wait for every concurrent task in a batch to return, then commit each one in turn, never let two subagents run `git commit` against the same working tree at once. See ADR-0011.
 
-Parallel issues: the user opens another terminal, runs `claude` plus `/ai-sdlc:work #<other number>` there (or a different task description, for a parallel local spec). This command doesn't do that for them.
+Parallel issues: the user opens another terminal (or another cloud session), runs `claude` plus `/ai-sdlc:work #<other number>` there (or a different task description, for a parallel local spec). This command doesn't do that for them.

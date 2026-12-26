@@ -3,6 +3,9 @@
 # session context (SessionStart hook), so keep output short and factual.
 set -uo pipefail
 
+# shellcheck source=lib.sh
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
+
 missing=()
 notes=()
 
@@ -13,7 +16,7 @@ fi
 if ! command -v gh >/dev/null 2>&1; then
   missing+=("gh (GitHub CLI)")
 else
-  if ! gh auth status >/dev/null 2>&1; then
+  if ! gh_logged_in; then
     notes+=("gh is installed but not authenticated: run 'gh auth login'")
   fi
 fi

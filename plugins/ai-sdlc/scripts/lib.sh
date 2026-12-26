@@ -101,6 +101,34 @@ tests_problem() {
   fi
 }
 
+# gh_logged_in: in a cloud session GitHub's proxy holds the credentials and
+# refuses the call `gh auth status` makes, so it proves nothing there (ADR-0021).
+gh_logged_in() {
+  [ "${CLAUDE_CODE_REMOTE:-}" = true ] || gh auth status >/dev/null 2>&1
+}
+
+# opens_pr <hook input json>: does this tool call open a pull request? Covers
+# the REST call work.md uses, `gh pr create`, curl, GraphQL and GitHub's MCP
+# tools (ADR-0021). The body may span lines, so a REST call's parts are looked
+# for separately.
+opens_pr() {
+  local cmd start='(^|[;&|(])[[:space:]]*'
+  case "$(printf '%s' "$1" | jq -r '.tool_name // ""')" in
+    mcp__*create_pull_request*) return 0 ;;
+    Bash) ;;
+    *) return 1 ;;
+  esac
+  cmd=$(printf '%s' "$1" | jq -r '.tool_input.command // "" | gsub("\\\\\n"; " ")')
+  grep -qE "${start}gh[[:space:]]+pr[[:space:]]+(create|new)([[:space:]]|\$)" <<<"$cmd" && return 0
+  grep -qE "${start}(gh[[:space:]]+api|curl)[[:space:]]" <<<"$cmd" || return 1
+  grep -q 'createPullRequest' <<<"$cmd" && return 0
+  grep -qE "repos/[^[:space:]\"']+/pulls([\"'[:space:]]|\$)" <<<"$cmd" || return 1
+  grep -qE "(-X|--method|--request)[[:space:]=]*[\"']?POST" <<<"$cmd" && return 0
+  grep -qE "(-X|--method|--request)[[:space:]=]*[\"']?GET" <<<"$cmd" && return 1
+  # No method named: sending fields makes it a POST.
+  grep -qE "(^|[[:space:]])(-f|-F|--field|--raw-field)[[:space:]=]*[\"']?[a-z_]+=|[[:space:]](--input|-d|--data[a-z-]*|--json)[[:space:]=]" <<<"$cmd"
+}
+
 deny_tool() {
   jq -n --arg reason "$1" '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $reason}}'
 }
