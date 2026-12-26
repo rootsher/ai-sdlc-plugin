@@ -1,7 +1,7 @@
 # ai-sdlc-plugin
 
 [![Validate plugin](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
-[![Tests](https://img.shields.io/github/actions/workflow/status/rootsher/ai-sdlc-plugin/validate.yml?branch=main&label=98%20tests)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
+[![Tests](https://img.shields.io/github/actions/workflow/status/rootsher/ai-sdlc-plugin/validate.yml?branch=main&label=117%20tests)](https://github.com/rootsher/ai-sdlc-plugin/actions/workflows/validate.yml)
 [![Latest tag](https://img.shields.io/github/v/tag/rootsher/ai-sdlc-plugin?label=latest&filter=ai-sdlc--v*)](https://github.com/rootsher/ai-sdlc-plugin/tags)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -33,11 +33,11 @@ Never used Claude or Claude Code before? See the [wiki](https://github.com/roots
 ## Install (once per repo)
 
 ```bash
-$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.15.0 --scope project
+$ claude plugin marketplace add rootsher/ai-sdlc-plugin@ai-sdlc--v0.16.0 --scope project
 $ claude plugin install ai-sdlc@ai-sdlc-plugin --scope project
 $ specify init
 ```
-Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.15.0` above goes stale on its own).
+Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the current tag (`@ai-sdlc--v0.16.0` above goes stale on its own).
 
 **Required next, once, inside a `claude` session:**
 
@@ -46,6 +46,21 @@ Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the c
 ```
 
 Sets your chat/docs language (code, commits, ADRs, branch names always stay English) and writes `.specify/memory/constitution.md`. Every other `/ai-sdlc:` command is hard-blocked until this runs once; rerun anytime to change the language. Reasoning: [ADR-0017](docs/adr/0017-configure-owns-constitution-hard-block.md).
+
+## In the cloud (any OS, just a browser)
+
+New in 0.16.0, built from the documentation and not yet tried in a live session. The plugin can also run in a [Claude Code cloud session](https://code.claude.com/docs/en/claude-code-on-the-web): a fresh Ubuntu machine with every [prerequisite](#prerequisites) already on it, so your own system doesn't matter. It needs a Pro, Max, Ultra, Team or Enterprise plan and counts toward the same usage limits.
+
+1. **Once per repo**, by anyone, locally: the install steps above, `/ai-sdlc:configure` included, committed and pushed to the default branch.
+2. **Once per person**: at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) choose **Add > Add marketplace**, enter `rootsher/ai-sdlc-plugin`, then add `ai-sdlc`. The cloud doesn't read marketplaces from the repo's `.claude/settings.json`.
+3. **Every time**: open [claude.ai/code](https://claude.ai/code), pick the repo (one per session) and type `/ai-sdlc:work #<issue-number>`.
+
+- A plugin added on claude.ai updates by itself; the `ref` pinned in the repo doesn't apply to it.
+- Start a normal session, not a thread in a claude.ai project: those load less of the repo's setup.
+- Open the PR through Claude. The "create PR" button on claude.ai is your own action and skips the checks.
+- You can switch between terminal and cloud: `/ai-sdlc:work #<issue-number>` finds the pushed branch and resumes. The review and test records stay on the old machine, so those two steps run again.
+
+Reasoning: [ADR-0021](docs/adr/0021-cloud-sessions.md).
 
 ## `/ai-sdlc:work`: step by step
 
@@ -124,7 +139,7 @@ One gate, before implementation. Fires for: critical category (`infrastructure`/
 
 Enforced by a hook, not only by instructions Claude is asked to follow: a `PreToolUse` hook blocks editing files outside the pending feature's own `specs/<feature>/` folder until the plan is approved. Reasoning, and what it deliberately doesn't cover yet (per-subagent lane enforcement): [ADR-0010](docs/adr/0010-hook-enforced-plan-gate.md).
 
-Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or `gh pr create` while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run (plus `security-auditor` for the four critical categories), passing tests. It checks that steps happened, not that they were done well. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md), [ADR-0020](docs/adr/0020-tests-and-security-review-before-pr.md).
+Step order is checked the same way. Inside `/ai-sdlc:work`, Claude can't start `speckit-plan`, `speckit-tasks`, `speckit-implement` or open the PR while an earlier step's evidence is missing: a committed file, an approval, a finished task list, a `code-reviewer` run (plus `security-auditor` for the four critical categories), passing tests. It checks that steps happened, not that they were done well. `/speckit-*` commands you type yourself are never blocked. Reasoning and limits: [ADR-0019](docs/adr/0019-step-order-checked-by-evidence.md), [ADR-0020](docs/adr/0020-tests-and-security-review-before-pr.md).
 
 This repo's own docs (`README.md`, [`CLAUDE.md`](CLAUDE.md), [`docs/`](docs/)) don't ship to installers, only `plugins/ai-sdlc/` does. A rule that must hold during real work belongs there, not here.
 
@@ -136,12 +151,12 @@ For a bigger story/epic that's really several issues, not one: talk it through i
 2. **You**: `/ai-sdlc:breakdown`, with or without an argument (argument = the description, if you didn't just discuss it in chat).
 3. **Claude**: proposes N candidate issues - real titles and bodies following [`templates/issue-template.md`](plugins/ai-sdlc/templates/issue-template.md) (Problem/Goal, Scope, Acceptance criteria), not a one-line summary - and **stops**.
 4. **You**: confirm, edit, merge, split, add, or drop items.
-5. **Claude**: creates each approved issue with `gh issue create`, reports back every issue number and URL. Nothing is created before step 4's confirmation.
+5. **Claude**: creates each approved issue, reports back every issue number and URL. Nothing is created before step 4's confirmation.
 6. **You, later**: `/ai-sdlc:work #<issue-number>` on each created issue, same flow as above, each in its own new session and worktree (see [`CLAUDE.md`, "Working in parallel"](CLAUDE.md#working-in-parallel)).
 
 `/ai-sdlc:breakdown` only produces issues; it never calls `/ai-sdlc:work` itself. No labels are added, so there's nothing to set up first in the consuming repo. Reasoning: [ADR-0016](docs/adr/0016-breakdown-creates-issues-with-confirmation.md).
 
-![/ai-sdlc:breakdown flow: epic/story discussed in chat or a description of a bigger task pasted, then breakdown proposes issues, you confirm, issues created on GitHub, each later picked up by /ai-sdlc:work in its own new session; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=10)
+![/ai-sdlc:breakdown flow: epic/story discussed in chat or a description of a bigger task pasted, then breakdown proposes issues, you confirm, issues created on GitHub, each later picked up by /ai-sdlc:work in its own new session; red marks what you do, purple what the plugin does](docs/images/breakdown-flow.svg?v=11)
 
 ## Token cost: negligible
 
@@ -182,7 +197,7 @@ Every `plugin.json` version bump gets a matching git tag `ai-sdlc--v<version>` a
 
 ```json
 { "extraKnownMarketplaces": { "ai-sdlc-plugin": {
-  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.15.0" }
+  "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.16.0" }
 }}}
 ```
 

@@ -39,10 +39,17 @@ each "every ADR mentioned exists" "$(grep -rhoE 'ADR-[0-9]{4}' $P/commands $P/sc
 flow=$(sed -n '/^## New start/,/^## Branch name/p' $P/commands/work.md | grep -E '^[0-9]+\. ')
 line() { grep -nm1 -- "$1" <<<"$flow" | cut -d: -f1; }
 last=0; order=ok
-for step in speckit-specify stage-init speckit-clarify speckit-plan 'decide the gate' speckit-tasks 'Review, once' 'gh pr create' '/ai-sdlc:handoff <spec number>` again'; do
+for step in speckit-specify stage-init speckit-clarify speckit-plan 'decide the gate' speckit-tasks 'Review, once' 'open the PR yourself' '/ai-sdlc:handoff <spec number>` again'; do
   now=$(line "$step"); [ -n "$now" ] && [ "$now" -gt "$last" ] || order="'$step' missing or out of order"
   last=${now:-$last}
 done
 has "work.md steps in order" ok "$order"
+
+# The PR call work.md tells Claude to make is one the gate recognizes.
+. "$S/lib.sh"
+call=$(sed -n '/^gh api .*\/pulls /,/^EOF/p' $P/commands/work.md)
+if [ -n "$call" ] && opens_pr "$(payload PreToolUse Bash "$(bash_input "$call")")"; then pass "gate knows work.md's PR call"; else fail "gate knows work.md's PR call"; fi
+bad=$(grep -nE '`gh (issue|pr) [a-z]+ ' $P/commands/*.md)
+has "commands use REST, not gh issue/pr" "[]" "[$bad]"
 
 finish_tests

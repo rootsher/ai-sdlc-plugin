@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SubagentStop and PostToolUse(Bash) hook: records the /ai-sdlc:work steps that
+# SubagentStop and PostToolUse (Bash, GitHub MCP tools) hook: records the /ai-sdlc:work steps that
 # leave no trace in the repository: a finished review, an opened PR (ADR-0019)
 # and passed tests (ADR-0020). Never blocks.
 set -uo pipefail
@@ -19,8 +19,7 @@ case "$event" in
   PostToolUse)
     command=$(printf '%s' "$input" | jq -r '.tool_input.command // ""')
     record=tests
-    printf '%s' "$command" |
-      grep -qE '(^|[;&|(])[[:space:]]*gh[[:space:]]+pr[[:space:]]+create([[:space:]]|$)' && record="pr" ;;
+    opens_pr "$input" && record="pr" ;;
 esac
 [ -n "$record" ] || exit 0
 

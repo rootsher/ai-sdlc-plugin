@@ -45,9 +45,9 @@
 <rect x="390.8" y="569.5" width="38.3" height="23.0" fill="#d9d9d9"/>
 <text x="410.0" y="585.2" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#1a1a2e">yes</text>
 <rect x="250.0" y="615" width="320" height="50" rx="8" fill="#ECECFF" stroke="#6B5CA5" stroke-width="1.5"/>
-<text x="387.4" y="644.9" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">gh issue create</text>
-<text x="462.59999999999997" y="644.9" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">×</text>
-<text x="485.19999999999993" y="649.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#6B5CA5">N</text>
+<text x="387.4" y="644.9" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">create issue</text>
+<text x="450.0" y="644.9" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a2e">×</text>
+<text x="472.59999999999997" y="649.1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#6B5CA5">N</text>
 <rect x="40" y="710" width="740" height="106" rx="6" fill="#FFFDE7" stroke="#D9CB5B" stroke-width="1.5"/>
 <text x="55" y="730" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#555">created issues</text>
 <path d="M 410.0 665 L 410.0 680 Q 410.0 690 400.0 690 L 190.0 690 Q 180.0 690 180.0 700 L 180.0 745" fill="none" stroke="#1a1a2e" stroke-width="1.5" marker-end="url(#arrow)"/>

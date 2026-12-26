@@ -22,13 +22,16 @@ case "$prompt" in
   *) exit 0 ;;
 esac
 
+# shellcheck source=lib.sh
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
+
 problems=()
 
 command -v git >/dev/null 2>&1 || problems+=("git is not installed")
 
 if ! command -v gh >/dev/null 2>&1; then
   problems+=("gh (GitHub CLI) is not installed")
-elif ! gh auth status >/dev/null 2>&1; then
+elif ! gh_logged_in; then
   problems+=("gh is installed but not authenticated: run 'gh auth login' first")
 fi
 
@@ -48,8 +51,6 @@ command -v uv >/dev/null 2>&1 || problems+=("uv is not installed (needed for spe
 if [ ${#problems[@]} -eq 0 ]; then
   # Marks this session as a /ai-sdlc:work run, so the step gates can tell a
   # skipped step from someone using spec-kit on their own (ADR-0019).
-  # shellcheck source=lib.sh
-  . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
   cwd=$(printf '%s' "$input" | jq -r '.cwd // ""')
   session=$(printf '%s' "$input" | jq -r '.session_id // ""')
   if [ -n "$session" ] && state=$(state_dir "$(repo_root "${cwd:-$(pwd)}")"); then

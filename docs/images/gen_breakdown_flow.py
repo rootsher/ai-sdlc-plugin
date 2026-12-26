@@ -257,7 +257,7 @@ svg += [
     label_chip(X, (Y_DIAMOND_C + HH_DIAMOND + Y_CREATE - ARROWHEAD) / 2, ["yes"]),
     rect(X - 160, Y_CREATE, 320, H_CREATE),
     *row(X, Y_CREATE + H_CREATE / 2, [
-        {"text": "gh issue create", "size": 14, "weight": "bold", "mono": True},
+        {"text": "create issue", "size": 14, "weight": "bold", "mono": True},
         {"text": "×", "size": 14, "weight": "bold", "mono": True},
         {"text": "N", "size": 26, "weight": "bold", "fill": "#6B5CA5"},
     ]),

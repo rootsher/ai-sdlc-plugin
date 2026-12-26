@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PreToolUse hook (Skill|Bash): refuses the next /ai-sdlc:work step while the
+# PreToolUse hook (Skill, Bash, GitHub MCP tools): refuses the next /ai-sdlc:work step while the
 # evidence of an earlier one is missing (ADR-0019). Evidence is files, git and
 # the review record written by record-step.sh, never the model's word for it.
 # A /speckit-* command the user types does not go through PreToolUse, so a
@@ -22,9 +22,7 @@ case "$tool_name" in
       speckit[-.]tasks) step=tasks ;;
       speckit[-.]implement) step=implement ;;
     esac ;;
-  Bash)
-    printf '%s' "$input" | jq -r '.tool_input.command // ""' |
-      grep -qE '(^|[;&|(])[[:space:]]*gh[[:space:]]+pr[[:space:]]+create([[:space:]]|$)' && step="pr" ;;
+  *) opens_pr "$input" && step="pr" ;;
 esac
 [ -n "$step" ] || exit 0
 

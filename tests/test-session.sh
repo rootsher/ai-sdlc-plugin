@@ -24,6 +24,7 @@ mkdir -p "$R/.specify/memory"; echo c >"$R/.specify/memory/constitution.md"
 prompt "work after configure" allow "/ai-sdlc:work #7" gate-configure.sh
 
 # prerequisites
+unset CLAUDE_CODE_REMOTE  # the tests may themselves run in the cloud
 export PATH=$B
 prompt "work, all tools there" allow "/ai-sdlc:work #7" gate-work.sh
 if [ -f "$R/.git/ai-sdlc/work-s1" ]; then pass "work marks the session"; else fail "work marks the session"; fi
@@ -33,6 +34,11 @@ if [ -f "$R/.git/ai-sdlc/work-s1" ]; then fail "plain chat leaves no mark"; else
 hasnt "start: nothing missing" "missing" "$("$S/check-prerequisites.sh")"
 printf '#!/bin/sh\nexit 1\n' >"$B/gh"
 prompt "work, gh not logged in" deny "/ai-sdlc:work #7" gate-work.sh
+export CLAUDE_CODE_REMOTE=true
+prompt "work in the cloud, gh auth status fails" allow "/ai-sdlc:work #7" gate-work.sh
+hasnt "start in the cloud: no login warning" "gh auth login" "$("$S/check-prerequisites.sh")"
+unset CLAUDE_CODE_REMOTE
+rm -rf "$R/.git/ai-sdlc"
 rm "$B/uv"
 prompt "work, uv missing" deny "/ai-sdlc:work #7" gate-work.sh
 prompt "other command, uv missing" allow "/ai-sdlc:status" gate-work.sh
