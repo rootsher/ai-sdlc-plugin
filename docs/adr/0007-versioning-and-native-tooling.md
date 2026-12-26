@@ -22,4 +22,4 @@ Tagging itself uses the native `claude plugin tag --push` command (`.github/work
 
 Existing tags from before the switch (`v0.2.0` through `v0.3.4`) keep their old plain naming; only tags created after the switch use `ai-sdlc--v<version>`. Both are real, reachable tags; nothing about this is inconsistent, just a naming change partway through the project's life.
 
-A consuming repository must still edit `ref` itself and run `marketplace update` plus `plugin update` to pick up a new version; nothing updates automatically, by design, so nothing changes under a user mid-session.
+A consuming repository must still run `marketplace update` plus `plugin update` to pick up a new version (no `ref` to edit since ADR-0022); nothing updates automatically, by design, so nothing changes under a user mid-session.

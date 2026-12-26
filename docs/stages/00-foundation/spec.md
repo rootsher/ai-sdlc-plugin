@@ -12,7 +12,7 @@ Build `ai-sdlc-plugin` as a single, generic source of truth for working with AI,
 
 ## 2. Scope
 
-A repository that is a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`).
+A repository that holds one Claude Code plugin, listed in a separate marketplace repository (ADR-0022).
 
 Spec, plan, tasks, implement: `specify-cli` (GitHub spec-kit, MIT, 79k stars). `specify init` scaffolds real, editable command files into the consuming repository: `/speckit.constitution`, `/speckit.specify`, `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement`, `/speckit.analyze`. We do not write these commands ourselves.
 
@@ -46,7 +46,7 @@ Actual infrastructure (VPS, Terraform apply, Coolify); not part of this reposito
 
 ## 4. Requirements
 
-R1: `ai-sdlc-plugin` registers as a marketplace and installs with two commands (`claude plugin marketplace add rootsher/ai-sdlc-plugin`, then `claude plugin install ai-sdlc@ai-sdlc-plugin`).
+R1: the plugin installs with two commands (`claude plugin marketplace add rootsher/claude-plugins`, then `claude plugin install ai-sdlc@rootsher-plugins`).
 
 R2: Subagents run through the native `Task`/`Agent` mechanism of Claude Code, with no added infrastructure (no vector database, no swarm, no federation).
 

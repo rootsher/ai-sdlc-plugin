@@ -29,9 +29,9 @@ bad=$(for a in $table; do grep -qx "$a" <<<"$agents" || echo "$a"; done)
 has "every agent in the delegation table ships" "[]" "[$bad]"
 for a in code-reviewer security-auditor; do has "reviewer the gates wait for ships: $a" "$a" "$agents"; done
 
-version=$(jq -r .version $P/.claude-plugin/plugin.json)
-has "README pins the current version" "$version" "$(grep -oE 'ai-sdlc--v[0-9.]+[0-9]' README.md | sort -u | tr '\n' ' ')"
-has "README pins one version only" 1 "$(grep -oE 'ai-sdlc--v[0-9.]+[0-9]' README.md | sort -u | wc -l)"
+has "install commands name the shared marketplace" "rootsher/claude-plugins" "$(grep 'claude plugin marketplace add' README.md)"
+bad=$(grep -rnE 'ai-sdlc@[a-z-]+' README.md CLAUDE.md docs | grep -v 'ai-sdlc@rootsher-plugins')
+has "every install id uses that marketplace" "[]" "[$bad]"
 
 each "every ADR mentioned exists" "$(grep -rhoE 'ADR-[0-9]{4}' $P/commands $P/scripts README.md CLAUDE.md docs/adr | sed 's/ADR-//' | sort -u)" "docs/adr/{}-*.md"
 

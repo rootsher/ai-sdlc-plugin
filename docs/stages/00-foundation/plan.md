@@ -15,8 +15,6 @@ A hard rule, baked into `/stage-init` and `/ai-sdlc:approve`, not to be changed 
 
 ```
 ai-sdlc-plugin/
-  .claude-plugin/
-    marketplace.json
   plugins/
     ai-sdlc/
       .claude-plugin/
@@ -93,16 +91,16 @@ Important: rules that must hold during real work in a consuming repository (the 
 ```json
 {
   "extraKnownMarketplaces": {
-    "ai-sdlc-plugin": {
-      "source": { "source": "github", "repo": "rootsher/ai-sdlc-plugin", "ref": "ai-sdlc--v0.5.0" }
+    "rootsher-plugins": {
+      "source": { "source": "github", "repo": "rootsher/claude-plugins" }
     }
   },
   "enabledPlugins": {
-    "ai-sdlc@ai-sdlc-plugin": true
+    "ai-sdlc@rootsher-plugins": true
   }
 }
 ```
-`ref` pins a tag explicitly, see `README.md`, "Versioning".
+The marketplace is its own repository (ADR-0022), see `README.md`, "Versioning".
 
 ## 4. Implementation steps
 
