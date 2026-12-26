@@ -47,20 +47,10 @@ Check the [tags page](https://github.com/rootsher/ai-sdlc-plugin/tags) for the c
 
 Sets your chat/docs language (code, commits, ADRs, branch names always stay English) and writes `.specify/memory/constitution.md`. Every other `/ai-sdlc:` command is hard-blocked until this runs once; rerun anytime to change the language. Reasoning: [ADR-0017](docs/adr/0017-configure-owns-constitution-hard-block.md).
 
-## In the cloud (any OS, just a browser)
+## In the cloud
 
-New in 0.16.0, built from the documentation and not yet tried in a live session. The plugin can also run in a [Claude Code cloud session](https://code.claude.com/docs/en/claude-code-on-the-web): a fresh Ubuntu machine with every [prerequisite](#prerequisites) already on it, so your own system doesn't matter. It needs a Pro, Max, Ultra, Team or Enterprise plan and counts toward the same usage limits.
-
-1. **Once per repo**, by anyone, locally: the install steps above, `/ai-sdlc:configure` included, committed and pushed to the default branch.
-2. **Once per person**: at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) choose **Add > Add marketplace**, enter `rootsher/ai-sdlc-plugin`, then add `ai-sdlc`. The cloud doesn't read marketplaces from the repo's `.claude/settings.json`.
-3. **Every time**: open [claude.ai/code](https://claude.ai/code), pick the repo (one per session) and type `/ai-sdlc:work #<issue-number>`.
-
-- A plugin added on claude.ai updates by itself; the `ref` pinned in the repo doesn't apply to it.
-- Start a normal session, not a thread in a claude.ai project: those load less of the repo's setup.
-- Open the PR through Claude. The "create PR" button on claude.ai is your own action and skips the checks.
-- You can switch between terminal and cloud: `/ai-sdlc:work #<issue-number>` finds the pushed branch and resumes. The review and test records stay on the old machine, so those two steps run again.
-
-Reasoning: [ADR-0021](docs/adr/0021-cloud-sessions.md).
+1. Once: at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) choose **Add > Add marketplace**, enter `rootsher/ai-sdlc-plugin` and add `ai-sdlc`.
+2. Open [claude.ai/code](https://claude.ai/code), pick your repo and type `/ai-sdlc:work #<issue-number>`.
 
 ## `/ai-sdlc:work`: step by step
 
